@@ -28,7 +28,7 @@
     "_comment": "Standard uncertainties (1 SD) of the inputs, for the Monte Carlo bands.",
     "probe_position_sd_mm": 0.1,
     "probe_height_sd_mm": 0.25,
-    "electrode_diameter_rel_sd": 0.02,
+    "electrode_diameter_rel_sd": 0.01,
     "reference_position_sd_mm": 1.0,
     "sigma_meter_rel_sd": 0.01,
     "temperature_sd_C": 0.5,
@@ -49,7 +49,7 @@
       150.0,
       100.0
     ],
-    "stim_disk_diameter_mm": 0.5,
+    "stim_disk_diameter_mm": 8.0,
     "plate_mm": [
       80.0,
       80.0,
@@ -78,8 +78,8 @@
       1.0
     ],
     "recording_distances_mm": [
+      0.0,
       1.0,
-      1.5,
       2.0,
       3.0,
       4.0,
@@ -111,29 +111,29 @@
       "overrides": {}
     },
     "E2_no_plate": {
-      "description": "Same wire end, no plate: on a thin insulated post in open saline",
+      "description": "Same electrode, no plate: the rod standing in an insulating tube in open saline",
       "overrides": {
         "support": {
           "type": "post",
-          "diameter_mm": 1.0,
+          "diameter_mm": 10.0,
           "height_mm": 50.0
         }
       }
     },
     "E3_return_top": {
-      "description": "Return = metal sheet above the electrode (the array's top-plate return)",
+      "description": "Return = stainless mesh across the tank just under the surface (the array's top-plate return), modelled as a solid sheet",
       "overrides": {
         "return": {
           "type": "plate",
           "size_mm": [
-            100.0,
-            100.0
+            300.0,
+            200.0
           ],
           "centre_xy_mm": [
             150.0,
             100.0
           ],
-          "height_above_stim_mm": 20.0
+          "height_above_stim_mm": 90.0
         }
       }
     },
@@ -167,6 +167,19 @@
     "block_x_mm": 39.0,
     "n_plates_each_side": 10,
     "block_height_mm": 40.0,
+    "block_top_above_water": true,
+    "tank_overrides": {
+      "fill_depth_mm": 35.0,
+      "return_exposed_z_mm": [
+        10.0,
+        30.0
+      ],
+      "reference_exposed_z_mm": [
+        19.5,
+        20.5
+      ],
+      "stim_disk_diameter_mm": 0.5
+    },
     "staggered": true,
     "variants": {
       "3to1": {

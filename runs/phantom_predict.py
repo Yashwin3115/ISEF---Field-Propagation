@@ -370,6 +370,7 @@ for k, rec in enumerate(part7):
 COL = {"E1_distance": "#2a78d6", "E2_no_plate": "#eb6834", "E3_return_top": "#1baf7a",
        "E3_return_ring": "#7b4fd0", "baseline": "#2a78d6"}
 fig, axs = plt.subplots(2, 2, figsize=(13, 9), layout="constrained")
+a_mm = setup["part6"]["stim_disk_diameter_mm"] / 2
 ax = axs[0, 0]
 ex = experiments[first]
 dd = np.array(dist_mm)
@@ -378,12 +379,14 @@ for key, lab, c in (("R_A_mV_per_uA", "A: ground at the return", "#2a78d6"),
     b = np.array([r[key] for r in ex["rows"]])
     ok = b[:, 0] > 0
     ax.fill_between(dd[ok], b[ok, 0], b[ok, 2], color=c, alpha=0.25, lw=0)
-    ax.loglog(dd[ok], b[ok, 1], "o-", color=c, lw=1.8, ms=3.5, label=lab)
+    ax.plot(dd[ok], b[ok, 1], "o-", color=c, lw=1.8, ms=3.5, label=lab)
 for m, c, ls in (("point_full_space", "#eb6834", "-"), ("point_half_space", "#1baf7a", "-"),
                  ("disk_half_space", "0.4", ":")):
-    ax.loglog(dd, np.array([r[f"G_{m}_per_m"] for r in ex["rows"]]) / sig / 1e3, ls, color=c, lw=1.3,
+    ax.plot(dd, np.array([r[f"G_{m}_per_m"] for r in ex["rows"]]) / sig / 1e3, ls, color=c, lw=1.3,
               label=m.replace("_", " "))
-ax.set_xlabel("distance from the stimulating disk (mm)"); ax.set_ylabel("potential per current (mV per uA)")
+ax.set_xscale("symlog", linthresh=1.0); ax.set_yscale("log")
+ax.axvspan(0, a_mm, color="0.85", lw=0, zorder=0)
+ax.set_xlabel("distance from the disk centre (mm); grey: over the disk"); ax.set_ylabel("potential per current (mV per uA)")
 ax.set_title(f"a. {first}: full model (95% bands) vs point source", fontsize=10)
 ax.grid(True, which="both", color="0.92", lw=0.5); ax.legend(frameon=False, fontsize=7.5)
 ax = axs[0, 1]
@@ -391,7 +394,8 @@ if "plate_ratio" in derived:
     q = [v for v in derived["plate_ratio"]["condition_B"] if v["usable"]]
     x_ = [v["distance_mm"] for v in q]
     ax.fill_between(x_, [v["lo"] for v in q], [v["hi"] for v in q], color="#2a78d6", alpha=0.25, lw=0)
-    ax.semilogx(x_, [v["ratio"] for v in q], "o-", color="#2a78d6", lw=1.8, ms=3.5, label="full model, 95% band")
+    ax.plot(x_, [v["ratio"] for v in q], "o-", color="#2a78d6", lw=1.8, ms=3.5, label="full model, 95% band")
+    ax.set_xscale("symlog", linthresh=1.0)
     ax.axhline(2.0, color="#eb6834", lw=1.3, label="point source: exactly 2")
     ax.set_ylabel("reading with plate / reading with no plate")
     ax.legend(frameon=False, fontsize=8)
@@ -403,7 +407,8 @@ if "return_ratio" in derived:
         q = [v for v in derived["return_ratio"][n] if v["usable"]]
         x_ = [v["distance_mm"] for v in q]
         ax.fill_between(x_, [v["lo"] for v in q], [v["hi"] for v in q], color=COL.get(n, "0.3"), alpha=0.25, lw=0)
-        ax.semilogx(x_, [v["ratio"] for v in q], "o-", color=COL.get(n, "0.3"), lw=1.8, ms=3.5,
+        ax.set_xscale("symlog", linthresh=1.0)
+        ax.plot(x_, [v["ratio"] for v in q], "o-", color=COL.get(n, "0.3"), lw=1.8, ms=3.5,
                     label=n.replace("E3_return_", "") + " / far wall")
     ax.axhline(1.0, color="#eb6834", lw=1.3, label="point source: exactly 1")
     ax.set_ylabel("reading / reading with far-wall return"); ax.legend(frameon=False, fontsize=8)

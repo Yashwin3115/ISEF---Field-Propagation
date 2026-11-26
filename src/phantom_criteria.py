@@ -33,6 +33,7 @@ RULES = {
     "wilcoxon_alpha": 0.05,            # ... and (with >= 6 readings) the paired test agrees
     "reciprocity_floor_rel": 0.02,     # allowed forward/swapped difference before noise
     "flatness_floor_rel": 0.02,        # allowed spread of A - B across positions before noise
+    "near_radius_multiple": 1.5,       # "near the electrode" = within this many disk radii of its centre
 }
 
 
@@ -92,9 +93,16 @@ def resolve_criteria(experiments, derived, part7, setup, md_path=None):
             if key not in rows[0]:
                 continue
             idx = _disc_abs(rows, "G_B_per_m", "G_B_lo_per_m", "G_B_hi_per_m", key, m_rel)
+            a_mm = ex.get("setup_part6", {}).get("stim_disk_diameter_mm", 0.0) / 2
+            near = [k for k in idx if d[k] <= RULES["near_radius_multiple"] * a_mm]
+            far = [k for k in idx if k not in near]
             e["simple_models_condition_B"][label] = {
                 "discriminating_positions": idx, "distances_mm": [d[k] for k in idx],
-                "testable": len(idx) >= RULES["min_discriminating"]}
+                "testable": len(idx) >= RULES["min_discriminating"],
+                "near_positions": near, "near_distances_mm": [d[k] for k in near],
+                "near_testable": len(near) >= RULES["min_discriminating"],
+                "far_positions": far, "far_distances_mm": [d[k] for k in far],
+                "far_testable": len(far) >= RULES["min_discriminating"]}
         C["experiments"][name] = e
         sm = e["simple_models_condition_B"]
         best = "point, full space, referenced" if ex.get("setup_part6", {}).get("support", {}).get("type") == "post" \
@@ -106,6 +114,12 @@ def resolve_criteria(experiments, derived, part7, setup, md_path=None):
         if best in sm:
             L.append(f"   fairest simple model here ({best}): distinguishable at "
                      f"{', '.join(f'{v:g}' for v in sm[best]['distances_mm']) or 'no'} mm")
+            b_ = sm[best]
+            L.append(f"   NEAR the electrode (finite-electrode test, within {RULES['near_radius_multiple']:g} radii): "
+                     f"{', '.join(f'{v:g}' for v in b_['near_distances_mm']) or 'none'} mm -> "
+                     f"{'testable' if b_['near_testable'] else 'NOT testable'}; FAR (tank and return test): "
+                     f"{', '.join(f'{v:g}' for v in b_['far_distances_mm']) or 'none'} mm -> "
+                     f"{'testable' if b_['far_testable'] else 'NOT testable'}")
     C["derived"] = {}
     def ratio_block(rows, simple):
         usable = [k for k, q in enumerate(rows) if q["usable"]]

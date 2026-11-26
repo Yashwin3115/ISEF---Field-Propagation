@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (39 tests)
+    python run_tests.py              # ~10 min, all should PASS (41 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -34,10 +34,12 @@ Three separate blind predictions, each with its own git tag, each tagged before 
    value with the measured one:
    - `instrument`: scope bits, smallest V/div, channels; generator channels and maximum amplitude;
      series resistor. (Not confirmed yet -- these only need editing here.)
-   - `part6`: tank, fill depth, plate, stimulating disk, return wire, far reference wire, the 12+
-     recording distances.
+   - `part6`: tank, fill depth, plate, stimulating disk (8 mm, Nov 16), return wire, far reference
+     wire, the 13 recording distances measured from the disk CENTRE (0, 1, 2, 3 mm are over the
+     disk). To redo the disk-size choice: `python runs/disk_size_design.py notes/phantom_setup.json`
    - `experiments`: delete any layout that will not be built. E1 = disk flush in the plate,
-     E2 = same wire end with no plate, E3_return_top / E3_return_ring = the other two returns.
+     E2 = same electrode in a tube with no plate, E3_return_top = mesh across the tank just under
+     the surface (modelled as a solid sheet), E3_return_ring = wire ring on the plate.
    - `part7`: container, agar sphere, stimulating positions, return INSIDE the saline, traverse.
    - `uncertainties`: how well each input is known (these make the bands).
 2. If the scope is available before tagging, measure the noise floor first (stimulus OFF, a few
@@ -75,10 +77,12 @@ will be used for pulses; (2) predict, commit, tag; (3) only then record pulse tr
 ### 2d. Anisotropic block (experiment 8, built last), its own blind prediction
     python runs/aniso_design.py                      # ~2 min: which slots give which ratio
     python runs/aniso_predict.py notes/phantom_setup.json --label aniso-prediction-v1
-                                                     # ~30 min, 8-9 GB: close every other program
+                                                     # ~30 min, ~7 GB: close every other program
 Then commit and `git tag aniso-prediction-v1` before the block is measured. The block in the setup
 file (`anisotropic`): 1 mm plates and gaps, slots 1 or 3 mm wide (odd), slot pitch an even number
-of mm, staggered. Defaults: 3 mm slots every 8 mm (2.9:1) and 1 mm slots every 10 mm (9.2:1).
+of mm, staggered. Defaults: 3 mm slots every 8 mm (2.9:1, built first) and 1 mm slots every 10 mm
+(9.2:1; delete this variant if it is not printed). The block's top is ABOVE the water, so this
+experiment uses its own shallow fill and its own 0.5 mm electrode (`anisotropic.tank_overrides`).
 
 ## 3. Aim 2 (Part 4)
 | Plan step | Command | Output |
@@ -87,7 +91,7 @@ of mm, staggered. Defaults: 3 mm slots every 8 mm (2.9:1) and 1 mm slots every 1
 | 19-31 budget study, 8 arms, variability sweep, spike-absorption check | `python runs/aim2_budget.py` (~2-3 h; leave it running). Uses the frozen `notes/aim2_split.json` -- never delete it | results/runs/aim2_budget/ |
 | 33 latency classes | `python runs/aim2_latency_classes.py` | results/runs/aim2_budget/latency_classes.json |
 | (Nov 10 exploration) | `python runs/aim2_recovery.py` | results/runs/aim2/ |
-| 32 hybrid ground truth | after the phantom: recorded artifact traces + spikes added in software, 1-2 channels (design agreed with Hub first; to write once traces exist) | |
+| 32 real artifacts + software spikes (one scope channel) | `python runs/aim2_scope.py data/phantom/raw/artifact_*.csv --phase-us 200 --template results/interface_predictions/phantom-interface-prediction-v1/probe_trace_200us.csv` (seconds). Needs 40-60 single sweeps (NOT scope-averaged), stimulus on, at one probe position, with a time base giving 1, 2, 2.5, 5 or 10 us per sample and at least 0.3 ms before the pulse and 1.5 ms after it. `--demo` runs it on made-up traces | results/runs/aim2_scope/ |
 
 ## 4. Aim 3 (Part 5)
 | Plan step | Command | Output |

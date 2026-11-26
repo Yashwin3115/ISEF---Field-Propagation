@@ -11,8 +11,9 @@ top sheet, return = ring):
    check in runs/phantom_compare.py relies on.
 3. the A - B difference is the same number at every recording position
 Across layouts:
-4. plate / no plate: about 2 from a few millimetres out (below 2 right next to
-   the electrode, where the probe tip sits above the plane)
+4. plate / no plate: above 1 everywhere, rising with distance to about 2 at
+   10 mm (over a wide disk it is well below 2: the metal, not the plate, sets
+   the potential there)
 5. return position: ratio to the far-wall layout is ~1 next to the electrode
    and far from 1 at the farthest positions
 6. conductivity collapse: solving with sigma = 0.8 and 1.55 S/m gives the same
@@ -75,7 +76,7 @@ GB = {n: runs[n][0]["G_condition_B"] for n in names}
 if "E1_distance" in GB and "E2_no_plate" in GB:
     pr = GB["E1_distance"] / GB["E2_no_plate"]
     k = d <= 10
-    check("plate / no plate", 1.5 < pr[0] < 2.2 and np.all(pr[k] > 1.3),
+    check("plate / no plate", np.all(pr[k] > 1.1) and np.all(np.diff(pr[k]) > -0.01) and 1.7 < pr[k][-1] < 2.2,
           "ratio (condition B) " + ", ".join(f"{a:g} mm {b:.2f}" for a, b in zip(d[k], pr[k])))
 det, good = [], True
 for n in names:

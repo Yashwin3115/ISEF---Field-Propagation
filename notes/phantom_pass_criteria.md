@@ -1,6 +1,6 @@
 # Phantom pass criteria (fixed BEFORE any measurement)
 
-Written Nov 15, 2026. Committed under the same git tag as the blind
+Written Nov 15, 2026; Rule 3 added Nov 16, 2026 (before any measurement). Committed under the same git tag as the blind
 predictions (`phantom-prediction-v1`). The numbers these rules use are the
 constants in `src/phantom_criteria.py` (RULES). `runs/phantom_predict.py`
 resolves them for the measured geometry into `pass_criteria.json` next to the
@@ -49,6 +49,16 @@ simple model **fails** if the full model is closer to the data in at least
 paired Wilcoxon signed-rank test on the absolute errors gives p < 0.05.
 If a simple model has fewer than 3 discriminating positions in a layout, the
 layout is declared **not able to test it**. That is decided at commit time.
+
+## Rule 3: near the electrode and far from it are judged separately
+The hypothesis says the improvement is concentrated nearest the electrode.
+So Rule 2 is applied three times for each simple model: on all its
+discriminating positions, on those **near** the electrode (within 1.5 disk
+radii of the disk centre: the finite-electrode test), and on those **far**
+from it (the tank and return test). Each of the two zones needs 3 or more
+discriminating positions of its own, or it is declared not able to test the
+model. A result that holds only far from the electrode is reported as
+support for the tank and return model, not for the finite-electrode model.
 
 ## The four outcomes (all reported as they fall)
 | Full model | Simple model | Stated result |

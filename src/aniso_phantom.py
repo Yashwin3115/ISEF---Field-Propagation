@@ -46,6 +46,14 @@ ANISO_DEFAULT = {
     "block_x_mm": 39.0,                      # along the plates (half-length must end on a half-millimetre)
     "n_plates_each_side": 10,                # plates at y = +-1, +-3, ... (the disk sits in the central gap)
     "block_height_mm": 40.0,
+    "block_top_above_water": True,           # Hub, Nov 16: the block stands out of the saline, so no current
+                                             # passes over it. This needs a SHALLOW fill for this experiment:
+    "tank_overrides": {                      # part6 values replaced for the block runs only
+        "fill_depth_mm": 35.0,               # ASSUMED: 30 mm of saline above the 5 mm plate (< block height)
+        "return_exposed_z_mm": [10.0, 30.0], # ASSUMED: the return wire's exposed part, inside that saline
+        "reference_exposed_z_mm": [19.5, 20.5],
+        "stim_disk_diameter_mm": 0.50,       # the block keeps its own 0.5 mm electrode (it must fit a 1 mm gap)
+    },
     "staggered": True,
     # chosen by runs/aniso_design.py: 3 mm slots every 8 mm -> 2.9:1; 1 mm slots every 10 mm -> 9.2:1
     "variants": {"3to1": {"slot_pitch_mm": 8.0, "slot_width_mm": 3.0}, "9to1": {"slot_pitch_mm": 10.0}},
@@ -143,8 +151,18 @@ def faces_offset(s_mm, half_mm):
 def aniso_geometry(setup, variant):
     an = setup["anisotropic"]
     v = dict(an); v.update(an["variants"][variant])
-    s6 = layout_setup(setup, None)
+    s6 = dict(layout_setup(setup, None))
+    s6.update(an.get("tank_overrides") or {})
     geo = tank_geometry(s6)
+    if v.get("block_top_above_water", False):
+        water = s6["fill_depth_mm"] - geo["pt"] / mm
+        if v["block_height_mm"] <= water:
+            raise ValueError(f"block_top_above_water is set, but the block ({v['block_height_mm']:g} mm) is not "
+                             f"taller than the saline above the plate ({water:g} mm): lower "
+                             "anisotropic.tank_overrides.fill_depth_mm")
+    if s6["stim_disk_diameter_mm"] >= v["gap_mm"]:
+        raise ValueError("the block's electrode must be narrower than the 1 mm gap it sits in "
+                         "(anisotropic.tank_overrides.stim_disk_diameter_mm)")
     if not geo["sym"]:
         raise ValueError("the anisotropic block run needs the electrode and the return on the tank's "
                          "mid-plane (y = Ly / 2)")
@@ -208,12 +226,15 @@ def solve_block(setup, variant, n=5, model="resolved", tensor=None, verbose=True
             raise RuntimeError(f"block grid error: a half-millimetre boundary is {off:.4f} mm away from the "
                                "midpoint between two nodes (the geometry would not be exact)")
     pt = geo["pt"]
-    top = pt + v["block_height_mm"] * mm
+    above = bool(v.get("block_top_above_water", False))
+    top = geo["depth"] + 1 * mm if above else pt + v["block_height_mm"] * mm
     zt0, zt1 = np.asarray(v["recording_tip_z_mm"], float) * mm
     a = geo["a"]
     h0 = h / 9
     nd = max(int(round(a / h0)), 1)
-    zz = [(pt + zt0 - 0.5 * mm, pt + zt1 + 0.5 * mm, 0.25 * mm * f), (top - 2 * mm, top + 2 * mm, 1.0 * mm * f)]
+    zz = [(pt + zt0 - 0.5 * mm, pt + zt1 + 0.5 * mm, 0.25 * mm * f)]
+    if not above:
+        zz.append((top - 2 * mm, top + 2 * mm, 1.0 * mm * f))
     r = geo["ret"]
     if r["type"] == "wire":
         zz.append((r["z0"] - 2 * mm, r["z1"] + 2 * mm, 2 * mm * f))

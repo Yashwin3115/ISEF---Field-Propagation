@@ -78,4 +78,51 @@ Run each item on the Mac first; copy an entry only after your numbers match
   nodes, 8-9 GB) not yet run: that is the Mac run that gets tagged.
   h = 1/7 mm (27 million nodes, ~24 GB) does not fit in 16 GB.
 
-2026-11-15 — run_tests.py: 39 quick tests (was 33) + 6 slow.
+2026-11-16 — DISK SIZE (Hub's change request). With a 0.5 mm disk the full
+  model and a point source separated only from 5 mm outward (walls and
+  return), so the experiment did not test the finite electrode.
+  runs/disk_size_design.py (exact disk formula, same band rule as the pass
+  criteria): outside the disk's edge the two models never differ by more than
+  the band; OVER the disk they differ by 1.4-3.4x. A 3 mm disk gives 2
+  distinguishable distances (0 and 0.5 mm, which cannot both be drilled);
+  8 mm is the smallest disk with three distances 1 mm apart (0, 1, 2 mm).
+  Adopted: 8 mm disk, distances 0, 1, 2, 3, 4, 5, 7, 10, 15, 20, 25, 45, 60 mm
+  from the disk centre. Solver, real tank (DRAFT, assumed geometry),
+  condition B, mV per uA: 0 mm 0.0308 [0.0276, 0.0339] vs point source 0.114;
+  1 mm 0.0306 vs 0.073; 2 mm 0.0300 vs 0.046. Bands +-10% over the disk.
+  Plate / no plate is now 1.25 over the disk, 1.50 at 5 mm, 1.96 at 10 mm.
+  Return spread 8% over the disk, 30% at 10 mm, 103% at 20 mm.
+  Pass criteria: Rule 3 added (near the electrode and far from it are judged
+  separately; "near" = within 1.5 disk radii), before any measurement.
+
+2026-11-16 — BUG found by the grid-convergence numbers and fixed: with the
+  8 mm disk the return-referenced values stopped converging (grid uncertainty
+  30-50% in condition A). Cause: the grid cell at the return wire was tied to
+  the disk's cell size, and zones were not applied inside the disk's span, so
+  a 0.5 mm wire sat in 0.5 mm cells. Fixed in tank_grid (wire cells from the
+  wire's own radius; zones refine inside the disk span; disk cells <= 0.2 mm).
+  After: reference value 28.0 -> 35.3 -> 36.6 1/m (order 2.5, GCI 1.0%;
+  v16 value 36.8); condition A grid uncertainty 0.7-1.6%. Grids for a 0.5 mm
+  disk are unchanged.
+
+2026-11-16 — Layouts per Hub: E3 top = mesh across the tank 5 mm under the
+  surface, modelled as a solid sheet (valid for openings up to ~15 mm: the
+  ripple decays as exp(-2 pi z / opening), probes ~89 mm away); E2 = the rod
+  in a tube; ring radius 30 mm, 0.5 mm wire, on the plate.
+
+2026-11-16 — Anisotropic block: top ABOVE the water (Hub). The block run now
+  uses its own shallow fill (35 mm), return-wire height and 0.5 mm electrode
+  (anisotropic.tank_overrides); it refuses to run if the block is not taller
+  than the saline. Production grid h = 1/5 mm: 7.7 million nodes (~7 GB).
+
+2026-11-16 — Aim 2 on recorded traces, version 5a (runs/aim2_scope.py;
+  design agreed with Hub). One scope channel: recorded artifact + software
+  spikes, through the software amplifier model. Seven arms; the low-rank
+  arms are replaced by "temporal PCA per pulse", labelled as a different
+  method. Spikes in units of the measured noise. tests/test_aim2_scope.py
+  (made-up traces): physics fixed and per-pulse find 0.98 of spikes within
+  1 ms after the pulse; blanking 0.01; "no correction" cannot meet the
+  false-detection limit and is flagged; clipping branch and frozen split
+  checked; a 3 us sample interval is refused.
+
+2026-11-16 — run_tests.py: 41 quick tests (was 33) + 6 slow.

@@ -107,6 +107,23 @@ for lay in layouts:
             print(f"      vs {name}: not testable (fewer than {RULES['min_discriminating']} discriminating "
                   f"positions, stated before measuring)" if not c["testable"] else f"      vs {name}: no readings")
         verdicts.append((f"{lay}: full model vs {name}", verdict(full_pass, fails)))
+        for zone, what in (("near", "NEAR the electrode: finite-electrode test"),
+                           ("far", "FAR from it: tank and return test")):
+            if f"{zone}_positions" not in c:
+                continue
+            sel = [r for r in B if int(r["position"]) in c[f"{zone}_positions"]]
+            meas = np.array([r["plateau_V"] for r in sel])
+            cz = closer_test(np.abs(meas - np.array([r["V_models"]["full model"] for r in sel])),
+                             np.abs(meas - np.array([r["V_models"][name] for r in sel])))
+            fz = cz["simple_model_fails"] if c[f"{zone}_testable"] else None
+            rep[f"{name} [{zone}]"] = cz
+            if c[f"{zone}_testable"] and cz["n"]:
+                print(f"         {what}: full model closer in {cz['full_closer_fraction']*100:.0f}% of {cz['n']} "
+                      f"readings" + (f", p = {cz['p']:.2g}" if cz["p"] is not None else "")
+                      + f" -> {'FAILS' if fz else 'does not fail'}")
+            else:
+                print(f"         {what}: not testable (stated before measuring)")
+            verdicts.append((f"{lay}: full model vs {name} [{zone}]", verdict(full_pass, fz)))
     if lay == layouts[0]:
         dex = decay_exponent([r for r in B if r.get("well_above_zero")])
         print(f"      decay exponent (V_B ~ r^-n): n = {dex['exponent']:.3f}, 95% CI [{dex['ci95'][0]:.3f}, "

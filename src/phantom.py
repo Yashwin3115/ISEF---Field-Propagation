@@ -119,7 +119,7 @@ DEFAULT_SETUP = {
         "_comment": "Standard uncertainties (1 SD) of the inputs, for the Monte Carlo bands.",
         "probe_position_sd_mm": 0.10,                     # plan: +-0.1 mm, taken as 1 SD, along and across
         "probe_height_sd_mm": 0.25,                       # ASSUMED
-        "electrode_diameter_rel_sd": 0.02,                # 0.50 +- 0.01 mm (caliper)
+        "electrode_diameter_rel_sd": 0.01,                # 8.0 +- 0.08 mm (caliper, and how flush it sits)
         "reference_position_sd_mm": 1.0,                  # ASSUMED: placed by ruler
         "sigma_meter_rel_sd": 0.01,                       # ASSUMED: conductivity meter
         "temperature_sd_C": 0.5,                          # ASSUMED: between the sigma reading and the trace
@@ -132,7 +132,10 @@ DEFAULT_SETUP = {
         "tank_inside_mm": [300.0, 200.0, 150.0],          # plan (L x W x H); measure (step 44)
         "fill_depth_mm": 100.0,                           # 6.00 L / (300 x 200 mm) = 100 mm
         "stim_xy_mm": [150.0, 100.0],                     # ASSUMED: centre of the floor
-        "stim_disk_diameter_mm": 0.50,                    # plan: 0.50 mm wire, cut flush
+        "stim_disk_diameter_mm": 8.0,                     # Nov 16: 8 mm disk (rod end) flush in the plate,
+                                                          # chosen by runs/disk_size_design.py so that the
+                                                          # probes over the disk separate it from a point
+                                                          # source. (Was 0.50 mm wire, cut flush.)
         "plate_mm": [80.0, 80.0, 5.0],                    # ASSUMED: printed plate L x W x thickness
         "return_xy_mm": [290.0, 100.0],                   # ASSUMED: 10 mm from one end wall, mid-width
         "return_exposed_z_mm": [40.0, 60.0],              # plan: 20 mm exposed; ASSUMED height
@@ -141,10 +144,11 @@ DEFAULT_SETUP = {
         "reference_position_uncertainty_mm": 1.0,         # ASSUMED: reference placed by ruler
         "reference_exposed_z_mm": [49.5, 50.5],           # ASSUMED: 1 mm exposed tip at mid-depth
         "recording_direction_xy": [0.0, 1.0],             # ASSUMED: line across the tank (+y)
-        "recording_distances_mm": [1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0, 10.0, 15.0, 20.0, 25.0, 45.0, 60.0],
-                                                          # plan: lid holes 1-20 mm; 25, 45 and 60 mm are
-                                                          # PROPOSED extra holes (Nov 15), where the tank
-                                                          # walls separate the full model from a point source
+        "recording_distances_mm": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 7.0, 10.0, 15.0, 20.0, 25.0, 45.0, 60.0],
+                                                          # from the disk CENTRE (Nov 16). 0, 1, 2 and 3 mm
+                                                          # are over the 8 mm disk (the tip is above it):
+                                                          # the finite-electrode test. 25, 45 and 60 mm are
+                                                          # where the walls and the return matter
         "recording_tip_z_mm": [0.5, 1.5],                 # ASSUMED: exposed tip 1 mm, 0.5 mm above plate
         "position_uncertainty_mm": 0.10,                  # plan v15
         "tip_height_uncertainty_mm": 0.25,                # ASSUMED
@@ -158,15 +162,20 @@ DEFAULT_SETUP = {
             "description": "Disk flush in the insulating plate, return wire at the far wall",
             "overrides": {}},
         "E2_no_plate": {
-            "description": "Same wire end, no plate: on a thin insulated post in open saline",
-            "overrides": {"support": {"type": "post", "diameter_mm": 1.0, "height_mm": 50.0}}},
-                                                          # ASSUMED: post = the wire in its own insulation
-                                                          # (outer diameter 1.0 mm), tip 50 mm above the floor
+            "description": "Same electrode, no plate: the rod standing in an insulating tube in open saline",
+            "overrides": {"support": {"type": "post", "diameter_mm": 10.0, "height_mm": 50.0}}},
+                                                          # ASSUMED: tube outer diameter 10 mm around the
+                                                          # 8 mm rod, flat end exposed 50 mm above the floor
         "E3_return_top": {
-            "description": "Return = metal sheet above the electrode (the array's top-plate return)",
-            "overrides": {"return": {"type": "plate", "size_mm": [100.0, 100.0],
-                                     "centre_xy_mm": [150.0, 100.0], "height_above_stim_mm": 20.0}}},
-                                                          # ASSUMED; height null = at the saline surface
+            "description": "Return = stainless mesh across the tank just under the surface (the array's "
+                           "top-plate return), modelled as a solid sheet",
+            "overrides": {"return": {"type": "plate", "size_mm": [300.0, 200.0],
+                                     "centre_xy_mm": [150.0, 100.0], "height_above_stim_mm": 90.0}}},
+                                                          # ASSUMED: 5 mm under the surface (plate top is
+                                                          # at 5 mm, fill 100 mm); height null = at the
+                                                          # surface. Solid-sheet model is valid while the
+                                                          # mesh openings are under ~1/5 of the distance
+                                                          # from the mesh to the probe tips (here < 15 mm)
         "E3_return_ring": {
             "description": "Return = ring on the plate around the electrode (the array's periphery return)",
             "overrides": {"return": {"type": "ring", "centre_xy_mm": [150.0, 100.0],
@@ -330,7 +339,9 @@ def tank_grid(geo, f=1.0):
     return and along the recording line, coarse elsewhere. f > 1 coarsens
     every spacing and the growth rate (f = 1, 2, 4 give the GCI sequence)."""
     a = geo["a"]
-    n_disk = max(int(round(8 / f)), 2)
+    # across the disk: at least 8 cells per radius, and never coarser than 0.2 mm (a large disk has
+    # probes over it, 0.5-1.5 mm above the metal)
+    n_disk = max(int(round(8 / f)), int(round(a / (0.2 * mm * f))), 2)
     h0 = a / n_disk
     g = 1 + 0.12 * f
     hf = 4 * mm * f
@@ -352,7 +363,9 @@ def tank_grid(geo, f=1.0):
     r = geo["ret"]
     if r["type"] == "wire":
         rw = r["rw"]
-        wire = lambda c: (c - 3 * rw, c + 3 * rw, max(rw / 3 * f, h0), 1 - 1 / g)
+        # the wire's own radius sets its cells (NOT the disk's h0: with a large disk that would leave
+        # a 0.5 mm wire unresolved -- found Nov 16, when the return-referenced values stopped converging)
+        wire = lambda c: (c - 3 * rw, c + 3 * rw, rw / 3 * f, 1 - 1 / g)
         zx.append(wire(r["x"])); zy.append(wire(r["y"]))
         zz.append((r["z0"] - 2 * mm, r["z1"] + 2 * mm, 2 * mm * f))
     elif r["type"] == "plate":                       # a sheet: resolve its height and its edges
@@ -366,8 +379,14 @@ def tank_grid(geo, f=1.0):
         zx.append((r["cx"] - r["R"] - 2 * mm, r["cx"] + r["R"] + 2 * mm, hc))
         zy.append((r["cy"] - r["R"] - 2 * mm, r["cy"] + r["R"] + 2 * mm, hc))
         zz.append((r["z"] - 0.5 * mm, r["z"] + 1 * mm, 0.25 * mm * f))
-    x = graded_axis(0, geo["Lx"], geo["sx"], h0, a, g, hf, zones=zx)
-    y = graded_axis(geo["sy"] if geo["sym"] else 0, geo["Ly"], geo["sy"], h0, a, g, hf, zones=zy)
+    def pad_h(c, zones):
+        """Spacing across the disk on this axis: h0, or finer if a zone that
+        overlaps the disk asks for it (graded_axis applies zones only OUTSIDE
+        the disk; with a large disk the return wire can sit inside its span)."""
+        caps = [zn[2] for zn in zones if zn[0] <= c + a and zn[1] >= c - a]
+        return a / int(np.ceil(a / min([h0] + caps) - 1e-9))
+    x = graded_axis(0, geo["Lx"], geo["sx"], pad_h(geo["sx"], zx), a, g, hf, zones=zx)
+    y = graded_axis(geo["sy"] if geo["sym"] else 0, geo["Ly"], geo["sy"], pad_h(geo["sy"], zy), a, g, hf, zones=zy)
     # z: disk plane at z = pt; nodes exactly on it; below it only the support
     z = graded_axis(0, geo["depth"], pt, h0, h0 * n_disk, g, hf, zones=zz)
     return x, y, z
