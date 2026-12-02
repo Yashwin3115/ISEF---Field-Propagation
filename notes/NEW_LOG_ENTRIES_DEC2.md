@@ -26,28 +26,34 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   tests/test_pass_criteria_a1_a4.py (new) and tests/test_interface_pipeline.py
   (slow-rise case) PASS.
 
-2026-12-02 — v1.1 tolerances on the on-the-day inputs (fill depth, return and
-  reference wire positions and exposed heights, probe tip height): the input
-  change that moves any committed Part 6 prediction by 10% of its band
-  half-width, rounded down to 0.5 mm. Written by runs/phantom_predict.py into
-  pass_criteria.json (sensitivities on grid x4). Draft on the ASSUMED geometry
-  (production grids, label tolerance_DRAFT, not committed):
-      input                         x4 computed   rounded   (x2 computed)
-      fill depth                       0.057 mm    0          0.057
-      return wire x                    0.084       0          0.066
-      return wire y                    0.109       0          0.111
-      return exposed bottom            0.086       0          0.040
-      return exposed top               0.050       0          0.027
-      reference wire x                 0.914       0.5        0.919
-      reference wire y                 1.992       1.5        2.048
-      reference exposed bottom         0.423       0          0.428
-      reference exposed top            0.420       0          0.426
-      probe tip height                 0.041       0          0.050
-  Binding readings: G_A/G_B far from the electrode (45-60 mm) for the tank and
-  return inputs, the A - B difference for the reference wire, G_A at 1-4 mm
-  for the tip height. FINDING: with a 10% rule, 8 of the 10 tolerances round
-  to 0, so any measurable change in those inputs forces v1.1.
-  Method note: the first version used +-2 mm central differences and was
-  dominated by re-gridding noise (fill-depth slope changed sign between
-  steps); re-solved inputs now use a least-squares slope over 5 values
-  (+-2h, h = 4-5 mm), consistent between x4 and x2.
+2026-12-02 — v1.1 rule: ALWAYS rerun with the measured on-the-day inputs.
+  phantom-prediction-v1 is tagged from the dry measurements plus PLANNED fill
+  depth, return/reference wire positions and exposed heights, and probe tip
+  height. On the day, before the first reading, these are measured, the
+  prediction is rerun with them and tagged phantom-prediction-v1.1, every
+  time, whatever the differences. (A tolerance rule -- rerun only if an input
+  moved a prediction by > 10% of its band half-width -- was drafted first and
+  dropped: on the assumed geometry 8 of its 10 tolerances rounded to 0 mm, so
+  it would have forced the rerun anyway.)
+  Kept as a DESCRIPTIVE record (pass_criteria.json, on_day_input_sensitivity;
+  runs/phantom_sensitivity.py): the input change that moves the most
+  sensitive committed reading by 10% of its band half-width. Draft on the
+  ASSUMED geometry (production grids, label tolerance_DRAFT, not committed):
+      input                         grid x4     (x2)
+      fill depth                    0.057 mm    0.057
+      return wire x                 0.084       0.066
+      return wire y                 0.109       0.111
+      return exposed bottom         0.086       0.040
+      return exposed top            0.050       0.027
+      reference wire x              0.914       0.919
+      reference wire y              1.992       2.048
+      reference exposed bottom      0.423       0.428
+      reference exposed top         0.420       0.426
+      probe tip height              0.041       0.050
+  Most sensitive readings: G_A/G_B far from the electrode (45-60 mm) for the
+  tank and return inputs, the A - B difference for the reference wire, G_A
+  at 1-4 mm for the tip height.
+  Method note: +-2 mm central differences were dominated by re-gridding noise
+  (the fill-depth slope changed sign between steps); re-solved inputs use a
+  least-squares slope over 5 values (+-2h, h = 4-5 mm), consistent between
+  x4 and x2.

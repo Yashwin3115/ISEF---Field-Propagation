@@ -17,6 +17,9 @@ tests/test_interface_pipeline.py.)
 4. End to end (runs/phantom_compare.py on a synthetic committed set): verdict
    lines name only the verdict-bearing models; the others are printed as
    "descriptive, no verdict"; coverage is counted on averaged readings.
+5. v1.1 rule (Dec 2): always rerun with the measured on-the-day inputs. The
+   on-the-day sensitivity is descriptive only: no threshold or rounded
+   tolerance is produced, and the numbers are right on a synthetic case.
 """
 import sys
 import json
@@ -28,9 +31,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from phantom import uniform_disk_half_space, point_half_space
+from phantom import uniform_disk_half_space, point_half_space, sensitivity_from, V11_RULE
 from phantom_analysis import predict_rows, average_repeats, coverage
-from phantom_criteria import resolve_criteria, k_min, UNIFORM_DISK
+from phantom_criteria import resolve_criteria, k_min, UNIFORM_DISK, RULES
 
 ok_all = True
 def check(name, ok, detail=""):
@@ -160,6 +163,25 @@ check("end to end: verdicts only for verdict-bearing models; others descriptive;
 shutil.rmtree(tmp, ignore_errors=True)
 for sub in ("results", "figures"):
     shutil.rmtree(ROOT / sub / "phantom_comparison" / name, ignore_errors=True)
+
+# 5 ------------------------------------------------- v1.1 rule, sensitivity
+hw = {"L": np.array([1.0, 2.0, 0.5])}
+lab = {"L": ["G_A at 1 mm", "G_B at 1 mm", "A - B difference"]}
+sens = {"fill_depth_mm": {"L": np.array([0.1, 0.1, 0.1])},       # worst: A - B, 0.2 half-widths / mm
+        "probe_tip_height_mm": {"L": np.array([0.0, 0.0, 0.0])}}
+sf = sensitivity_from(sens, hw, lab)
+fd = sf["fill_depth_mm"]
+keys = set(k for v in sf.values() for k in v)
+check("v1.1: always rerun; sensitivity descriptive (no threshold, correct numbers)",
+      RULES.get("v1_1_always_rerun") is True and "every time" in V11_RULE
+      and abs(fd["max_shift_in_band_half_widths_per_mm"] - 0.2) < 1e-12
+      and abs(fd["change_moving_a_reading_by_10pct_of_its_band_mm"] - 0.5) < 1e-12
+      and fd["most_sensitive_reading"] == "L: A - B difference"
+      and sf["probe_tip_height_mm"]["change_moving_a_reading_by_10pct_of_its_band_mm"] is None
+      and not any("round" in k or "toleran" in k for k in keys)
+      and not any("toleran" in k for k in RULES),
+      f"fill depth: {fd['max_shift_in_band_half_widths_per_mm']:.2f} half-widths per mm "
+      f"({fd['most_sensitive_reading']}); no rounded/tolerance fields")
 
 print("ALL PASS" if ok_all else "SOME FAILED")
 sys.exit(0 if ok_all else 1)

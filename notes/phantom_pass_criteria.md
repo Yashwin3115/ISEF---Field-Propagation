@@ -1,6 +1,6 @@
 # Phantom pass criteria (fixed BEFORE any measurement)
 
-Written Nov 15, 2026; Rule 3 added Nov 16, 2026; amendments A1-A5 and the v1.1 tolerances added
+Written Nov 15, 2026; Rule 3 added Nov 16, 2026; amendments A1-A5 and the v1.1 rule added
 Dec 2, 2026 (all before any measurement). Committed under the same git tag as the blind
 predictions (`phantom-prediction-v1`). The numbers these rules use are the
 constants in `src/phantom_criteria.py` (RULES). `runs/phantom_predict.py`
@@ -126,29 +126,25 @@ its committed band widened by twice the measured droop's own noise. The rise
 time is reported descriptively, as its value or "not resolved" (within 3
 sample intervals of the scope), with no verdict.
 
-## v1.1 tolerances on the on-the-day inputs (Dec 2)
+## v1.1: always rerun with the measured on-the-day inputs (Dec 2)
 `phantom-prediction-v1` is tagged from the dry measurements plus the PLANNED
 fill depth, return and reference wire positions and exposed heights, and
-probe tip height. Each of these has a tolerance, written to
-`pass_criteria.json` (`v1_1_tolerances`) by `runs/phantom_predict.py`. If a
-value measured on the day differs from the planned one by more than its
-tolerance, the prediction is rerun with the measured value and tagged
-`phantom-prediction-v1.1` BEFORE the first reading.
-- **Definition:** the input change that moves any committed Part 6
-  prediction (G_A or G_B at any position, or the A − B difference, in any
-  layout) by 10% of that reading's committed band half-width. Computed by
-  central differences on grid x4 (re-solved for fill depth and the return
-  wire; read off the same solution for the reference wire and the tip
-  height), against the committed bands; `runs/phantom_tolerances.py`
-  repeats it on other grids to show x4 is adequate.
-- **Rounding:** down to 0.5 mm. Both the computed and the rounded value are
-  recorded. A rounded value of 0 means any measurable change triggers the
-  rerun.
-- **Inputs:** fill depth; return wire x, y, exposed bottom and top heights
-  (wire returns only); reference wire x, y, exposed bottom and top heights;
-  probe tip height (whole tip shifted).
-- **Not tolerance inputs:** conductivity, temperature and pH. They enter
-  through V = I·G/σ at compare time.
+probe tip height. On the day, BEFORE the first reading, these are measured,
+the prediction is rerun with the measured values, and the result is tagged
+`phantom-prediction-v1.1`. This happens **every time, whatever the size of
+the differences**; there is no threshold. The readings are compared with
+v1.1. Conductivity, temperature and pH are not rerun inputs: they enter
+through V = I·G/σ at compare time.
+
+**Sensitivity record (descriptive only).** `runs/phantom_predict.py` writes
+to `pass_criteria.json` (`on_day_input_sensitivity`), for each of these
+inputs, the largest shift of any committed Part 6 reading (G_A or G_B at any
+position, or A − B, in any layout) per mm of input change, in units of that
+reading's band half-width, and the change that would move it by 10% of its
+half-width. Computed on grid x4 (fill depth and return wire re-solved at five
+values, least-squares slope; reference wire and tip height read off the same
+solution); `runs/phantom_sensitivity.py` repeats it on other grids. No
+threshold and no verdict depends on it.
 
 ## What is not a pass condition
 The decay exponent, RMSE values, the descriptive simple models (A3), the

@@ -52,19 +52,19 @@ Three separate blind predictions, each with its own git tag, each tagged before 
    `pass_criteria.json`: the rules of `notes/phantom_pass_criteria.md` resolved for this geometry,
    including which simple models get a verdict (A3: the referenced point source; A4: the
    uniform-current disk only if it has >= 3 discriminating near-zone positions) and the
-   **v1.1 tolerance table** for the planned on-the-day inputs (fill depth, return and reference
-   wire positions and exposed heights, probe tip height). Optional grid check of the table:
-   `python runs/phantom_tolerances.py results/phantom_predictions/phantom-prediction-v1 --grids 8,4,2`
+   v1.1 rule and a DESCRIPTIVE sensitivity table for the planned on-the-day inputs (fill depth,
+   return and reference wire positions and exposed heights, probe tip height). Optional, on other grids:
+   `python runs/phantom_sensitivity.py results/phantom_predictions/phantom-prediction-v1 --grids 8,4,2`
 5. Commit and tag BEFORE any measurement (the pass-criteria file goes in the same commit):
        git add notes/phantom_setup.json notes/phantom_pass_criteria.md results/phantom_predictions figures/phantom_predictions
        git commit -m "Phantom blind prediction v1 + pass criteria"
        git tag phantom-prediction-v1 && git push && git push --tags
-6. On the day, BEFORE the first reading: measure the fill depth, the return and reference wire
-   positions and exposed heights, and the probe tip height. If any differs from the planned value
-   by more than its tolerance in `pass_criteria.json` (`v1_1_tolerances`), put the measured values
-   in `notes/phantom_setup.json`, rerun step 4 with `--label phantom-prediction-v1.1`, commit, and
-   tag `phantom-prediction-v1.1` before the first reading. (Conductivity, temperature and pH are
-   not on this list: they enter through V = I G / sigma at compare time.)
+6. On the day, BEFORE the first reading, EVERY time: measure the fill depth, the return and reference
+   wire positions and exposed heights, and the probe tip height; put the measured values in
+   `notes/phantom_setup.json`; rerun step 4 with `--label phantom-prediction-v1.1`; commit; and tag
+   `phantom-prediction-v1.1`. Do this whatever the size of the differences (no threshold). Compare
+   the readings with v1.1. (Conductivity, temperature and pH are not rerun inputs: they enter through
+   V = I G / sigma at compare time.)
 
 ### 2b. At school
 - Save every scope trace raw (never edit a raw file). One reading for the measurements CSV:

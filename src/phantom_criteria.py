@@ -37,9 +37,7 @@ RULES = {
     # Dec 2 (A1-A4, before any measurement):
     "average_repeats": True,           # A2: repeats of (layout, condition, solution, position) averaged first
     "verdict_models": "fairest referenced point source; uniform-current disk only if near-testable",  # A3/A4
-    "tolerance_fraction_of_band": 0.10,  # v1.1: an input change that moves a prediction by this share
-                                         # of its band half-width triggers a rerun
-    "tolerance_rounding_mm": 0.5,
+    "v1_1_always_rerun": True,         # v1.1: always rerun with the measured on-the-day inputs
 }
 
 UNIFORM_DISK = "uniform disk, half space"

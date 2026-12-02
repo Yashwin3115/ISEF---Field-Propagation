@@ -815,16 +815,24 @@ def design_spacing(G_traverse, r_iface, ratio_ideal, sigma_out, current_A, noise
 
 
 # ---------------------------------------------------------------------------
-# v1.1 TOLERANCES on the on-the-day inputs (rule added Dec 2, 2026)
+# v1.1 RULE and on-the-day input SENSITIVITY (Dec 2, 2026)
 # ---------------------------------------------------------------------------
 # phantom-prediction-v1 is made from the dry measurements plus PLANNED fill
 # depth, return/reference wire positions and exposed heights, and probe tip
-# height. If a value measured on the day differs from the planned one by more
-# than its tolerance, the prediction is rerun and tagged phantom-prediction-v1.1
-# before the first reading. Conductivity, temperature and pH are NOT tolerance
-# inputs: they enter through V = I G / sigma at compare time.
+# height. On the day, before the first reading, those are measured and the
+# prediction is ALWAYS rerun with the measured values and tagged
+# phantom-prediction-v1.1, whatever the size of the differences. The
+# sensitivities below are a descriptive record only (no threshold, no
+# verdict). Conductivity, temperature and pH are not on this list: they enter
+# through V = I G / sigma at compare time.
 
-TOLERANCE_INPUTS = {
+V11_RULE = ("On the day, before the first reading, measure the fill depth, the return and reference wire "
+            "positions and exposed heights, and the probe tip height; rerun the prediction with the "
+            "measured values and tag phantom-prediction-v1.1 -- every time, regardless of the size of the "
+            "differences. Conductivity, temperature and pH are not rerun inputs (V = I G / sigma at "
+            "compare time).")
+
+ON_DAY_INPUTS = {
     # name: (what it changes, needs a new solve?, step h in mm)
     # Re-solved inputs: least-squares slope over -2h, -h, 0, +h, +2h. Each new
     # solve re-grids, and with steps of 1-2 mm that re-gridding noise is as large
@@ -884,7 +892,7 @@ def input_sensitivities(setup, layout, f):
     s6 = layout_setup(setup, layout)
     base = solve_tank(setup, f, verbose=False, s6=s6)
     out = {}
-    for name, (_, resolve, h) in TOLERANCE_INPUTS.items():
+    for name, (_, resolve, h) in ON_DAY_INPUTS.items():
         if resolve:
             if _perturbed_s6(s6, name, 0.0) is None:
                 continue                                  # no wire return in this layout
@@ -919,25 +927,25 @@ def input_sensitivities(setup, layout, f):
     return out, base
 
 
-def tolerances_from(sens, half_widths, labels, fraction=0.10, unit_mm=0.5):
-    """Tolerance of each input: the change that moves ANY committed reading by
-    `fraction` of that reading's band half-width (linear, from the
-    sensitivities), and that value rounded DOWN to a practical unit."""
+def sensitivity_from(sens, half_widths, labels):
+    """DESCRIPTIVE record per input: the largest shift of any committed reading
+    per mm of input change, in units of that reading's band half-width, the
+    input change that would move it by 10% of its half-width, and which
+    reading that is. No threshold and no verdict depends on it."""
     out = {}
     for name, per_layout in sens.items():
-        best = (np.inf, None)
+        best = (0.0, None)
         for lay, d in per_layout.items():
-            hw = half_widths[lay]
-            with np.errstate(divide="ignore"):
-                t = fraction * hw / np.abs(d)
-            k = int(np.argmin(t))
-            if t[k] < best[0]:
-                best = (float(t[k]), f"{lay}: {labels[lay][k]}")
-        comp = best[0]
-        out[name] = {"description": TOLERANCE_INPUTS[name][0],
-                     "computed_mm": comp if np.isfinite(comp) else None,
-                     "rounded_mm": (float(np.floor(comp / unit_mm) * unit_mm) if np.isfinite(comp) else None),
-                     "binding_reading": best[1]}
+            with np.errstate(divide="ignore", invalid="ignore"):
+                q = np.abs(d) / half_widths[lay]
+            q = np.where(np.isfinite(q), q, 0.0)
+            k = int(np.argmax(q))
+            if q[k] > best[0]:
+                best = (float(q[k]), f"{lay}: {labels[lay][k]}")
+        out[name] = {"description": ON_DAY_INPUTS[name][0],
+                     "max_shift_in_band_half_widths_per_mm": best[0],
+                     "change_moving_a_reading_by_10pct_of_its_band_mm": (0.10 / best[0] if best[0] > 0 else None),
+                     "most_sensitive_reading": best[1]}
     return out
 
 
@@ -956,11 +964,12 @@ def committed_half_widths(ex):
                            [(D["G_hi_per_m"] - D["G_lo_per_m"]) / 2]])
 
 
-def v11_tolerances(setup, experiments, f, fraction=0.10, unit_mm=0.5, verbose=True):
-    """The v1.1 tolerance table for a committed Part 6 prediction set
-    (experiments as written to predictions.json), with the sensitivities
-    computed on grid factor f. Part 7 is not covered (its inputs are not
-    on this list)."""
+def on_day_sensitivity(setup, experiments, f, verbose=True):
+    """DESCRIPTIVE sensitivity of a committed Part 6 prediction set
+    (experiments as written to predictions.json) to the on-the-day inputs,
+    computed on grid factor f. Not a threshold: the v1.1 rule (Dec 2) reruns
+    the prediction with the measured values every time. Part 7 is not
+    covered (its inputs are not on this list)."""
     sens, hw, labels = {}, {}, {}
     for lay, ex in experiments.items():
         sd, base = input_sensitivities(setup, None if lay == "baseline" else lay, f)
@@ -970,13 +979,6 @@ def v11_tolerances(setup, experiments, f, fraction=0.10, unit_mm=0.5, verbose=Tr
             sens.setdefault(k, {})[lay] = v
         if verbose:
             print(f"  sensitivities for {lay} on grid x{f:g} done")
-    tol = tolerances_from(sens, hw, labels, fraction, unit_mm)
-    return {"rule": (f"If a value measured on the day differs from the planned one by more than its "
-                     f"tolerance, rerun the prediction and tag phantom-prediction-v1.1 before the first "
-                     f"reading. Tolerance = the input change that moves any committed prediction by "
-                     f"{fraction:.0%} of that reading's band half-width (slopes on grid x{f:g}), "
-                     f"rounded down to {unit_mm:g} mm. A rounded value of 0 means: any measurable change "
-                     f"triggers the rerun. Conductivity, temperature and pH are not tolerance inputs "
-                     f"(V = I G / sigma at compare time)."),
-            "fraction_of_band_half_width": fraction, "rounding_unit_mm": unit_mm,
-            "sensitivity_grid_factor": f, "inputs": tol}
+    return {"role": "descriptive: no threshold, no verdict",
+            "v1_1_rule": V11_RULE,
+            "sensitivity_grid_factor": f, "inputs": sensitivity_from(sens, hw, labels)}
