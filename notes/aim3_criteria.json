@@ -1,0 +1,28 @@
+{
+  "_comment": "Activation criterion for every Aim 3 threshold (and any future Kolber or Mena neuron analysis). Committed and tagged aim3-criteria-v1 BEFORE the #1/#3/#4/#5 runs. Do not edit after the tag; a change is a new file and a new tag. Read by runs/aim3_*.py.",
+  "version": "aim3-criteria-v1",
+  "primary": {
+    "name": "propagated action potential",
+    "level_mV": 0.0,
+    "check_distance_um": 500.0,
+    "check_where": "every compartment at least check_distance_um along the axon from the compartment nearest the stimulating pad, in each direction the axon extends that far (for a neuron-like axon: down the axon from the soma end)",
+    "window_after_pulse_end_ms": 2.0,
+    "rule": "the axon is ACTIVATED by a pulse if the membrane potential at a check compartment rises above level_mV at any time from pulse onset until window_after_pulse_end_ms after the end of the last phase"
+  },
+  "threshold_search": {
+    "method": "bisection on the pulse amplitude, same pulse shape, all axons at once",
+    "amplitude_range_V": [0.0, 3.0],
+    "iterations": 11,
+    "resolution_note": "3 V / 2^11 = 1.5 mV; threshold reported as the upper end of the final bracket",
+    "not_activated": "if 3.0 V does not activate, the threshold is reported as '> 3 V' (NaN in files)",
+    "monotonicity_check": "after the search, the axon is also run at 1.5 x threshold; if it is NOT activated there (block), the threshold is flagged as non-monotonic and reported with that flag"
+  },
+  "sensitivity_alternatives": {
+    "level_minus20": {"level_mV": -20.0, "description": "same site and window, lower crossing level"},
+    "level_plus20": {"level_mV": 20.0, "description": "same site and window, higher crossing level"},
+    "local_only": {"level_mV": 0.0, "check_where": "the compartment nearest the stimulating pad only (no propagation required)"},
+    "window_1p5": {"window_after_pulse_end_ms": 1.5, "description": "shorter window (what runs/aim3_maps.py used)"},
+    "window_2p5": {"window_after_pulse_end_ms": 2.5, "description": "longer window (what runs/aim3_activation.py used)"}
+  },
+  "existing_results": "The Nov 10-26 Aim 3 results already used a propagated criterion at 0 mV and 500 um: runs/aim3_activation.py checks the compartments 500 um either side of the axon centre (over the pad) within 3 ms of t = 0 with the pulse starting at 0.1 ms (2.5 ms after a 200 us/phase pulse ends); runs/aim3_maps.py checks 500 um down the axon from the soma end within 2 ms (1.5 ms after the pulse ends). Neither had the 1.5 x threshold block check."
+}

@@ -104,11 +104,14 @@ RING_GAP, RING_WIDTH = 0.1 * mm, 0.05 * mm     # assumed periphery ring
 
 
 def build_grid(chip, stim_xy, depth, half_width, n_pad=8, growth=1.10,
-               h_array=50 * um, h_far=0.5 * mm, ring=False):
+               h_array=50 * um, h_far=0.5 * mm, ring=False, extra_x_zone=None):
     """Graded grid: about 2 * n_pad cells across the pad's narrow side, growing
     by `growth` per cell, at most h_array over the array (+ 0.2 mm margin),
     at most h_far out to the well walls. ring=True also refines smoothly down
-    to RING_WIDTH / 4 * (h_array / 50 um) across the periphery return ring."""
+    to RING_WIDTH / 4 * (h_array / 50 um) across the periphery return ring.
+    extra_x_zone=(x_lo, x_hi) keeps the array spacing h_array over that x range
+    too (used to sample the field beyond the array edge; default None leaves
+    the grid exactly as before)."""
     px, py = CHIPS[chip]["pad_x"] / 2, CHIPS[chip]["pad_y"] / 2
     h = min(px, py) / n_pad
     hx = px / max(1, round(px / h))
@@ -117,6 +120,8 @@ def build_grid(chip, stim_xy, depth, half_width, n_pad=8, growth=1.10,
     m = 0.2 * mm
     zx = [(-ax - m, ax + m, h_array)]
     zy = [(-ay - m, ay + m, h_array)]
+    if extra_x_zone is not None:
+        zx.append((extra_x_zone[0], extra_x_zone[1], h_array))
     if ring:
         hr = RING_WIDTH / 4 * (h_array / (50 * um))
         for zs, a in [(zx, ax), (zy, ay)]:
@@ -186,7 +191,8 @@ def transfer_run(params=None, n_pad=8, growth=1.10, h_array=50 * um, h_far=0.5 *
     chip = CHIPS[p["chip"]]
     sx, sy = electrode_xy(*p["stim_col_row"])
     x, y, z = build_grid(p["chip"], (sx, sy), p["depth_m"], p["well_half_width_m"],
-                         n_pad, growth, h_array, h_far, ring=(p["return"] == "periphery"))
+                         n_pad, growth, h_array, h_far, ring=(p["return"] == "periphery"),
+                         extra_x_zone=p.get("extra_x_zone_m"))
     shape = (len(x), len(y), len(z))
     stim = rectangle_on_substrate(x, y, z, (sx, sy), chip["pad_x"], chip["pad_y"])
     ret = return_mask(p["return"], x, y, z)

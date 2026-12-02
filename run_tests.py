@@ -55,6 +55,8 @@ QUICK = [
     ("Anisotropic design (quick)",   ["runs/aniso_design.py", "--quick"]),
     ("Saturation map (quick)",       ["runs/saturation_map.py", "--quick"]),
     ("Aim 2 budget study (quick)",   ["runs/aim2_budget.py", "--quick"]),
+    ("Space constant (quick)",       ["tests/test_space_constant.py"]),
+    ("Aim 3 activation criterion",   ["tests/test_aim3_criteria.py"]),
     ("Stimulator sweep (quick)",     ["runs/stimulator_sweep.py", "--quick"]),
 ]
 SLOW = [

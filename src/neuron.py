@@ -231,7 +231,7 @@ class Axon:
         self.lu = splu(M.tocsc())
 
     def run(self, t_end_ms, Ve_fn=None, I_inj_fn=None, record=None, n_axons=1,
-            fire_check=None):
+            fire_check=None, fire_level_mV=0.0, fire_until_ms=None):
         """Integrate from rest.
 
         Ve_fn(step) -> (n, n_axons) extracellular potential in mV at the END of
@@ -239,7 +239,10 @@ class Axon:
         I_inj_fn(step) -> (n, n_axons) injected current density, uA/cm^2
         record: list of compartment indices to store V(t) for (or None)
         fire_check: indices of compartments; returns, per axon, whether any of
-            them ever exceeded 0 mV (an action potential arrived there)
+            them ever exceeded fire_level_mV (default 0 mV: an action potential
+            arrived there), counting only steps that end at or before
+            fire_until_ms (default: the whole run). The activation criterion
+            these implement is fixed in notes/aim3_criteria.md.
         """
         n, dt, mem = self.n, self.dt, self.mem
         Cdt = mem.C / dt
@@ -273,8 +276,8 @@ class Axon:
             V = self.lu.solve(rhs)
             if V.ndim == 1:
                 V = V[:, None]
-            if fire_check is not None:
-                fired |= np.any(V[fire_check] > 0.0, axis=0)
+            if fire_check is not None and (fire_until_ms is None or (s + 1) * dt <= fire_until_ms + 1e-12):
+                fired |= np.any(V[fire_check] > fire_level_mV, axis=0)
             if record is not None:
                 traces.append(V[record].copy())
         out = {"V": V, "fired": fired}
@@ -311,7 +314,7 @@ def straight_axon_points(center_xyz, direction_xy, length_m, n, start=False):
 
 
 def thresholds(axon, Phi_V_per_A, i_unit_A, t_end_ms, fire_check, amp_max_V=3.0,
-               iterations=12):
+               iterations=12, fire_level_mV=0.0, fire_until_ms=None):
     """Lowest stimulus amplitude (V) that makes each axon fire.
 
     Phi_V_per_A: (n, n_axons) field along each axon per ampere delivered
@@ -330,7 +333,8 @@ def thresholds(axon, Phi_V_per_A, i_unit_A, t_end_ms, fire_check, amp_max_V=3.0,
                 return None
             return Phi_mV * (amps * i_unit_A[s])[None, :]
         return axon.run(t_end_ms, Ve_fn=lambda s: Ve(s) if s < len(i_unit_A) else None,
-                        n_axons=n_ax, fire_check=fire_check)["fired"]
+                        n_axons=n_ax, fire_check=fire_check, fire_level_mV=fire_level_mV,
+                        fire_until_ms=fire_until_ms)["fired"]
 
     top = fires(hi)
     for _ in range(iterations):

@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (41 tests)
+    python run_tests.py              # ~10 min, all should PASS (43 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -22,6 +22,7 @@ notes/ASSUMPTIONS.md.
 | 7-13 blind prediction v1 | already committed + tagged `provisional-prediction-v1` | results/predictions/ |
 | pad size 8.75x12 vs 5x9 um | `python runs/pad_size_sensitivity.py` (~3 min) | results/runs/pad_size/ |
 | stimulator output resistance 0-100 kOhm | `python runs/stimulator_sweep.py` (~2 min) | results/runs/stimulator_sweep/ |
+| report for Dr. Muller: predicted space constant (Hub Nov 29, deliverable 1) | `python runs/space_constant.py` (~30-40 min, ~6 GB) | results/runs/space_constant/ (summary.json, profiles.csv, table.csv, outline.md), figures/runs/space_constant/ |
 | 15 prediction v2 | after Dr. Muller replies: edit PROVISIONAL in src/maxone.py, `python runs/predict_array.py --label prediction-v2`, commit, `git tag prediction-v2` BEFORE opening his recordings | results/runs/prediction-v2/ |
 
 ## 2. Phantom -- the PRIMARY validation (Nov 15). Predictions BEFORE Nov 21
@@ -94,10 +95,15 @@ experiment uses its own shallow fill and its own 0.5 mm electrode (`anisotropic.
 | 32 real artifacts + software spikes (one scope channel) | `python runs/aim2_scope.py data/phantom/raw/artifact_*.csv --phase-us 200 --template results/interface_predictions/phantom-interface-prediction-v1/probe_trace_200us.csv` (seconds). Needs 40-60 single sweeps (NOT scope-averaged), stimulus on, at one probe position, with a time base giving 1, 2, 2.5, 5 or 10 us per sample and at least 0.3 ms before the pulse and 1.5 ms after it. `--demo` runs it on made-up traces | results/runs/aim2_scope/ |
 
 ## 4. Aim 3 (Part 5)
+FIRST, once: commit `notes/aim3_criteria.md` and `notes/aim3_criteria.json`, then `git tag aim3-criteria-v1`
+and push the tag. Every new Aim 3 run below reads that file and records the commit it ran on; none may
+run before the tag.
 | Plan step | Command | Output |
 |---|---|---|
 | 34-38 thresholds vs distance, membranes | `python runs/aim3_activation.py` (~30-60 min) | results/runs/aim3/ |
 | 38-43 maps, sweeps, resolvability, Jaccard, Ronchi | `python runs/aim3_maps.py` (~45-60 min) | results/runs/aim3_maps/ |
+| Hub #5 activation-criterion sensitivity | `python runs/aim3_criteria_sensitivity.py` (~15 min) | results/runs/aim3_criteria/ |
+| Hub #1 numerical trust: dt and dx convergence, stiff-ODE (BDF) cross-check; `--radau` optional | `python runs/aim3_numerics.py` (~1 h) | results/runs/aim3_numerics/, figures/runs/aim3_numerics/ |
 
 ## 5. Part 3 (PARKED Nov 15: only if Dr. Muller sends recordings; prediction v2 waits for his reply)
 Convert his file to `data/array/areas.csv` (col,row,area_Vs,clipped), then
