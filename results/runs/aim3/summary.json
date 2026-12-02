@@ -1,0 +1,6654 @@
+{
+  "status": "PROVISIONAL settings (see maxone.PROVISIONAL)",
+  "quick": false,
+  "settings": {
+    "chip": "MaxOne",
+    "sigma_S_per_m": 1.5,
+    "depth_m": 0.0035,
+    "well_half_width_m": 0.0095,
+    "stim_col_row": [
+      110,
+      60
+    ],
+    "return": "top_plate",
+    "anisotropy": null,
+    "status": "provisional -- awaiting lab answers (email Nov 9, 2026)",
+    "R_pad_to_return_ohm": 26907.417191550154,
+    "axon_diameter_um": 1.0,
+    "axon_length_mm": 2.0,
+    "compartments": 1000,
+    "dt_ms": 0.001,
+    "main_membrane": "Na 8000 37C",
+    "sensitivity_membranes": [
+      "Na 2000 37C",
+      "Na 30000 37C",
+      "HH squid 6.3C"
+    ],
+    "pulse": "biphasic, positive first, 200 us/phase",
+    "grid": {
+      "n_pad": 8,
+      "growth": 1.1,
+      "h_array": 4.9999999999999996e-05,
+      "h_far": 0.0005
+    }
+  },
+  "thresholds": [
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 125.9765625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 131.8359375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 325.1953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 641.6015625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1051.7578125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": 2188.4765625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 125.9765625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 139.16015625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 335.44921875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 662.109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1076.66015625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": 2219.23828125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 124.51171875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 161.1328125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 388.18359375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 703.125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1114.74609375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": 2255.859375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 235.83984375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 268.06640625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 423.33984375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 713.37890625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1114.74609375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": 2247.0703125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 235.83984375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 275.390625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 436.5234375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 733.88671875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1139.6484375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": 2276.3671875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 235.83984375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 285.64453125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 467.28515625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 769.04296875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1174.8046875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": 2312.98828125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 767.578125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 815.91796875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 968.26171875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 1231.93359375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1611.328125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": 2730.46875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 770.5078125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 821.77734375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 977.05078125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 1246.58203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1630.37109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": 2755.37109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 771.97265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 826.171875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 988.76953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 1264.16015625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1653.80859375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": 2787.59765625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 33.69140625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 158.203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 385.25390625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 700.1953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1108.88671875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": 2245.60546875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 33.69140625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 158.203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 385.25390625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 700.1953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1108.88671875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": 2245.60546875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 33.69140625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 158.203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 385.25390625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 700.1953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1108.88671875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": 2245.60546875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 155.2734375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 238.76953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 448.2421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 757.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1164.55078125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": 2301.26953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 155.2734375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 238.76953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 448.2421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 757.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1164.55078125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": 2301.26953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 155.2734375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 238.76953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 448.2421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 757.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1164.55078125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": 2301.26953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 697.265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 757.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 933.10546875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 1221.6796875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1618.65234375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": 2759.765625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 697.265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 757.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 933.10546875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 1221.6796875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1618.65234375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": 2759.765625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 697.265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 757.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 933.10546875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 1221.6796875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1618.65234375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": 2759.765625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 197.75390625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 209.47265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 524.4140625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 1056.15234375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1765.13671875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 199.21875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 221.19140625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 540.52734375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 1092.7734375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1810.546875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 197.75390625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 254.8828125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 629.8828125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 1166.015625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1879.39453125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 376.46484375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 430.6640625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 687.01171875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 1180.6640625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1875.0
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 379.39453125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 442.3828125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 710.44921875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 1215.8203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1918.9453125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 379.39453125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 459.9609375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 764.6484375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 1277.34375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1983.3984375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 1275.87890625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 1359.375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 1621.58203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 2081.54296875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 2752.44140625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 1281.73828125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 1369.62890625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 1639.16015625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 2109.375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 2787.59765625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 1286.1328125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 1378.41796875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 1659.66796875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 2143.06640625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 2834.47265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 54.19921875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 251.953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 624.0234375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 1157.2265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1866.2109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 54.19921875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 251.953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 624.0234375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 1157.2265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1866.2109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 54.19921875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 251.953125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 624.0234375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 1157.2265625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1866.2109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 246.09375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 382.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 730.95703125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 1255.37109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1962.890625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 246.09375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 382.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 730.95703125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 1255.37109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1962.890625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 246.09375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 382.32421875
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 730.95703125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 1255.37109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1962.890625
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 1152.83203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 1255.37109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 1560.05859375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 2063.96484375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 2767.08984375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 1152.83203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 1255.37109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 1560.05859375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 2063.96484375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 2767.08984375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 1152.83203125
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 1255.37109375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 1560.05859375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 2063.96484375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 2767.08984375
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 166.9921875
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 177.24609375
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 424.8046875
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 815.91796875
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 1321.2890625
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": 2718.75
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 164.0625
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 191.89453125
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 439.453125
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 840.8203125
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 1352.05078125
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": 2756.8359375
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 164.0625
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 209.47265625
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 498.046875
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 889.16015625
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 1395.99609375
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": 2802.24609375
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": 96.6796875
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": 102.5390625
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 253.41796875
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 500.9765625
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": 818.84765625
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": 1693.359375
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": 2931.15234375
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": 98.14453125
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": 106.93359375
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 260.7421875
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 517.08984375
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": 837.890625
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": 1716.796875
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": 2957.51953125
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": 98.14453125
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": 124.51171875
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 301.7578125
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 549.31640625
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": 867.1875
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": 1746.09375
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": 2988.28125
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 0.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 5.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 10.0,
+      "threshold_mV": 1448.73046875
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 15.0,
+      "threshold_mV": 2204.58984375
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 20.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 0.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 5.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 10.0,
+      "threshold_mV": 1494.140625
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 15.0,
+      "threshold_mV": 2245.60546875
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 20.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 0.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 5.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 10.0,
+      "threshold_mV": 1530.76171875
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 15.0,
+      "threshold_mV": 2299.8046875
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 20.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 30.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 40.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 50.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 75.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 100.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 150.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 200.0,
+      "threshold_mV": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "y0_um": 300.0,
+      "threshold_mV": null
+    }
+  ],
+  "reach": [
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 0.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 0.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 0.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "full",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 5.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 8000 37C",
+      "impedance": "|Z| 600 kOhm",
+      "model": "point",
+      "z0_um": 15.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 5.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 2000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 15.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 15.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": 10.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "Na 30000 37C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": 15.0,
+      "all_inner_offsets_fire": true
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 0,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 45,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 400,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 500,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    },
+    {
+      "membrane": "HH squid 6.3C",
+      "impedance": "|Z| 300 kOhm",
+      "model": "full",
+      "z0_um": 1.0,
+      "angle_deg": 90,
+      "amplitude_mV": 600,
+      "max_offset_firing_um": null,
+      "all_inner_offsets_fire": null
+    }
+  ]
+}

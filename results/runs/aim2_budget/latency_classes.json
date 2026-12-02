@@ -1,0 +1,353 @@
+{
+  "source": "Wagenaar et al. 2002, conference abstract",
+  "classes": [
+    {
+      "name": "direct, precisely timed responses (1.5-20 ms)",
+      "from_ms": 1.5,
+      "to_ms": 20.0
+    },
+    {
+      "name": "synaptic responses (from ~5 ms)",
+      "from_ms": 5.0,
+      "to_ms": null
+    }
+  ],
+  "by_condition": {
+    "HP off | variability none": {
+      "no correction": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "blanking 1 ms + interpolation": {
+        "earliest_ms": 1.5,
+        "observable": "recovers from 1.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "per-channel average": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank fixed": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "low-rank per-pulse": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics fixed": {
+        "earliest_ms": 0.5,
+        "observable": "recovers from 0.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics per-pulse": {
+        "earliest_ms": 0.5,
+        "observable": "recovers from 0.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "SALPA (original implementation)": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original), forced peg over the stimulus": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed, scale + tau only": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      }
+    },
+    "HP off | variability low": {
+      "no correction": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "blanking 1 ms + interpolation": {
+        "earliest_ms": 1.5,
+        "observable": "recovers from 1.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "per-channel average": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank fixed": {
+        "earliest_ms": 1.5,
+        "observable": "recovers from 1.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "low-rank per-pulse": {
+        "earliest_ms": 1.5,
+        "observable": "recovers from 1.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics fixed": {
+        "earliest_ms": 0.5,
+        "observable": "recovers from 0.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics per-pulse": {
+        "earliest_ms": 0.5,
+        "observable": "recovers from 0.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "SALPA (original implementation)": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original), forced peg over the stimulus": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed, scale + tau only": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      }
+    },
+    "HP off | variability medium": {
+      "no correction": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "blanking 1 ms + interpolation": {
+        "earliest_ms": 1.5,
+        "observable": "recovers from 1.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "per-channel average": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank fixed": {
+        "earliest_ms": 1.5,
+        "observable": "recovers from 1.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "low-rank per-pulse": {
+        "earliest_ms": 1.5,
+        "observable": "recovers from 1.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics fixed": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics per-pulse": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "SALPA (original implementation)": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original), forced peg over the stimulus": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed, scale + tau only": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      }
+    },
+    "HP off | variability high": {
+      "no correction": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "blanking 1 ms + interpolation": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "per-channel average": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank fixed": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank per-pulse": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics per-pulse": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original implementation)": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original), forced peg over the stimulus": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed, scale + tau only": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      }
+    },
+    "HP 300.0 | variability none": {
+      "no correction": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "blanking 1 ms + interpolation": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "per-channel average": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank fixed": {
+        "earliest_ms": 2.0,
+        "observable": "recovers from 2.0 ms; covers the whole of: synaptic responses (from ~5 ms)"
+      },
+      "low-rank per-pulse": {
+        "earliest_ms": 0.5,
+        "observable": "recovers from 0.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics fixed": {
+        "earliest_ms": 0.25,
+        "observable": "recovers from 0.25 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics per-pulse": {
+        "earliest_ms": 0.25,
+        "observable": "recovers from 0.25 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "SALPA (original implementation)": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original), forced peg over the stimulus": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed, scale + tau only": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      }
+    },
+    "HP 300.0 | variability low": {
+      "no correction": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "blanking 1 ms + interpolation": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "per-channel average": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank fixed": {
+        "earliest_ms": 2.0,
+        "observable": "recovers from 2.0 ms; covers the whole of: synaptic responses (from ~5 ms)"
+      },
+      "low-rank per-pulse": {
+        "earliest_ms": 0.5,
+        "observable": "recovers from 0.5 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics fixed": {
+        "earliest_ms": 0.25,
+        "observable": "recovers from 0.25 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "physics per-pulse": {
+        "earliest_ms": 0.25,
+        "observable": "recovers from 0.25 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "SALPA (original implementation)": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original), forced peg over the stimulus": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed, scale + tau only": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      }
+    },
+    "HP 300.0 | variability medium": {
+      "no correction": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "blanking 1 ms + interpolation": {
+        "earliest_ms": 1.0,
+        "observable": "recovers from 1.0 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "per-channel average": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank fixed": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank per-pulse": {
+        "earliest_ms": 2.0,
+        "observable": "recovers from 2.0 ms; covers the whole of: synaptic responses (from ~5 ms)"
+      },
+      "physics fixed": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics per-pulse": {
+        "earliest_ms": 0.25,
+        "observable": "recovers from 0.25 ms; covers the whole of: direct, precisely timed responses (1.5-20 ms); synaptic responses (from ~5 ms)"
+      },
+      "SALPA (original implementation)": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original), forced peg over the stimulus": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed, scale + tau only": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      }
+    },
+    "HP 300.0 | variability high": {
+      "no correction": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "blanking 1 ms + interpolation": {
+        "earliest_ms": 2.0,
+        "observable": "recovers from 2.0 ms; covers the whole of: synaptic responses (from ~5 ms)"
+      },
+      "per-channel average": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank fixed": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "low-rank per-pulse": {
+        "earliest_ms": 2.0,
+        "observable": "recovers from 2.0 ms; covers the whole of: synaptic responses (from ~5 ms)"
+      },
+      "physics fixed": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics per-pulse": {
+        "earliest_ms": 2.0,
+        "observable": "recovers from 2.0 ms; covers the whole of: synaptic responses (from ~5 ms)"
+      },
+      "SALPA (original implementation)": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "SALPA (original), forced peg over the stimulus": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      },
+      "physics fixed, scale + tau only": {
+        "earliest_ms": null,
+        "observable": "no delay bin up to 2.5 ms meets the criteria"
+      }
+    }
+  }
+}

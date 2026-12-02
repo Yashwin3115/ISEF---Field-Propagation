@@ -1,0 +1,111 @@
+{
+  "grid": {
+    "n_pad": 8,
+    "growth": 1.1,
+    "h_array": 4.9999999999999996e-05,
+    "h_far": 0.0005
+  },
+  "R_solution_ohm": 26907.417191550154,
+  "Z_electrode_ohm": 450000.0,
+  "C_nF": 0.353677651315323,
+  "transfer_ohm": {
+    "1": 6046.540318447614,
+    "10": 585.281100091858,
+    "100": 40.42990358941408
+  },
+  "rows": [
+    {
+      "R_src_ohm": 0.0,
+      "R_src_over_Z_electrode": 0.0,
+      "tau_us": 9.516552115269004,
+      "peak_current_uA": 36.96972351477095,
+      "charge_phase1_pC": 176.8388255257027,
+      "peak_artifact_1p_mV": 223.53892379392335,
+      "peak_artifact_1p_sampled_mV": 42.47661022669831,
+      "peak_artifact_10p_mV": 21.63768044881697,
+      "peak_artifact_10p_sampled_mV": 4.111567252070816,
+      "peak_artifact_100p_mV": 1.494682357429484,
+      "peak_artifact_100p_sampled_mV": 0.2840178293413643
+    },
+    {
+      "R_src_ohm": 1000.0,
+      "R_src_over_Z_electrode": 0.0022222222222222222,
+      "tau_us": 9.870229766584327,
+      "peak_current_uA": 35.65170733618947,
+      "charge_phase1_pC": 176.83882537744805,
+      "peak_artifact_1p_mV": 215.56948582976418,
+      "peak_artifact_1p_sampled_mV": 42.43418297442887,
+      "peak_artifact_10p_mV": 20.866270489877934,
+      "peak_artifact_10p_sampled_mV": 4.107460462473074,
+      "peak_artifact_100p_mV": 1.441395090400147,
+      "peak_artifact_100p_sampled_mV": 0.28373414154165116
+    },
+    {
+      "R_src_ohm": 3000.0,
+      "R_src_over_Z_electrode": 0.006666666666666667,
+      "tau_us": 10.577585069214972,
+      "peak_current_uA": 33.27884077274904,
+      "charge_phase1_pC": 176.83882457129158,
+      "peak_artifact_1p_mV": 201.22185248362544,
+      "peak_artifact_1p_sampled_mV": 42.33229629954157,
+      "peak_artifact_10p_mV": 19.477476537256337,
+      "peak_artifact_10p_sampled_mV": 4.097598236799856,
+      "peak_artifact_100p_mV": 1.3454603240097063,
+      "peak_artifact_100p_sampled_mV": 0.2830528811471456
+    },
+    {
+      "R_src_ohm": 10000.0,
+      "R_src_over_Z_electrode": 0.022222222222222223,
+      "tau_us": 13.053328628422234,
+      "peak_current_uA": 26.991235137351673,
+      "charge_phase1_pC": 176.83878644550285,
+      "peak_artifact_1p_mV": 163.2035915026968,
+      "peak_artifact_1p_sampled_mV": 41.80055551789459,
+      "peak_artifact_10p_mV": 15.797459794027198,
+      "peak_artifact_10p_sampled_mV": 4.046127839968705,
+      "peak_artifact_100p_mV": 1.091253034362334,
+      "peak_artifact_100p_sampled_mV": 0.2794974217597406
+    },
+    {
+      "R_src_ohm": 30000.0,
+      "R_src_over_Z_electrode": 0.06666666666666667,
+      "tau_us": 20.12688165472869,
+      "peak_current_uA": 17.528378119178136,
+      "charge_phase1_pC": 176.83027477170737,
+      "peak_artifact_1p_mV": 105.98604501460554,
+      "peak_artifact_1p_sampled_mV": 39.18463771155092,
+      "peak_artifact_10p_mV": 10.259028428418633,
+      "peak_artifact_10p_sampled_mV": 3.792917380629573,
+      "peak_artifact_100p_mV": 0.7086706374371673,
+      "peak_artifact_100p_sampled_mV": 0.26200621205331803
+    },
+    {
+      "R_src_ohm": 100000.0,
+      "R_src_over_Z_electrode": 0.2222222222222222,
+      "tau_us": 44.8843172468013,
+      "peak_current_uA": 7.825296530397671,
+      "charge_phase1_pC": 174.78574920005175,
+      "peak_artifact_1p_mV": 47.31597097485774,
+      "peak_artifact_1p_sampled_mV": 28.561353721084274,
+      "peak_artifact_10p_mV": 4.579998161856149,
+      "peak_artifact_10p_sampled_mV": 2.7646256612212006,
+      "peak_artifact_100p_mV": 0.31637598428255437,
+      "peak_artifact_100p_sampled_mV": 0.1909741300828795
+    }
+  ],
+  "peak_artifact_band_mV": {
+    "1 pitches": [
+      47.31597097485774,
+      223.53892379392335
+    ],
+    "10 pitches": [
+      4.579998161856149,
+      21.63768044881697
+    ],
+    "100 pitches": [
+      0.31637598428255437,
+      1.494682357429484
+    ]
+  },
+  "assumption": "R_src 0-100 kOhm assumed; no published value found"
+}
