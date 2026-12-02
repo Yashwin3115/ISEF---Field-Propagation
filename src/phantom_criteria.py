@@ -34,7 +34,31 @@ RULES = {
     "reciprocity_floor_rel": 0.02,     # allowed forward/swapped difference before noise
     "flatness_floor_rel": 0.02,        # allowed spread of A - B across positions before noise
     "near_radius_multiple": 1.5,       # "near the electrode" = within this many disk radii of its centre
+    # Dec 2 (A1-A4, before any measurement):
+    "average_repeats": True,           # A2: repeats of (layout, condition, solution, position) averaged first
+    "verdict_models": "fairest referenced point source; uniform-current disk only if near-testable",  # A3/A4
+    "tolerance_fraction_of_band": 0.10,  # v1.1: an input change that moves a prediction by this share
+                                         # of its band half-width triggers a rerun
+    "tolerance_rounding_mm": 0.5,
 }
+
+UNIFORM_DISK = "uniform disk, half space"
+
+
+def model_role(label, fairest, entry):
+    """A3/A4: which simple models get a Rule 2/3 verdict. Only the fairest
+    point source (the referenced one) and, if it has >= min_discriminating
+    discriminating positions NEAR the electrode, the uniform-current disk.
+    Every other simple model is reported descriptively, with no verdict."""
+    if label == fairest:
+        return "verdict", "fairest simple model (point source referenced to the reference wire)"
+    if label == UNIFORM_DISK:
+        if entry["near_testable"]:
+            return "verdict", (f"uniform-current disk with {len(entry['near_positions'])} discriminating "
+                               f"near-zone positions")
+        return "descriptive", (f"uniform-current disk: only {len(entry['near_positions'])} discriminating "
+                               f"near-zone positions (needs {RULES['min_discriminating']})")
+    return "descriptive", "reported for comparison only (A3)"
 
 
 def k_min(n, p=None, conf=None):
@@ -82,12 +106,14 @@ def resolve_criteria(experiments, derived, part7, setup, md_path=None):
         rows = ex["rows"]
         d = [r["distance_mm"] for r in rows]
         e = {"n_positions": len(rows),
-             "coverage_needed_per_condition": f"k_min(n) of n readings (n = {len(rows)} per session and "
-                                              f"pulse setting -> {k_min(len(rows))})",
+             "coverage_needed_per_condition": f"k_min(n) of n averaged readings (repeats of a position in "
+                                              f"one solution averaged first, A2; n = {len(rows)} per "
+                                              f"solution -> {k_min(len(rows))})",
              "simple_models_condition_B": {}}
         for label, key in (("point, full space", "G_point_full_space_per_m"),
                            ("point, half space", "G_point_half_space_per_m"),
                            ("disk, half space", "G_disk_half_space_per_m"),
+                           (UNIFORM_DISK, "G_uniform_disk_half_space_per_m"),
                            ("point, full space, referenced", "G_point_full_space_referenced_per_m"),
                            ("point, half space, referenced", "G_point_half_space_referenced_per_m")):
             if key not in rows[0]:
@@ -108,9 +134,11 @@ def resolve_criteria(experiments, derived, part7, setup, md_path=None):
         best = "point, full space, referenced" if ex.get("setup_part6", {}).get("support", {}).get("type") == "post" \
             else "point, half space, referenced"
         e["fairest_simple_model"] = best if best in sm else None
+        for label, v in sm.items():
+            v["role"], v["role_reason"] = model_role(label, e["fairest_simple_model"], v)
         L.append(f"{name}: full model needs >= {k_min(len(rows))}/{len(rows)} readings covered per series; "
                  "simple models differ from it at: " + "; ".join(
-                     f"{k} {len(v['distances_mm'])} positions" for k, v in sm.items()))
+                     f"{k} {len(v['distances_mm'])} positions ({v['role']})" for k, v in sm.items()))
         if best in sm:
             L.append(f"   fairest simple model here ({best}): distinguishable at "
                      f"{', '.join(f'{v:g}' for v in sm[best]['distances_mm']) or 'no'} mm")
@@ -120,6 +148,10 @@ def resolve_criteria(experiments, derived, part7, setup, md_path=None):
                      f"{'testable' if b_['near_testable'] else 'NOT testable'}; FAR (tank and return test): "
                      f"{', '.join(f'{v:g}' for v in b_['far_distances_mm']) or 'none'} mm -> "
                      f"{'testable' if b_['far_testable'] else 'NOT testable'}")
+        if UNIFORM_DISK in sm:
+            u_ = sm[UNIFORM_DISK]
+            L.append(f"   uniform-current disk: near-zone discriminating positions "
+                     f"{', '.join(f'{v:g}' for v in u_['near_distances_mm']) or 'none'} mm -> {u_['role'].upper()}")
     C["derived"] = {}
     def ratio_block(rows, simple):
         usable = [k for k, q in enumerate(rows) if q["usable"]]

@@ -5,6 +5,9 @@ made-up data: runs/interface_predict.py --demo, then runs/interface_compare.py.
 2. traces generated FROM the predicted probe trace (plus scope noise and 8-bit
    quantization, 64 traces) pass the committed rule
 3. traces whose plateau droops twice as much do NOT pass
+4. (A1, Dec 2) the verdict is on the droop ONLY: traces with a rise far slower
+   than the committed bound still pass, and the rise time is reported with no
+   verdict
 """
 import sys
 import json
@@ -51,7 +54,7 @@ if widths:
         line = [l for l in c.stdout.splitlines() if l.startswith("DROOP")]
         return c, (line[0] if line else c.stderr[-300:])
     c1, l1 = compare(write("good", v))
-    check("traces made from the prediction pass", c1.returncode == 0 and "VERDICT: interface prediction PASSES" in c1.stdout, l1)
+    check("traces made from the prediction pass", c1.returncode == 0 and "VERDICT (plateau droop only): interface prediction PASSES" in c1.stdout, l1)
     # twice the droop: tilt the first phase about its middle
     droop = pred["widths"][w]["droop"][1]
     level = np.interp(0.5 * ph, t, v)
@@ -59,5 +62,19 @@ if widths:
     v2 = v.copy(); v2[in_phase] -= level * droop * ((t[in_phase] - 0.5 * ph) / (0.8 * ph))
     c2, l2 = compare(write("bad", v2))
     check("twice the droop does not pass", c2.returncode == 0 and "DOES NOT PASS" in c2.stdout, l2)
+    # A1: a slow edge (time constant 1% of the phase, far slower than the committed
+    # rise-time bound) with the predicted droop: still passes, rise time has no verdict
+    tau = 0.01 * ph
+    v3 = v.copy(); post = t > 0
+    v3[post] = v[post] * (1 - np.exp(-t[post] / tau))
+    c3, l3 = compare(write("slow", v3))
+    js = json.loads((ROOT / "results" / "interface_comparison" / d.name / f"comparison_{float(w):g}us.json").read_text()) \
+        if c3.returncode == 0 else {}
+    rise_line = [l for l in c3.stdout.splitlines() if l.startswith("rise time")]
+    check("A1: slow rise still passes (droop-only verdict); rise time descriptive",
+          c3.returncode == 0 and "VERDICT (plateau droop only): interface prediction PASSES" in c3.stdout
+          and js.get("rise_time", {}).get("verdict", "x") is None and "rise_pass" not in js
+          and bool(rise_line) and "no verdict" in rise_line[0],
+          (rise_line[0] if rise_line else c3.stderr[-300:]))
 
 print("ALL PASS" if ok_all else "SOME FAILED")

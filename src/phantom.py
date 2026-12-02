@@ -269,6 +269,42 @@ def disk_half_space(rho, z, a):
     return np.arcsin(np.minimum(2 * a / s, 1.0)) / (2 * np.pi * a)
 
 
+def uniform_disk_half_space(rho, z, a):
+    """G (= phi sigma / I) for a disk of radius a on an infinite insulating
+    plane carrying a UNIFORM current density J = I / (pi a^2) (not an
+    equipotential: that is disk_half_space), return at infinity.
+    Each surface element dI = J dA is a point source on the plane, kernel
+    dI / (2 pi sigma r). The angular integral is done exactly,
+        int_0^2pi dtheta / sqrt(A - B cos theta) = 4 K(m) / sqrt(A + B),
+        A = rho^2 + rho'^2 + z^2,  B = 2 rho rho',  m = 2B / (A + B),
+    and the radial one numerically (adaptive quadrature, break point at
+    rho' = rho where the integrand has a log singularity on the plane).
+    On the axis it reduces to (sqrt(a^2 + z^2) - z) / (pi a^2)."""
+    import warnings
+    from scipy.integrate import quad
+    from scipy.special import ellipk
+    rho_b, z_b = np.broadcast_arrays(np.asarray(rho, float), np.asarray(z, float))
+    out = np.empty(rho_b.shape)
+    for idx in np.ndindex(rho_b.shape):
+        r, zz = abs(float(rho_b[idx])), abs(float(z_b[idx]))
+        if r == 0.0:
+            out[idx] = (np.sqrt(a * a + zz * zz) - zz) / (np.pi * a * a)
+            continue
+        def f(rp):
+            A = r * r + rp * rp + zz * zz
+            B = 2 * r * rp
+            if A + B == 0.0:
+                return 0.0
+            m = min(2 * B / (A + B), 1.0 - 1e-16)
+            return rp * 4 * ellipk(m) / np.sqrt(A + B)
+        pts = [r] if r < a else None
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")              # roundoff notice near rho' = rho on the plane
+            val, _ = quad(f, 0.0, a, points=pts, limit=200, epsabs=0.0, epsrel=1e-9)
+        out[idx] = val / (np.pi * a * a) / (2 * np.pi)
+    return out if out.ndim else float(out)
+
+
 def tip_average(fn, x, y, z0, z1, n=21):
     """Average of fn(x, y, z) along a vertical tip from z0 to z1."""
     zz = np.linspace(z0, z1, n)
@@ -612,6 +648,10 @@ def idealized_tank(geo, s6=None):
                                            0, 0, zt0, zt1)
     out["disk, half space"] = tip_average(lambda xx, yy, zz: disk_half_space(rho, zz, geo["a"]),
                                           0, 0, zt0, zt1)
+    # uniform current density over the disk (the other textbook finite-electrode
+    # limit; added Dec 2, before any measurement)
+    out["uniform disk, half space"] = tip_average(
+        lambda xx, yy, zz: uniform_disk_half_space(rho, zz, geo["a"]), 0, 0, zt0, zt1)
     if s6 is not None:
         rx, ry = np.asarray(s6["reference_xy_mm"], float) * mm
         rz = np.mean(s6["reference_exposed_z_mm"]) * mm
@@ -732,7 +772,7 @@ def design_spacing(G_traverse, r_iface, ratio_ideal, sigma_out, current_A, noise
     """Plan v15 step 66: choose the spacing d of the points nearest the
     interface (at r_iface -/+ d and -/+ 2d) by error propagation, BEFORE the
     session. For each d:
-      gap    (finite-difference ratio / ideal ratio) - 1   (closer points: smaller)
+      gap    (finite-spacing slope ratio / ideal ratio) - 1   (closer points: smaller)
       U_pos  ratio change for +-pos_unc on each of the 4 points (linear, RSS)
       U_noise  ratio change for +-noise_V on each of the 4 readings (RSS)
     combined = sqrt(gap^2 + U_pos^2 + U_noise^2); returns the table and the
@@ -772,3 +812,171 @@ def design_spacing(G_traverse, r_iface, ratio_ideal, sigma_out, current_A, noise
     best = dict(best, best_without_5mm_rule_mm=best_unconstrained["spacing_mm"],
                 combined_without_5mm_rule_rel=best_unconstrained["combined_rel"])
     return rows, best
+
+
+# ---------------------------------------------------------------------------
+# v1.1 TOLERANCES on the on-the-day inputs (rule added Dec 2, 2026)
+# ---------------------------------------------------------------------------
+# phantom-prediction-v1 is made from the dry measurements plus PLANNED fill
+# depth, return/reference wire positions and exposed heights, and probe tip
+# height. If a value measured on the day differs from the planned one by more
+# than its tolerance, the prediction is rerun and tagged phantom-prediction-v1.1
+# before the first reading. Conductivity, temperature and pH are NOT tolerance
+# inputs: they enter through V = I G / sigma at compare time.
+
+TOLERANCE_INPUTS = {
+    # name: (what it changes, needs a new solve?, step h in mm)
+    # Re-solved inputs: least-squares slope over -2h, -h, 0, +h, +2h. Each new
+    # solve re-grids, and with steps of 1-2 mm that re-gridding noise is as large
+    # as the physical change (seen Dec 2: the fill-depth slope even changed sign);
+    # over +-2h the physical change dominates and x4 and x2 agree.
+    "fill_depth_mm":            ("saline fill depth", True, 5.0),
+    "return_x_mm":              ("return wire x position", True, 4.0),
+    "return_y_mm":              ("return wire y position", True, 5.0),
+    "return_exposed_bottom_mm": ("return wire exposed length, bottom end height", True, 5.0),
+    "return_exposed_top_mm":    ("return wire exposed length, top end height", True, 5.0),
+    "reference_x_mm":           ("reference wire x position", False, 1.0),
+    "reference_y_mm":           ("reference wire y position", False, 1.0),
+    "reference_exposed_bottom_mm": ("reference wire exposed tip, bottom end height", False, 0.5),
+    "reference_exposed_top_mm": ("reference wire exposed tip, top end height", False, 0.5),
+    "probe_tip_height_mm":      ("probe tip height above the disk plane (whole tip shifted)", False, 0.1),
+}
+
+
+def _perturbed_s6(s6, name, delta_mm):
+    s = json.loads(json.dumps(s6))
+    rt = s.get("return")
+    wire_block = rt if (rt is not None and rt.get("type", "wire") == "wire") else None
+    if name == "fill_depth_mm":
+        s["fill_depth_mm"] += delta_mm
+    elif name.startswith("return_"):
+        if rt is not None and wire_block is None:
+            return None                                   # sheet or ring return: no wire to move
+        xy_key, z_key = ("xy_mm", "exposed_z_mm") if wire_block else ("return_xy_mm", "return_exposed_z_mm")
+        tgt = wire_block if wire_block else s
+        if name == "return_x_mm":
+            tgt[xy_key][0] += delta_mm
+        elif name == "return_y_mm":
+            tgt[xy_key][1] += delta_mm
+        elif name == "return_exposed_bottom_mm":
+            tgt[z_key][0] += delta_mm
+        elif name == "return_exposed_top_mm":
+            tgt[z_key][1] += delta_mm
+        Lx, Ly, _ = s["tank_inside_mm"]
+        x, y = tgt[xy_key]; z0, z1 = tgt[z_key]
+        if not (0 < x < Lx and 0 < y < Ly and 0 <= z0 < z1 <= s["fill_depth_mm"]):
+            raise ValueError("perturbed return wire leaves the tank or the saline")
+    return s
+
+
+def _readings(res):
+    """The committed numbers of one layout as one vector: G_A at every
+    position, G_B at every position, and the A - B difference."""
+    return np.concatenate([res["G_condition_A"], res["G_condition_B"], [res["G_reference_wire"]]])
+
+
+def input_sensitivities(setup, layout, f):
+    """d(reading)/d(input) per mm for every committed reading of one layout,
+    on grid factor f. Inputs that need a new solve (fill depth, return wire)
+    are re-solved at five values and the least-squares slope is taken; the
+    reference wire and the tip height are read off the same solution (they do
+    not change the field) by central differences."""
+    s6 = layout_setup(setup, layout)
+    base = solve_tank(setup, f, verbose=False, s6=s6)
+    out = {}
+    for name, (_, resolve, h) in TOLERANCE_INPUTS.items():
+        if resolve:
+            if _perturbed_s6(s6, name, 0.0) is None:
+                continue                                  # no wire return in this layout
+            xs, ys = [], []
+            for k in (-2, -1, 0, 1, 2):
+                if k == 0:
+                    xs.append(0.0); ys.append(_readings(base)); continue
+                try:                                      # a step that leaves the tank is skipped
+                    ys.append(_readings(solve_tank(setup, f, verbose=False,
+                                                   s6=_perturbed_s6(s6, name, k * h))))
+                    xs.append(k * h)
+                except (ValueError, IndexError):
+                    pass
+            if len(xs) < 3:
+                continue
+            out[name] = np.polyfit(np.array(xs), np.array(ys), 1)[0]
+            continue
+        else:
+            geo = base["geo"]
+            def read(dref=(0.0, 0.0), dz_ref=(0.0, 0.0), dz_tip=0.0):
+                G = base["G_at"](geo["rec_xy"], dz_tip * mm)
+                Gr = base["G_reference"](base["ref_xy"] + np.asarray(dref) * mm,
+                                         base["ref_z"][0] + dz_ref[0] * mm, base["ref_z"][1] + dz_ref[1] * mm)
+                return np.concatenate([G, G - Gr, [Gr]])
+            step = {"reference_x_mm": lambda d: read(dref=(d, 0.0)),
+                    "reference_y_mm": lambda d: read(dref=(0.0, d)),
+                    "reference_exposed_bottom_mm": lambda d: read(dz_ref=(d, 0.0)),
+                    "reference_exposed_top_mm": lambda d: read(dz_ref=(0.0, d)),
+                    "probe_tip_height_mm": lambda d: read(dz_tip=d)}[name]
+            rp, rm = step(+h), step(-h)
+        out[name] = (rp - rm) / (2 * h)
+    return out, base
+
+
+def tolerances_from(sens, half_widths, labels, fraction=0.10, unit_mm=0.5):
+    """Tolerance of each input: the change that moves ANY committed reading by
+    `fraction` of that reading's band half-width (linear, from the
+    sensitivities), and that value rounded DOWN to a practical unit."""
+    out = {}
+    for name, per_layout in sens.items():
+        best = (np.inf, None)
+        for lay, d in per_layout.items():
+            hw = half_widths[lay]
+            with np.errstate(divide="ignore"):
+                t = fraction * hw / np.abs(d)
+            k = int(np.argmin(t))
+            if t[k] < best[0]:
+                best = (float(t[k]), f"{lay}: {labels[lay][k]}")
+        comp = best[0]
+        out[name] = {"description": TOLERANCE_INPUTS[name][0],
+                     "computed_mm": comp if np.isfinite(comp) else None,
+                     "rounded_mm": (float(np.floor(comp / unit_mm) * unit_mm) if np.isfinite(comp) else None),
+                     "binding_reading": best[1]}
+    return out
+
+
+def reading_labels(dist_mm):
+    return ([f"G_A at {d:g} mm" for d in dist_mm] + [f"G_B at {d:g} mm" for d in dist_mm]
+            + ["A - B difference"])
+
+
+def committed_half_widths(ex):
+    """Half-widths of the committed 95% bands of one layout, in the order of
+    _readings: G_A at every position, G_B at every position, A - B."""
+    rows = ex["rows"]
+    D = ex["difference_A_minus_B"]
+    return np.concatenate([[(r["G_A_hi_per_m"] - r["G_A_lo_per_m"]) / 2 for r in rows],
+                           [(r["G_B_hi_per_m"] - r["G_B_lo_per_m"]) / 2 for r in rows],
+                           [(D["G_hi_per_m"] - D["G_lo_per_m"]) / 2]])
+
+
+def v11_tolerances(setup, experiments, f, fraction=0.10, unit_mm=0.5, verbose=True):
+    """The v1.1 tolerance table for a committed Part 6 prediction set
+    (experiments as written to predictions.json), with the sensitivities
+    computed on grid factor f. Part 7 is not covered (its inputs are not
+    on this list)."""
+    sens, hw, labels = {}, {}, {}
+    for lay, ex in experiments.items():
+        sd, base = input_sensitivities(setup, None if lay == "baseline" else lay, f)
+        hw[lay] = committed_half_widths(ex)
+        labels[lay] = reading_labels([r["distance_mm"] for r in ex["rows"]])
+        for k, v in sd.items():
+            sens.setdefault(k, {})[lay] = v
+        if verbose:
+            print(f"  sensitivities for {lay} on grid x{f:g} done")
+    tol = tolerances_from(sens, hw, labels, fraction, unit_mm)
+    return {"rule": (f"If a value measured on the day differs from the planned one by more than its "
+                     f"tolerance, rerun the prediction and tag phantom-prediction-v1.1 before the first "
+                     f"reading. Tolerance = the input change that moves any committed prediction by "
+                     f"{fraction:.0%} of that reading's band half-width (slopes on grid x{f:g}), "
+                     f"rounded down to {unit_mm:g} mm. A rounded value of 0 means: any measurable change "
+                     f"triggers the rerun. Conductivity, temperature and pH are not tolerance inputs "
+                     f"(V = I G / sigma at compare time)."),
+            "fraction_of_band_half_width": fraction, "rounding_unit_mm": unit_mm,
+            "sensitivity_grid_factor": f, "inputs": tol}

@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (43 tests)
+    python run_tests.py              # ~10 min, all should PASS (44 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -49,11 +49,22 @@ Three separate blind predictions, each with its own git tag, each tagged before 
 3. Part 7 spacing (step 66): `python runs/traverse_design.py notes/phantom_setup.json`
 4. `python runs/phantom_predict.py notes/phantom_setup.json --label phantom-prediction-v1`
    (~10 min, ~4.5 GB). Every prediction is a band in mV per uA. It also writes
-   `pass_criteria.json`: the rules of `notes/phantom_pass_criteria.md` resolved for this geometry.
+   `pass_criteria.json`: the rules of `notes/phantom_pass_criteria.md` resolved for this geometry,
+   including which simple models get a verdict (A3: the referenced point source; A4: the
+   uniform-current disk only if it has >= 3 discriminating near-zone positions) and the
+   **v1.1 tolerance table** for the planned on-the-day inputs (fill depth, return and reference
+   wire positions and exposed heights, probe tip height). Optional grid check of the table:
+   `python runs/phantom_tolerances.py results/phantom_predictions/phantom-prediction-v1 --grids 8,4,2`
 5. Commit and tag BEFORE any measurement (the pass-criteria file goes in the same commit):
        git add notes/phantom_setup.json notes/phantom_pass_criteria.md results/phantom_predictions figures/phantom_predictions
        git commit -m "Phantom blind prediction v1 + pass criteria"
        git tag phantom-prediction-v1 && git push && git push --tags
+6. On the day, BEFORE the first reading: measure the fill depth, the return and reference wire
+   positions and exposed heights, and the probe tip height. If any differs from the planned value
+   by more than its tolerance in `pass_criteria.json` (`v1_1_tolerances`), put the measured values
+   in `notes/phantom_setup.json`, rerun step 4 with `--label phantom-prediction-v1.1`, commit, and
+   tag `phantom-prediction-v1.1` before the first reading. (Conductivity, temperature and pH are
+   not on this list: they enter through V = I G / sigma at compare time.)
 
 ### 2b. At school
 - Save every scope trace raw (never edit a raw file). One reading for the measurements CSV:
@@ -62,8 +73,11 @@ Three separate blind predictions, each with its own git tag, each tagged before 
 - Fill copies of `notes/phantom_*_template.csv` in `data/phantom/`. Measurement rows have a
   `layout` column (E1_distance, ...) and a `condition` column (A = ground at the return,
   B = ground at the far reference wire). Two salines = two sessions with their own sigma.
+  The sessions CSV has a `solution` column (S1, S2, ...): repeat readings of one layout,
+  condition, solution and position are averaged before Rules 1-3 (A2), so n counts positions.
 - Compare: `python runs/phantom_compare.py results/phantom_predictions/phantom-prediction-v1 data/phantom/measurements.csv data/phantom/sessions.csv data/phantom/reciprocity.csv`
-  It applies the committed criteria and prints the verdicts.
+  It applies the committed criteria and prints the verdicts (simple models without a verdict
+  role are printed as "descriptive, no verdict").
 
 ### 2c. Interface (constant-phase element), its own blind prediction
 Order on the day: (1) impedance sweep, electrode in the cell and lifted out, with the wiring that
@@ -73,6 +87,7 @@ will be used for pulses; (2) predict, commit, tag; (3) only then record pulse tr
     git add results/interface_predictions figures/interface_predictions && git commit -m "Interface: blind pulse-transient prediction"
     git tag phantom-interface-prediction-v1 && git push && git push --tags
     python runs/interface_compare.py results/interface_predictions/phantom-interface-prediction-v1 --phase-us 200 data/phantom/raw/pulse_200us_*.csv
+Verdict on the plateau droop only (A1, Dec 2); the rise time is printed as a value or "not resolved", no verdict.
 (`python runs/interface_predict.py --demo` shows the output on a made-up sweep.)
 
 ### 2d. Anisotropic block (experiment 8, built last), its own blind prediction

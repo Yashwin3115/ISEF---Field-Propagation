@@ -58,7 +58,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from phantom import (load_setup, solve_tank, solve_sphere, idealized_tank, gci, fd_ratio,
-                     experiment_names, layout_setup, tank_bands, transfer_band, _pct, mm)
+                     experiment_names, layout_setup, tank_bands, transfer_band, _pct, mm, v11_tolerances)
 from phantom_criteria import resolve_criteria, k_min
 from scope import lsb_from_settings, traces_needed
 
@@ -320,6 +320,18 @@ for i, off in enumerate(s7["stim_offsets_mm"]):
 # ================================================================== criteria, save
 criteria = resolve_criteria(experiments, derived, part7, setup,
                             (ROOT / "notes" / "phantom_pass_criteria.md"))
+# v1.1 tolerances on the on-the-day inputs (rule of Dec 2): sensitivities on the
+# cheapest adequate grid, against the committed bands. x4: on the Dec 2 draft
+# (assumed geometry) every rounded tolerance on x4 was equal to or stricter than
+# on x2 (runs/phantom_tolerances.py <set> --grids 8,4,2); x8 was not (return
+# wire top end 0.26 mm vs 0.03 mm on x2)
+print("\nv1.1 TOLERANCES (on-the-day inputs vs the planned values):")
+criteria["v1_1_tolerances"] = v11_tolerances(setup, experiments, 8.0 if QUICK else 4.0)
+for k, v in criteria["v1_1_tolerances"]["inputs"].items():
+    criteria["summary_lines"].append(
+        f"v1.1 tolerance, {v['description']}: {v['rounded_mm']:g} mm (computed {v['computed_mm']:.3f} mm; "
+        f"binding: {v['binding_reading']})" if v["computed_mm"] is not None else
+        f"v1.1 tolerance, {v['description']}: no committed reading depends on it")
 print("\nPASS CRITERIA resolved for this geometry (rules: notes/phantom_pass_criteria.md):")
 for line in criteria["summary_lines"]:
     print("  " + line)

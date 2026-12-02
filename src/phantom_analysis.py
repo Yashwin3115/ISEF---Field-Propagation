@@ -37,6 +37,7 @@ MODELS_B = {"full model": "G_B_per_m",
             "point, full space": "G_point_full_space_per_m",
             "point, half space": "G_point_half_space_per_m",
             "disk, half space": "G_disk_half_space_per_m",
+            "uniform disk, half space": "G_uniform_disk_half_space_per_m",
             "point, full space, referenced": "G_point_full_space_referenced_per_m",
             "point, half space, referenced": "G_point_half_space_referenced_per_m"}
 
@@ -134,19 +135,84 @@ def predict_rows(meas, sessions, pred):
             r["V_models"] = {"full model": I * G / sig}
             u_extra = np.hypot(u_sig, u_in) * abs(dl)
             r["well_above_zero"] = True
-        Vp = I * G / sig
-        mult = 2 * np.sqrt(u_sig ** 2 + u_I ** 2 + u_gain ** 2 + u_extra ** 2) * abs(Vp)
-        noise = 2 * (m.get("noise_floor_V", 0.0) or 0.0)
-        lo, hi = sorted((I * G_lo / sig, I * G_hi / sig))
-        r["V_pred"] = Vp
-        r["band_lo_V"] = float(Vp - np.hypot(Vp - lo, mult) - noise)
-        r["band_hi_V"] = float(Vp + np.hypot(hi - Vp, mult) + noise)
-        r["band_V"] = float(max(Vp - r["band_lo_V"], r["band_hi_V"] - Vp))
-        r["U_rel"] = float(r["band_V"] / abs(Vp)) if Vp else float("inf")
-        r["covered"] = bool(r["band_lo_V"] <= m["plateau_V"] <= r["band_hi_V"])
-        r["sigma_used"] = sig
-        r["u_sigma"] = u_sig
+        _set_band(r, I, G, G_lo, G_hi, sig, u_sig, u_I, u_gain, u_extra, m.get("noise_floor_V", 0.0) or 0.0)
         r["sigma_drift_rel"] = drift
+        out.append(r)
+    return out
+
+
+def _set_band(r, I, G, G_lo, G_hi, sig, u_sig, u_I, u_gain, u_extra, noise_floor):
+    """The committed band of one reading, widened by the day's uncertainties
+    (rule in predict_rows), and whether the reading is covered."""
+    Vp = I * G / sig
+    mult = 2 * np.sqrt(u_sig ** 2 + u_I ** 2 + u_gain ** 2 + u_extra ** 2) * abs(Vp)
+    noise = 2 * noise_floor
+    lo, hi = sorted((I * G_lo / sig, I * G_hi / sig))
+    r["V_pred"] = Vp
+    r["band_lo_V"] = float(Vp - np.hypot(Vp - lo, mult) - noise)
+    r["band_hi_V"] = float(Vp + np.hypot(hi - Vp, mult) + noise)
+    r["band_V"] = float(max(Vp - r["band_lo_V"], r["band_hi_V"] - Vp))
+    r["U_rel"] = float(r["band_V"] / abs(Vp)) if Vp else float("inf")
+    r["covered"] = bool(r["band_lo_V"] <= r["plateau_V"] <= r["band_hi_V"])
+    r["sigma_used"] = sig
+    r["u_sigma"] = u_sig
+    return r
+
+
+def solution_of(session):
+    """Which saline a session used: the optional 'solution' column of the
+    sessions CSV; a session without one is its own solution."""
+    v = session.get("solution", "")
+    v = "" if v is None else str(v).strip()
+    if v.endswith(".0"):
+        v = v[:-2]
+    return v or f"session {session['session']}"
+
+
+def average_repeats(rows, sessions, pred):
+    """Rule A2 (Dec 2, before any measurement): repeat readings of the same
+    (layout, referencing condition, solution, position) are AVERAGED into one
+    reading before Rules 1-3 are applied, so n counts positions, not raw rows.
+
+    Repeats may differ in current, pulse width and session, so they are
+    averaged as x = V sigma / I (the measured G), then turned back into volts
+    at the group's mean current and conductivity. The averaged reading's noise
+    term is the quadrature sum of (rms noise floor) / sqrt(n) and the standard
+    error of the repeats (sample SD / sqrt(n)): the spread between repeats is
+    carried into the band. Conductivity and current uncertainties are taken
+    as the rms and the largest of the repeats (they do not average down).
+    Part 7 rows are returned unchanged."""
+    sess = {str(s["session"]): s for s in sessions}
+    u_gain = gain_sd(pred)
+    out, groups = [], {}
+    for r in rows:
+        if int(r["part"]) != 6:
+            out.append(r)
+            continue
+        key = (r["layout"], r["condition"], solution_of(sess[str(r["session"])]), int(r["position"]))
+        groups.setdefault(key, []).append(r)
+    for (lay, c, sol, pos), rs in groups.items():
+        row = _exp(pred, lay)["rows"][pos]
+        sig_i = np.array([q["sigma_used"] for q in rs]); I_i = np.array([q["current_A"] for q in rs])
+        x = np.array([q["plateau_V"] for q in rs]) * sig_i / I_i
+        nf = np.array([(q.get("noise_floor_V", 0.0) or 0.0) for q in rs]) * sig_i / I_i
+        n = len(rs)
+        sd = float(np.std(x, ddof=1)) if n > 1 else 0.0
+        I0, sig0 = float(I_i.mean()), float(sig_i.mean())
+        noise_x = float(np.hypot(np.sqrt(np.mean(nf ** 2) / n), sd / np.sqrt(n)))
+        r = dict(rs[0])
+        r.update({"session": "+".join(sorted(set(str(q["session"]) for q in rs))), "solution": sol,
+                  "pulse_width_us": "mean" if len(set(str(q.get("pulse_width_us")) for q in rs)) > 1
+                  else rs[0].get("pulse_width_us"),
+                  "current_A": I0, "plateau_V": float(x.mean() * I0 / sig0),
+                  "noise_floor_V": noise_x * I0 / sig0, "n_repeats": n,
+                  "repeat_sd_rel": float(sd / abs(x.mean())) if x.mean() else None,
+                  "current_rel_sd": float(max((q.get("current_rel_sd", 0) or 0) for q in rs))})
+        G, G_lo, G_hi = row[f"G_{c}_per_m"], row[f"G_{c}_lo_per_m"], row[f"G_{c}_hi_per_m"]
+        r["V_models"] = ({"full model": I0 * G / sig0} if c == "A" else
+                         {name: I0 * row[k] / sig0 for name, k in MODELS_B.items() if k in row})
+        u_sig = float(np.sqrt(np.mean([q["u_sigma"] ** 2 for q in rs])))
+        _set_band(r, I0, G, G_lo, G_hi, sig0, u_sig, r["current_rel_sd"], u_gain, 0.0, r["noise_floor_V"])
         out.append(r)
     return out
 
@@ -289,7 +355,7 @@ def sigma_collapse_test(rows, pred, min_sigma_ratio=1.1):
 def gradient_ratio_test(rows, sessions, pred):
     """Part 7: the gradient ratio from the four committed traverse points, per
     (session, stim position, pulse width, current), against the committed
-    finite-difference prediction corrected to the measured conductivities."""
+    finite-spacing slope prediction corrected to the measured conductivities."""
     sess = {str(s["session"]): s for s in sessions}
     groups = {}
     for r in rows:

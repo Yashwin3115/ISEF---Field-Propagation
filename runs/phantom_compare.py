@@ -10,8 +10,11 @@ and noise floors come from runs/scope_plateau.py.
 Reports, in this order (fixed in advance; the verdicts at the end use only
 the rules in pass_criteria.json, written before any measurement):
   1. coverage of every reading by its committed band: each layout, conditions A and B, traverse
-  2. full model vs the point-source formulas (condition B), at the positions
-     that were predicted to tell them apart
+     (Part 6 repeats of one layout, condition, solution and position averaged first: rule A2)
+  2. full model vs the simple models (condition B), at the positions that were
+     predicted to tell them apart. Verdict only against the fairest point
+     source (referenced to the reference wire) and the uniform-current disk if
+     it was near-testable at commit time (A3, A4); the rest are descriptive
   3. the A - B difference: inside its band? the same at every position?
   4. the plate ratio and the return ratios
   5. two saline concentrations: do the readings collapse?
@@ -30,7 +33,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from phantom_analysis import (read_csv, predict_rows, coverage, errors_by_model, wilcoxon_vs_full,
+from phantom_analysis import (read_csv, predict_rows, average_repeats, coverage, errors_by_model, wilcoxon_vs_full,
                               decay_exponent, reciprocity, linearity, difference_test,
                               gradient_ratio_test, ratio_test, sigma_collapse_test)
 from phantom_criteria import k_min, closer_test, verdict, RULES
@@ -49,6 +52,9 @@ if not pred.get("setup_file"):
 
 sessions = read_csv(sess_csv)
 rows = predict_rows(read_csv(meas_csv), sessions, pred)
+# Rule A2: repeats of one (layout, condition, solution, position) are averaged
+# before Rules 1-3; the raw rows are kept for the checks that pair readings
+avg = average_repeats(rows, sessions, pred)
 out_dir = ROOT / "results" / "phantom_comparison" / pred_dir.name
 fig_dir = ROOT / "figures" / "phantom_comparison" / pred_dir.name
 out_dir.mkdir(parents=True, exist_ok=True); fig_dir.mkdir(parents=True, exist_ok=True)
@@ -68,8 +74,9 @@ def show_cov(name, rr):
                   f"{r['plateau_V']*1e3:.4f} mV, band [{r['band_lo_V']*1e3:.4f}, {r['band_hi_V']*1e3:.4f}] mV")
     return {"coverage": cov, "covered": k, "n": n, "needed": need, "pass": bool(ok)}
 
-print("1. COVERAGE")
-P6 = [r for r in rows if int(r["part"]) == 6]
+print("1. COVERAGE (Part 6: one averaged reading per layout, condition, solution and position; Rule A2)")
+P6 = [r for r in avg if int(r["part"]) == 6]
+P6_raw = [r for r in rows if int(r["part"]) == 6]
 layouts = list(dict.fromkeys(r["layout"] for r in P6))
 groups = {}
 for lay in layouts:
@@ -91,13 +98,27 @@ for lay in layouts:
               f"{e['median_abs_rel_error']*100:6.1f}%")
     rep = {"errors": {k: {kk: v for kk, v in e.items() if kk != "rel_errors"} for k, e in errs.items()}}
     full_pass = report["coverage"][f"{lay}, condition B"]["pass"]
-    for name, c in crit["experiments"].get(lay, {}).get("simple_models_condition_B", {}).items():
+    ce = crit["experiments"].get(lay, {})
+    for name, c in ce.get("simple_models_condition_B", {}).items():
+        if name not in B[0]["V_models"]:
+            continue
         sel = [r for r in B if int(r["position"]) in c["discriminating_positions"]]
         meas = np.array([r["plateau_V"] for r in sel])
         ct = closer_test(np.abs(meas - np.array([r["V_models"]["full model"] for r in sel])),
                          np.abs(meas - np.array([r["V_models"][name] for r in sel])))
-        fails = ct["simple_model_fails"] if c["testable"] else None
+        # A3/A4: only the fairest point source (and the uniform-current disk when
+        # it was near-testable at commit time) gets a verdict
+        role = c.get("role", "verdict" if name == ce.get("fairest_simple_model") else "descriptive")
+        ct["role"] = role
         rep[name] = ct
+        if role != "verdict":
+            print(f"      vs {name} (descriptive, no verdict): "
+                  + (f"full model closer in {ct['full_closer_fraction']*100:.0f}% of {ct['n']} readings at its "
+                     f"{len(c['discriminating_positions'])} discriminating positions"
+                     + (f", p = {ct['p']:.2g}" if ct["p"] is not None else "") if ct["n"] else
+                     "no readings at discriminating positions"))
+            continue
+        fails = ct["simple_model_fails"] if c["testable"] else None
         if c["testable"] and ct["n"]:
             print(f"      vs {name}: at its {len(c['discriminating_positions'])} discriminating positions, "
                   f"full model closer in {ct['full_closer_fraction']*100:.0f}% of {ct['n']} readings"
@@ -125,7 +146,8 @@ for lay in layouts:
                 print(f"         {what}: not testable (stated before measuring)")
             verdicts.append((f"{lay}: full model vs {name} [{zone}]", verdict(full_pass, fz)))
     if lay == layouts[0]:
-        dex = decay_exponent([r for r in B if r.get("well_above_zero")])
+        B_raw = [r for r in rows if int(r["part"]) == 6 and r["layout"] == lay and r["condition"] == "B"]
+        dex = decay_exponent([r for r in B_raw if r.get("well_above_zero")])
         print(f"      decay exponent (V_B ~ r^-n): n = {dex['exponent']:.3f}, 95% CI [{dex['ci95'][0]:.3f}, "
               f"{dex['ci95'][1]:.3f}] ({dex['n_sessions']} sessions) {dex['note']}")
         rep["decay_exponent"] = dex
@@ -198,8 +220,8 @@ if gt:
     verdicts.append(("Part 7 gradient ratio", verdict(k >= k_min(n), (all(exc) if exc else None))))
 
 print("\n7. CHECKS")
-if P6:
-    lin = linearity(P6)
+if P6_raw:
+    lin = linearity(P6_raw)
     print(f"   linearity: worst spread of V/I across amplitudes {lin['max_rel_spread_V_over_I']}")
     report["linearity"] = lin
 for s in sessions:

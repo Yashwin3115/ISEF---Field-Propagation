@@ -7,10 +7,11 @@ The traces are averaged sample by sample (same trigger position), then the
 same numbers are computed the same way as in the prediction
 (src/transient.py, transient_metrics): plateau, droop, rise time; and, if a
 second channel was clipped to the electrode side of the series resistor, the
-node step and growth. Pass rule (notes/phantom_pass_criteria.md): the droop
-lies inside its committed band widened by twice the measured droop's own
-noise, and the rise time is no slower than the committed upper bound or the
-scope's resolution (3 sample intervals), whichever is larger.
+node step and growth. Pass rule (notes/phantom_pass_criteria.md, A1 Dec 2):
+the verdict is on the plateau DROOP only -- it passes if the droop lies
+inside its committed band widened by twice the measured droop's own noise.
+The rise time is reported descriptively (its value, or "not resolved" when
+it is within 3 sample intervals) and carries no verdict.
 """
 import sys
 import json
@@ -47,16 +48,22 @@ base_sd = float(np.std(v[:max(len(v) // 20, 5)]))
 u_droop = np.sqrt(2) * base_sd / np.sqrt(k) / abs(m["level"])
 lo, hi = rec["droop"][0] - 2 * u_droop, rec["droop"][2] + 2 * u_droop
 ok_d = lo <= m["droop"] <= hi
-bound = max(rec["rise_s"][2], 3 * dt)
-ok_r = m["rise_s"] <= bound
+# A1: rise time is descriptive only (no verdict)
+rise_resolved = bool(m["rise_s"] > 3 * dt)
 print(f"{n} trace(s) averaged, channel {name}, sample interval {dt*1e6:.3g} us")
 print(f"plateau {m['level']*1e3:.4f} mV (predicted {rec['plateau_V'][1]*1e3:.4f} "
       f"[{rec['plateau_V'][0]*1e3:.4f}, {rec['plateau_V'][2]*1e3:.4f}])")
 print(f"DROOP {m['droop']*100:.2f}% +- {2*u_droop*100:.2f}; predicted {rec['droop'][1]*100:.2f}% "
       f"[{rec['droop'][0]*100:.2f}, {rec['droop'][2]*100:.2f}]; ideal capacitor {rec['droop_ideal_capacitor']*100:.2f}% "
       f"-> {'INSIDE' if ok_d else 'OUTSIDE'}")
-print(f"rise time {m['rise_s']*1e6:.2f} us; allowed up to {bound*1e6:.2f} us -> {'PASS' if ok_r else 'NOT PASSED'}")
-out = {"n_traces": n, "measured": m, "droop_uncertainty": u_droop, "droop_pass": bool(ok_d), "rise_pass": bool(ok_r)}
+print("rise time (descriptive, no verdict): " +
+      (f"{m['rise_s']*1e6:.2f} us" if rise_resolved else
+       f"not resolved (within 3 sample intervals = {3*dt*1e6:.2f} us)") +
+      f"; predicted {rec['rise_s'][1]*1e6:.2f} us [{rec['rise_s'][0]*1e6:.2f}, {rec['rise_s'][2]*1e6:.2f}]")
+out = {"n_traces": n, "measured": m, "droop_uncertainty": u_droop, "droop_pass": bool(ok_d),
+       "rise_time": {"value_s": m["rise_s"] if rise_resolved else None, "resolved": rise_resolved,
+                     "verdict": None, "note": "descriptive only (A1)"},
+       "verdict_basis": "plateau droop only (A1)"}
 if node_channel:
     _, vn, _, _ = average_traces([(d["t"], d["channels"][node_channel]) for d in data])
     te = m["t_edge_s"]
@@ -67,7 +74,7 @@ if node_channel:
           f"(predicted {rec['node_growth_V'][1]*1e3:.1f} [{rec['node_growth_V'][0]*1e3:.1f}, "
           f"{rec['node_growth_V'][2]*1e3:.1f}])")
     out.update(node_step_V=step, node_growth_V=grow)
-print(f"VERDICT: interface prediction {'PASSES' if ok_d and ok_r else 'DOES NOT PASS'}")
+print(f"VERDICT (plateau droop only): interface prediction {'PASSES' if ok_d else 'DOES NOT PASS'}")
 d = ROOT / "results" / "interface_comparison" / Path(sys.argv[1]).name
 d.mkdir(parents=True, exist_ok=True)
 (d / f"comparison_{phase_us:g}us.json").write_text(json.dumps(out, indent=2))
