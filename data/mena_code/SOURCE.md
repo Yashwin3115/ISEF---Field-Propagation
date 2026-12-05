@@ -1,0 +1,26 @@
+# Mena 2017 MATLAB code (downloaded Dec 5, 2026, ~22:30 UTC, for step 9; Yashwin's "both")
+
+From https://github.com/gomena/spike_separation_artifacts @ 898e8c21759bdf81dc0dead6b8a46303936cf8bd, MIT (LICENCE copied). Unmodified.
+
+```
+02049d916bd52cafb97d3a54a10b678c7318f12ba788adf511f58c26264b378e  ./Core/DoSpikeSortingLargeScale.m
+04a93c66b98f82ed4657402cf52615e36cd4f116a998a6f6933bfdef2d675e64  ./Core/ExtrapolateArtifactCond.m
+1c76c66d8df0386b6907f11e2c661115f4993dda39fff60c94c923787ed4bb56  ./Core/ExtrapolateArtifactCondStim.m
+28df4640de8b70faa863febc313f529f9d3780e16d5abb088cd1dd9729f3a253  ./Core/FilterArtifactLocal.m
+3de67b747dcd73bc33192c020028489ab0967ee35d2f570acea3131426293edb  ./Core/FilterArtifactLocalStim.m
+68d212bd386e84cbda110c7ae6eb4197cf5d45b953a076a882345509cbac9175  ./Core/InitializeArrayRobust.m
+91e0d20229dc6a112d5536bb0f20a0ded5c60420b4a7f57f2a3122e96b113645  ./Core/KronProd.m
+429d733660ecdeb55964dff52d6ade62160672f8c585b26e430ec12be8056bd4  ./Core/MakeStimKernels.m
+bf8b732c41f630538b04155dbac6df13b38ae8785f33ee61ba9afbc5e81df212  ./Core/SpikeSortingAllCases.m
+c423659be503f4254b03442040b4a8c392557b0bdb782eda7d43cf5e718e1433  ./Core/evalKernels.m
+fc4682713bccbddb55187328dc0013bd24d6b0b0c5b053389db9dc057154d1af  ./Core/logDetKron.m
+2863c57318807d8975d5255f24682a4b1610c07618b2a916a43faccb0e751f0a  ./Core/logDetKronStimElec.m
+8bca68aef3e9a5d2c52526a0b23d74a9583fbe4481e8f5c3bc1466c9de66ffb6  ./Display/PlotArtifact.m
+bd486c7ccaae1aab23a6ec882e58926d40ead3b784dbbd010f8a229fcbafd94f  ./Example.m
+65ff57191a2059a0f6e83d772b81e731292a1640cfb9ffb2c0b7e0caba43e893  ./LICENCE
+42c211f1887d1366254dea7262933f0b057bc76314f1e155092b5be3e0f90a1a  ./Utils/Array.m
+cba72a3da474d1812b1cc5b93a36219e59b0b07d84df880dd192b25fb33fb23b  ./Utils/MakeActionPotential.m
+2882385f56c1768099f393bd93177be5f25f5d8029989ea6b451874edd75a10f  ./Utils/array_matrix_id510.mat
+92fbf72f6ae1f72ecfa9e86506d9b26e5135a1c2610fe77e6bdf5669b1427a4b  ./Utils/ei2matrix.m
+9b2f494bd2b450516c3c6edc5d9fb954323e0eeea354c8c1b0d7601b5f530c96  ./Utils/getElectrodeCoords.m
+```

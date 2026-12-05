@@ -31,3 +31,32 @@ This diagnostic was done after the verdict. It does not change the verdict.
 - Only the ranks of the 8 largest electrodes of `Art` have been looked at. No band or Spearman values have been computed on it.
 
 **Step 9:** install Octave (a download that needs his approval), run Example.m for the per-cell thresholds, then run the compare with `--observed-thresholds`.
+
+## Step 9 (run later on Dec 5, after Yashwin's "both" and "ok micromamba")
+
+### Observed thresholds
+
+- **Tools.** Octave 10.3.0 (conda-forge, installed in ~/octave-env with micromamba; no admin rights needed). The authors' code is in data/mena_code at the pinned commit, with hashes in SOURCE.md.
+- **Driver.** runs/mena_step9_octave.m runs Example.m's pipeline (InitializeArrayRobust on Art0, then DoSpikeSortingLargeScale on Data.mat, with tarray [0 7:33] as in Example.m).
+- **Compatibility shims** (runs/octave_shims):
+  - optimoptions mapped to optimset;
+  - nansum, nanmean, nanvar, nanmax, nanmin;
+  - a lower-case copy of MakeActionPotential.m;
+  - one line in a copy of SpikeSortingAllCases.m: ArtF starts as an empty 0 x 512 x 55 array, because Octave mis-sizes MATLAB's implicit creation. No other change.
+- **Threshold rule.** The fraction of the 51 trials with a spike at each amplitude; the 50% amplitude is linearly interpolated (observed_thresholds.csv, activation_curves.csv).
+- **Result.** Only **cell 18** (1-based) reaches 50%, at 1.556 (listAmps units). The other 23 cells never reach it (Inf).
+- **Discrepancy with the authors.** Example.m's comment says only neuron 17 was activated. This Octave reproduction gives 18, and cell 17 never exceeds 0.10. The cause is unknown: possibly Octave's fminunc vs MATLAB's trust-region, or the comment refers to another version. It cannot be checked without MATLAB.
+
+### Verdict under the committed rule: FAIL
+
+| Criterion | Result | Needed |
+|---|---|---|
+| Spearman | 0.33 | >= 0.5 |
+| Permutation p | 0.086 | < 0.05 |
+| Responding cell in the predicted top 3 | **YES** | yes |
+
+The predicted order (footprint distance to 404) is: cells 19 and 18 tied at 60 um, then 20 at 162 um. So the one activated cell is (tied) the nearest predicted.
+
+### Caveat found after the verdict
+
+With a single responding cell, the Spearman criterion cannot be met. The largest attainable rho, with the responder at the nearest predicted cell, is 0.331. The rule fixed before the tag assumed several responders. The verdict stays FAIL. The informative result is that the only activated cell is the one the rule ranks first (tied).
