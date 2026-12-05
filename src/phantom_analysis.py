@@ -109,6 +109,15 @@ def predict_rows(meas, sessions, pred):
         u_I = m.get("current_rel_sd", 0.0) or 0.0
         I = m["current_A"]
         r = dict(m)
+        # AC-coupled preamp (Dec 5): the reading is corrected to its DC value with the
+        # committed model of the MEASURED high-pass corner (factor 1 for DC coupling)
+        fac = ac_factor(pred, m.get("pulse_width_us"))
+        if fac != 1.0:
+            r["plateau_V_as_recorded"] = m["plateau_V"]
+            r["plateau_V"] = m["plateau_V"] / fac
+            r["noise_floor_V"] = (m.get("noise_floor_V", 0.0) or 0.0) / fac
+            r["ac_coupling_factor"] = fac
+            m = r
         r["condition"] = _cond(m)
         r["solution"] = solution_of_row(m, sess)
         if decl and not r["solution"].startswith("session ") and r["solution"] not in decl:
@@ -184,6 +193,20 @@ def solution_of_row(m, sess):
     """A reading's solution: its own 'solution' column (measurements CSV,
     Dec 5) if filled, else its session's."""
     return _clean(m.get("solution", "")) or solution_of(sess[str(m["session"])])
+
+
+def ac_factor(pred, pulse_width_us):
+    ch = pred.get("measurement_chain") or {}
+    if str(ch.get("coupling", "DC")).upper() != "AC":
+        return 1.0
+    tab = ch.get("ac_coupling_factor_by_pulse_us") or {}
+    try:
+        key = f"{float(pulse_width_us):g}"
+    except (TypeError, ValueError):
+        key = None
+    if key not in tab:
+        raise ValueError(f"AC-coupled preamp: no committed correction for pulse width {pulse_width_us} us")
+    return float(tab[key])
 
 
 def declared_solutions(pred):

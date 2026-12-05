@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (45 tests)
+    python run_tests.py              # ~10 min, all should PASS (46 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -33,11 +33,16 @@ Three separate blind predictions, each with its own git tag, each tagged before 
 ### 2a. Before the first session
 1. Copy `notes/phantom_setup_template.json` to `notes/phantom_setup.json` and replace every ASSUMED
    value with the measured one:
-   - `instrument`: scope bits, smallest V/div, channels; generator channels and maximum amplitude;
-     series resistor. (Not confirmed yet -- these only need editing here.)
+   - `instrument` (Dec 5): the Analog Discovery 3 is described already (14-bit; +-2.5 V range, 0.336 mV
+     step; +-25 V range; 1 MOhm || 24 pF; generator +-5 V; 100 kOhm ~ 50 uA, 47 kOhm ~ 106 uA). The
+     current is MEASURED on channel 2 (electrode side of the series resistor, +-25 V range, not through
+     the preamp). REQUIRED before a committed run: `instrument.preamp` gain, input impedance, input
+     noise, bandwidth and coupling ("DC", or "AC" plus its measured `highpass_corner_Hz`), and
+     `uncertainties.probe_height_sd_mm` (the measured repeatability of the depth stop).
+     `runs/phantom_predict.py` refuses (REFUSED ...) until they are filled; `--quick` uses stand-ins.
    - `part6`: tank, fill depth, plate, stimulating disk (8 mm, Nov 16), return wire, far reference
-     wire, the 13 recording distances measured from the disk CENTRE (0, 1, 2, 3 mm are over the
-     disk). To redo the disk-size choice: `python runs/disk_size_design.py notes/phantom_setup.json`
+     wire, the 15 recording distances measured from the disk CENTRE (0, 1, 2, 3 mm are over the
+     disk; 3.5, 4.0, 4.5 mm are the lid's offset hole row at the disk edge). To redo the disk-size choice: `python runs/disk_size_design.py notes/phantom_setup.json`
    - `experiments`: delete any layout that will not be built. E1 = disk flush in the plate,
      E2 = same electrode in a tube with no plate, E3_return_top = mesh across the tank just under
      the surface (modelled as a solid sheet), E3_return_ring = wire ring on the plate.

@@ -11,3 +11,17 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   collapse check compares every solution with saline_9g, band = repositioning
   + measured start-end drift (+ meter, current, gain, noise).
   tests/test_solutions.py PASS.
+
+2026-12-05 — Item 2, measurement chain. Setup instrument block = Analog
+  Discovery 3 (14-bit; +-2.5 V range, 0.336 mV step; +-25 V range; 1 MOhm ||
+  24 pF; generator +-5 V; 100 kOhm ~ 50 uA, 47 kOhm ~ 106 uA for the
+  linearity step). Current MEASURED on channel 2 (electrode side of the series
+  resistor, +-25 V range, not through the preamp). x100 preamp gain, input
+  impedance, noise, bandwidth and coupling are REQUIRED blanks, as is the
+  depth-stop repeatability (probe_height_sd_mm, no longer an assumed 0.25 mm):
+  phantom_predict refuses a committed run until they are filled. AC coupling
+  needs its measured corner; readings are then corrected by the committed
+  factor (mean of exp(-t/tau) over the middle half of the phase). The 8-bit
+  scope quantization is replaced by the AD3 step / preamp gain (3.36 uV at
+  x100). Offset hole row 3.5, 4.0, 4.5 mm: distances now 15 (3.5 and 4.5
+  added). tests/test_instrument_chain.py PASS.

@@ -1,16 +1,34 @@
 {
   "_comment": "Phantom geometry and instruments (research plan v16 + Nov 15 experiments). Units: mm, S/m, A, V. Replace every value marked ASSUMED with the measured one BEFORE committing predictions.",
   "instrument": {
-    "_comment": "NOT YET CONFIRMED (Nov 15): set these from the school's instruments.",
-    "scope_bits": 8,
-    "scope_full_scale_divisions": 8.0,
-    "scope_min_volts_per_div": 0.002,
+    "_comment": "Digilent Analog Discovery 3 (AD3) as scope and generator, with a battery x100 preamplifier on the probe channel (Dec 5). The preamp entries are REQUIRED blanks: runs/phantom_predict.py refuses a committed run until they are measured.",
+    "digitizer": "Analog Discovery 3",
+    "adc_bits": 14,
+    "range_low_V": 2.5,
+    "lsb_low_range_V": 0.000336,
+    "range_high_V": 25.0,
+    "lsb_high_range_V": 0.00336,
+    "input_resistance_ohm": 1000000.0,
+    "input_capacitance_F": 2.4e-11,
     "scope_channels": 2,
     "scope_single_sample_noise_V": 0.00015,
     "scope_samples_in_plateau": 500,
-    "generator_channels": 1,
-    "generator_max_amplitude_V": 10.0,
-    "series_resistor_ohm": 100000.0
+    "generator": "AD3 wavegen",
+    "generator_channels": 2,
+    "generator_max_amplitude_V": 5.0,
+    "series_resistor_ohm": 100000.0,
+    "series_resistor_high_current_ohm": 47000.0,
+    "current_measurement": "MEASURED, not assumed: channel 2 on the electrode side of the series resistor, straight to the AD3 on its +-25 V range (not through the preamp); I = (V_generator - V_channel2) / R_series",
+    "channel2_range_V": 25.0,
+    "preamp": {
+      "_comment": "x100 battery instrumentation amplifier on channel 1. Fill every null from measurement; coupling must be 'DC', or 'AC' with its MEASURED high-pass corner (then modelled: readings are corrected for it).",
+      "gain": null,
+      "input_impedance_ohm": null,
+      "input_noise_V_rms": null,
+      "bandwidth_Hz": null,
+      "coupling": null,
+      "highpass_corner_Hz": null
+    }
   },
   "pulse": {
     "_comment": "Stimulus settings (ASSUMED until the generator is confirmed).",
@@ -27,7 +45,7 @@
   "uncertainties": {
     "_comment": "Standard uncertainties (1 SD) of the inputs, for the Monte Carlo bands.",
     "probe_position_sd_mm": 0.1,
-    "probe_height_sd_mm": 0.25,
+    "probe_height_sd_mm": null,
     "electrode_diameter_rel_sd": 0.01,
     "reference_position_sd_mm": 1.0,
     "sigma_meter_rel_sd": 0.01,
@@ -36,7 +54,8 @@
     "current_rel_sd": 0.01,
     "scope_gain_rel_sd": 0.015,
     "mc_samples": 4000,
-    "mc_seed": 2026
+    "mc_seed": 2026,
+    "_probe_height_sd_mm_comment": "REQUIRED: measured repeatability of the depth stop (SD of repeated placements, mm)"
   },
   "part6": {
     "tank_inside_mm": [
@@ -82,7 +101,9 @@
       1.0,
       2.0,
       3.0,
+      3.5,
       4.0,
+      4.5,
       5.0,
       7.0,
       10.0,
@@ -97,11 +118,16 @@
       1.5
     ],
     "position_uncertainty_mm": 0.1,
-    "tip_height_uncertainty_mm": 0.25,
+    "tip_height_uncertainty_mm": null,
     "sigma_nominal_S_per_m": 1.55,
     "current_nominal_A": [
       5e-05,
       0.0001
+    ],
+    "offset_hole_row_mm": [
+      3.5,
+      4.0,
+      4.5
     ]
   },
   "experiments": {

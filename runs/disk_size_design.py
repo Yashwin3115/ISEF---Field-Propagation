@@ -45,6 +45,10 @@ DIST = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 7.0, 10.0]
 N = 20000
 rng = np.random.default_rng(2026)
 sp, sh = unc["probe_position_sd_mm"], unc["probe_height_sd_mm"]
+if sh is None:                                   # Dec 5: a measured depth-stop repeatability is required
+    from phantom import PROBE_HEIGHT_SD_PROVISIONAL_MM
+    sh = PROBE_HEIGHT_SD_PROVISIONAL_MM
+    print(f"probe_height_sd_mm not measured yet: using the provisional {sh} mm (design only)")
 if "--height-sd" in sys.argv:
     sh = float(sys.argv[sys.argv.index("--height-sd") + 1])
 zz = np.linspace(tip[0], tip[1], 21)

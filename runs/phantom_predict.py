@@ -58,10 +58,11 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from phantom import (load_setup, solve_tank, solve_sphere, idealized_tank, gci, fd_ratio,
-                     experiment_names, layout_setup, tank_bands, transfer_band, _pct, mm, on_day_sensitivity)
+                     experiment_names, layout_setup, tank_bands, transfer_band, _pct, mm, on_day_sensitivity,
+                     measurement_chain, ac_coupling_factor)
 from phantom_criteria import resolve_criteria, k_min
 from phantom import V11_RULE
-from scope import lsb_from_settings, traces_needed
+from scope import traces_needed
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 QUICK = "--quick" in sys.argv
@@ -73,8 +74,10 @@ setup_path = args[0] if args else None
 setup = load_setup(setup_path)
 unc = dict(setup["uncertainties"])
 inst = setup["instrument"]
+chain = measurement_chain(setup, quick=QUICK)          # refuses here if a required input is blank
 if QUICK:
     unc["mc_samples"] = 500
+unc["probe_height_sd_mm"] = chain["probe_height_sd_mm"]
 
 OUT = ROOT / "results" / "phantom_predictions" / label
 FIG = ROOT / "figures" / "phantom_predictions" / label
@@ -89,16 +92,24 @@ print(f"setup: {setup_path or 'built-in defaults (ASSUMED geometry)'}; label {la
 if setup_path is None and not QUICK:
     print("WARNING: no setup file -- these use ASSUMED geometry and must not be tagged.")
 
-I_max = inst["generator_max_amplitude_V"] / inst["series_resistor_ohm"]
-lsb = lsb_from_settings(inst["scope_min_volts_per_div"], inst["scope_bits"],
-                        inst["scope_full_scale_divisions"])
-print(f"instrument (from the setup file): largest current {I_max*1e6:.0f} uA; ADC step at the smallest "
-      f"V/div {lsb*1e6:.1f} uV; assumed single-sample noise {inst['scope_single_sample_noise_V']*1e6:.0f} uV")
+# measurement chain (Dec 5): AD3 14-bit + x100 preamp; a committed run refuses
+# while any required measured input (preamp, depth-stop repeatability) is blank
+I_max = chain["max_current_A"]
+lsb = chain["lsb_at_probe_V"]
+print(f"instrument: {inst['digitizer']} {inst['adc_bits']}-bit, preamp x{chain['gain']:g} "
+      f"({chain['coupling']} coupled); largest current {I_max*1e6:.0f} uA ({chain['high_current_A']*1e6:.0f} uA "
+      f"with the {inst.get('series_resistor_high_current_ohm', 0)/1e3:g} kOhm resistor), measured on channel 2; "
+      f"step at the probe {lsb*1e6:.2f} uV; noise at the probe {chain['noise_at_probe_V']*1e6:.1f} uV per sample; "
+      f"largest probe signal {chain['largest_probe_signal_V']*1e3:.0f} mV")
+if chain["provisional"]:
+    print("PROVISIONAL stand-ins (quick run only): " + ", ".join(chain["provisional"]))
 
 
 def traces_for(V, rel=0.02):
     """Traces to average so the noise floor is `rel` of the predicted signal V."""
-    n, ok = traces_needed(inst["scope_single_sample_noise_V"], abs(V) * rel,
+    if abs(V) > chain["largest_probe_signal_V"]:
+        return None                                      # clips the +-2.5 V range after the preamp
+    n, ok = traces_needed(chain["noise_at_probe_V"], abs(V) * rel,
                           inst["scope_samples_in_plateau"], 1.0, lsb)
     return n if ok else None
 
@@ -352,6 +363,9 @@ summary = {
                       "Part 7: G and the ratio corrected to the measured sigma_in/sigma_out with the "
                       "committed d ln / d ln(ratio); the ratio band adds the session's noise."),
     "instrument_used": {"max_current_A": I_max, "adc_step_V": lsb},
+    "measurement_chain": dict(chain, ac_coupling_factor_by_pulse_us={
+        f"{w:g}": ac_coupling_factor(chain["highpass_corner_Hz"] if chain["coupling"] == "AC" else None, w * 1e-6)
+        for w in setup["pulse"]["phase_widths_us"]}),
     "experiments": experiments, "part6": experiments[first], "derived": derived,
     "part7": part7,
 }

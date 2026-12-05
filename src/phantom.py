@@ -110,16 +110,40 @@ DEFAULT_SETUP = {
                 "mm, S/m, A, V. Replace every value marked ASSUMED with the measured one BEFORE "
                 "committing predictions.",
     "instrument": {
-        "_comment": "NOT YET CONFIRMED (Nov 15): set these from the school's instruments.",
-        "scope_bits": 8,                                  # ASSUMED
-        "scope_full_scale_divisions": 8.0,                # ASSUMED (some scopes: 10)
-        "scope_min_volts_per_div": 0.002,                 # ASSUMED: smallest V/div
-        "scope_channels": 2,                              # ASSUMED
-        "scope_single_sample_noise_V": 150e-6,            # ASSUMED; measure: runs/scope_noise.py
+        "_comment": "Digilent Analog Discovery 3 (AD3) as scope and generator, with a battery x100 "
+                    "preamplifier on the probe channel (Dec 5). The preamp entries are REQUIRED "
+                    "blanks: runs/phantom_predict.py refuses a committed run until they are measured.",
+        "digitizer": "Analog Discovery 3",
+        "adc_bits": 14,
+        "range_low_V": 2.5,                               # +-2.5 V input range
+        "lsb_low_range_V": 0.336e-3,                      # 0.336 mV step on the +-2.5 V range
+        "range_high_V": 25.0,                             # +-25 V input range
+        "lsb_high_range_V": 3.36e-3,                      # 10x the low-range step
+        "input_resistance_ohm": 1e6,                      # AD3 scope input: 1 MOhm || 24 pF
+        "input_capacitance_F": 24e-12,
+        "scope_channels": 2,
+        "scope_single_sample_noise_V": 150e-6,            # AD3 alone, at its input (ASSUMED until runs/scope_noise.py)
         "scope_samples_in_plateau": 500,                  # ASSUMED: samples in the middle half of a phase
-        "generator_channels": 1,                          # ASSUMED (2 needed for physical spikes)
-        "generator_max_amplitude_V": 10.0,                # ASSUMED: peak, into the series resistor
-        "series_resistor_ohm": 100e3,                     # plan
+        "generator": "AD3 wavegen",
+        "generator_channels": 2,
+        "generator_max_amplitude_V": 5.0,                 # AD3 generator: +-5 V only
+        "series_resistor_ohm": 100e3,                     # normal: 5 V / 100 kOhm ~ 50 uA
+        "series_resistor_high_current_ohm": 47e3,         # linearity step (~106 uA at 5 V)
+        "current_measurement": ("MEASURED, not assumed: channel 2 on the electrode side of the series "
+                                "resistor, straight to the AD3 on its +-25 V range (not through the "
+                                "preamp); I = (V_generator - V_channel2) / R_series"),
+        "channel2_range_V": 25.0,
+        "preamp": {
+            "_comment": "x100 battery instrumentation amplifier on channel 1. Fill every null from "
+                        "measurement; coupling must be 'DC', or 'AC' with its MEASURED high-pass corner "
+                        "(then modelled: readings are corrected for it).",
+            "gain": None,                                 # REQUIRED (nominal x100): measure
+            "input_impedance_ohm": None,                  # REQUIRED
+            "input_noise_V_rms": None,                    # REQUIRED: per sample, referred to the input
+            "bandwidth_Hz": None,                         # REQUIRED: upper -3 dB corner
+            "coupling": None,                             # REQUIRED: "DC" or "AC"
+            "highpass_corner_Hz": None,                   # REQUIRED if coupling is "AC" (measured)
+        },
     },
     "pulse": {
         "_comment": "Stimulus settings (ASSUMED until the generator is confirmed).",
@@ -132,7 +156,9 @@ DEFAULT_SETUP = {
     "uncertainties": {
         "_comment": "Standard uncertainties (1 SD) of the inputs, for the Monte Carlo bands.",
         "probe_position_sd_mm": 0.10,                     # plan: +-0.1 mm, taken as 1 SD, along and across
-        "probe_height_sd_mm": 0.25,                       # ASSUMED
+        "probe_height_sd_mm": None,                       # REQUIRED (Dec 5): the measured repeatability of
+                                                          # the depth stop (SD of repeated placements), not
+                                                          # an assumed +-0.25 mm; quick runs use 0.25
         "electrode_diameter_rel_sd": 0.01,                # 8.0 +- 0.08 mm (caliper, and how flush it sits)
         "reference_position_sd_mm": 1.0,                  # ASSUMED: placed by ruler
         "sigma_meter_rel_sd": 0.01,                       # ASSUMED: conductivity meter
@@ -158,14 +184,18 @@ DEFAULT_SETUP = {
         "reference_position_uncertainty_mm": 1.0,         # ASSUMED: reference placed by ruler
         "reference_exposed_z_mm": [49.5, 50.5],           # ASSUMED: 1 mm exposed tip at mid-depth
         "recording_direction_xy": [0.0, 1.0],             # ASSUMED: line across the tank (+y)
-        "recording_distances_mm": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 7.0, 10.0, 15.0, 20.0, 25.0, 45.0, 60.0],
+        "recording_distances_mm": [0.0, 1.0, 2.0, 3.0, 3.5, 4.0, 4.5, 5.0, 7.0, 10.0, 15.0, 20.0, 25.0, 45.0,
+                                   60.0],
                                                           # from the disk CENTRE (Nov 16). 0, 1, 2 and 3 mm
                                                           # are over the 8 mm disk (the tip is above it):
                                                           # the finite-electrode test. 25, 45 and 60 mm are
                                                           # where the walls and the return matter
+        "offset_hole_row_mm": [3.5, 4.0, 4.5],            # Dec 5: the lid's offset hole row near the disk
+                                                          # edge (4 mm); 3.5 and 4.5 mm added to the
+                                                          # distances, 4.0 mm is also in the main row
         "recording_tip_z_mm": [0.5, 1.5],                 # ASSUMED: exposed tip 1 mm, 0.5 mm above plate
         "position_uncertainty_mm": 0.10,                  # plan v15
-        "tip_height_uncertainty_mm": 0.25,                # ASSUMED
+        "tip_height_uncertainty_mm": None,                # = uncertainties.probe_height_sd_mm (measured)
         "sigma_nominal_S_per_m": 1.55,                    # ~9 g/L NaCl near 22 C; measured on the day
         "current_nominal_A": [50e-6, 100e-6],             # plan
     },
@@ -998,3 +1028,75 @@ def on_day_sensitivity(setup, experiments, f, verbose=True):
     return {"role": "descriptive: no threshold, no verdict",
             "v1_1_rule": V11_RULE,
             "sensitivity_grid_factor": f, "inputs": sensitivity_from(sens, hw, labels)}
+
+
+
+# ---------------------------------------------------------------------------
+# MEASUREMENT CHAIN: AD3 + x100 preamp (Dec 5)
+# ---------------------------------------------------------------------------
+PREAMP_REQUIRED = ("gain", "input_impedance_ohm", "input_noise_V_rms", "bandwidth_Hz", "coupling")
+# provisional stand-ins, used ONLY by --quick runs (never in a committed prediction)
+PREAMP_PROVISIONAL = {"gain": 100.0, "input_impedance_ohm": 1e9, "input_noise_V_rms": 5e-6,
+                      "bandwidth_Hz": 10e3, "coupling": "DC", "highpass_corner_Hz": None}
+PROBE_HEIGHT_SD_PROVISIONAL_MM = 0.25
+
+
+def missing_inputs(setup):
+    """Required measured inputs that are still blank."""
+    pa = setup["instrument"].get("preamp") or {}
+    miss = [f"instrument.preamp.{k}" for k in PREAMP_REQUIRED if pa.get(k) is None]
+    c = pa.get("coupling")
+    if c is not None and str(c).upper() not in ("DC", "AC"):
+        miss.append("instrument.preamp.coupling (must be 'DC' or 'AC')")
+    if c is not None and str(c).upper() == "AC" and pa.get("highpass_corner_Hz") is None:
+        miss.append("instrument.preamp.highpass_corner_Hz (AC coupling: the measured corner is required)")
+    if setup["uncertainties"].get("probe_height_sd_mm") is None:
+        miss.append("uncertainties.probe_height_sd_mm (measured depth-stop repeatability)")
+    return miss
+
+
+def measurement_chain(setup, quick=False):
+    """Probe-channel resolution and noise referred to the probe (the AD3's
+    14-bit step on its +-2.5 V range divided by the preamp gain), current
+    range from the AD3 generator, and the AC-coupling model. A committed run
+    with any required input blank stops here; --quick fills the blanks with
+    PROVISIONAL stand-ins and says so."""
+    inst = setup["instrument"]
+    miss = missing_inputs(setup)
+    pa = dict(inst.get("preamp") or {})
+    provisional = []
+    if miss and not quick:
+        raise SystemExit("REFUSED: required measured inputs are blank -- " + "; ".join(miss)
+                         + ". Measure them and put them in the setup file (quick runs only use stand-ins).")
+    for k, v in PREAMP_PROVISIONAL.items():
+        if pa.get(k) is None and (k != "highpass_corner_Hz"):
+            pa[k] = v; provisional.append(f"preamp.{k}")
+    if str(pa["coupling"]).upper() == "AC" and pa.get("highpass_corner_Hz") is None:
+        pa["coupling"] = "DC"; provisional.append("preamp.coupling")
+    h_sd = setup["uncertainties"].get("probe_height_sd_mm")
+    if h_sd is None:
+        h_sd = PROBE_HEIGHT_SD_PROVISIONAL_MM; provisional.append("uncertainties.probe_height_sd_mm")
+    g = float(pa["gain"])
+    lsb_in = inst["lsb_low_range_V"] / g
+    noise_in = float(np.hypot(pa["input_noise_V_rms"], inst["scope_single_sample_noise_V"] / g))
+    return {"gain": g, "lsb_at_probe_V": lsb_in, "noise_at_probe_V": noise_in,
+            "largest_probe_signal_V": inst["range_low_V"] / g,
+            "coupling": str(pa["coupling"]).upper(), "highpass_corner_Hz": pa.get("highpass_corner_Hz"),
+            "bandwidth_Hz": pa["bandwidth_Hz"], "input_impedance_ohm": pa["input_impedance_ohm"],
+            "max_current_A": inst["generator_max_amplitude_V"] / inst["series_resistor_ohm"],
+            "high_current_A": inst["generator_max_amplitude_V"] / inst.get("series_resistor_high_current_ohm",
+                                                                             inst["series_resistor_ohm"]),
+            "channel2_lsb_V": inst["lsb_high_range_V"], "probe_height_sd_mm": float(h_sd),
+            "provisional": provisional, "missing": miss}
+
+
+def ac_coupling_factor(highpass_corner_Hz, phase_width_s, window=(0.25, 0.75)):
+    """A first-order high-pass (corner fc) on a step: the trace decays as
+    exp(-t / tau), tau = 1 / (2 pi fc). The plateau reading is the mean over
+    the middle half of the phase, so the reading is the DC value times the
+    mean of exp(-t / tau) over that window. 1 for DC coupling."""
+    if not highpass_corner_Hz:
+        return 1.0
+    tau = 1.0 / (2 * np.pi * highpass_corner_Hz)
+    a, b = window[0] * phase_width_s, window[1] * phase_width_s
+    return float(tau * (np.exp(-a / tau) - np.exp(-b / tau)) / (b - a))
