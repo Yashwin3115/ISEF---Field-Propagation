@@ -24,3 +24,4 @@ figures/interface_predictions/interface_quick/
 results/interface_comparison/interface_quick/
 results/aniso_predictions/aniso_quick/
 figures/aniso_predictions/aniso_quick/
+data/mena_data/*.mat

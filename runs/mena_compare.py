@@ -44,11 +44,28 @@ def main():
     if pred_rules != RULE:
         sys.exit("REFUSED: the pass rules in src/mena.py differ from the tagged prediction's")
     d = Path(sys.argv[1])
-    art = np.asarray(loadmat(d / "Art0.mat")["Art0"], float)
-    if art.ndim != 3 or art.shape[1] != 512:
-        sys.exit(f"Art0 shape {art.shape}: expected (J, 512, T) per the README; stopping")
-    P = prediction()
-    out = {"tag": TAG, "Art0_shape": list(art.shape), "P1": p1_scores(art, P), "4B_hybrid": hybrid_vs_lowrank(art, P)}
+    a0 = loadmat(d / "Art0.mat")
+    P = P_full = prediction()           # P_full: all 512 electrodes (step 9 uses the 512-electrode EIs)
+    loader_note = None
+    if "Art0" in a0:
+        art = np.asarray(a0["Art0"], float)
+    else:
+        # Loader fix (Dec 5, after seeing only variable names and shapes, before any values were used):
+        # the file holds Arts0 (J, 511, T) and els (1-based electrode numbers of those 511 rows);
+        # electrode 316 (808 um from 404, outside the P1 radius) is absent. The prediction is
+        # restricted to the electrodes present; the pass rules are unchanged.
+        art = np.asarray(a0["Arts0"], float)
+        els = np.asarray(a0["els"]).ravel().astype(int) - 1
+        if art.shape[1] != len(els) or P["stim_index"] not in els:
+            sys.exit(f"Arts0 shape {art.shape} / els {len(els)}: cannot map to electrodes; stopping")
+        stim = int(np.flatnonzero(els == P["stim_index"])[0])
+        P = {k: (v[els] if isinstance(v, np.ndarray) and len(v) == 512 else v) for k, v in P.items()} | {"stim_index": stim}
+        missing = sorted(set(range(512)) - set(els.tolist()))
+        loader_note = f"Arts0 {list(art.shape)} with els; electrodes absent (1-based): {[m + 1 for m in missing]}"
+    if art.ndim != 3:
+        sys.exit(f"Art0 shape {art.shape}: expected (J, E, T); stopping")
+    out = {"tag": TAG, "Art0_shape": list(art.shape), "loader_note": loader_note,
+           "P1": p1_scores(art, P), "4B_hybrid": hybrid_vs_lowrank(art, P)}
     data = loadmat(d / "Data.mat")
     ta = np.asarray(data["TracesAll"]) if "TracesAll" in data else None
     out["TracesAll_shape"] = None if ta is None else list(ta.shape)
@@ -60,7 +77,7 @@ def main():
         obs = np.full(len(data["templates"]), np.inf)
         for r in rows:
             obs[int(r["cell_index_1based"]) - 1] = float(r["threshold"])
-        dist = step9_order(list(data["templates"]), P["xy_m"], P["stim_index"])
+        dist = step9_order(list(data["templates"]), P_full["xy_m"], P_full["stim_index"])
         out["step9"] = step9_score(dist, obs) | {"footprint_min_distance_um": (dist * 1e6).tolist()}
     o = ROOT / "results" / "mena_comparison" / TAG
     o.mkdir(parents=True, exist_ok=True)
