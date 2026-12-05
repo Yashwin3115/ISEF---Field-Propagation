@@ -151,3 +151,13 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   floor; the edge scan peaks at 4.0 mm. 6F, runs/inverse_test.py: chi2
   classifier; 27 trials, pass at >= 14 correct (binomial p = 0.0359;
   simulated chance 0.0351). tests/test_probes.py, tests/test_inverse_test.py PASS.
+
+2026-12-05 — Item 16 (P5 + R5), magnetic signature.
+  src/magnetic.py: Biot-Savart for volume currents and wire segments; check
+  against Ampere below an insulating plane (B = mu0 I / 2 pi rho) within
+  0.033%. NV: gamma 28.025 GHz/T, sensitivity 15 pT/rtHz (Barry et al.
+  2016). Quick: stimulus 126 mV -> 9.82 uA peak; B_stim ~ Ampere (99 nT at
+  20 um); axon B 18 pT at 10 um depth vs phi_AP 46.9 uV. The magnetic
+  stimulus/axon ratio is LARGER than the electric one, so hypothesis 5
+  (magnetic recording escapes the artifact) is NOT supported in this model;
+  this depends on the ASSUMED vertical feed wire. tests/test_magnetic.py PASS.

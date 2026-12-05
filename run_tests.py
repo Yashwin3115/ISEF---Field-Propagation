@@ -72,6 +72,7 @@ QUICK = [
     ("Resistor network R2 (item 14)", ["tests/test_calibration.py"]),
     ("Probes 6E + RC chain (item 15)", ["tests/test_probes.py"]),
     ("Inverse test 6F (item 15)",     ["tests/test_inverse_test.py"]),
+    ("Magnetic signature P5/R5 (item 16)", ["tests/test_magnetic.py"]),
 ]
 SLOW = [
     ("Step 7 point source (x1)",     ["tests/step7_point_source_cube.py"]),
