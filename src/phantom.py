@@ -226,6 +226,28 @@ DEFAULT_SETUP = {
                                      "radius_mm": 30.0, "width_mm": 0.5}}},
                                                           # ASSUMED: 0.5 mm wire ring; a flat strip is
                                                           # width_mm = strip width, radius_mm = its mid-radius
+        # Dec 5 (item 11, P3): the space-constant test at phantom scale. Top mesh return AT THE
+        # SURFACE at two fill depths: a layer with an insulating floor and a grounded top has an
+        # exponential tail exp(-pi r / 2h), decay length 2h/pi (h = saline above the plate top),
+        # so the two depths should give two different decay lengths and collapse against r/h.
+        # The fill depths are PLANNED inputs: a committed run refuses until they are confirmed
+        # (set "inputs_confirmed": true after measuring the depth on the day).
+        "E4_top_mesh_20mm": {
+            "description": "Top mesh return at the surface, fill depth 20 mm (space-constant test, shallow)",
+            "overrides": {"fill_depth_mm": 20.0, "reference_exposed_z_mm": [9.5, 10.5],
+                          "return": {"type": "plate", "size_mm": [300.0, 200.0], "centre_xy_mm": [150.0, 100.0],
+                                     "height_above_stim_mm": None}},
+            "planned_inputs": {"fill_depth_mm": "PLANNED 20 mm (1.2 L); confirm the measured depth and that "
+                                                "the mesh touches the surface"},
+            "inputs_confirmed": False},
+        "E4_top_mesh_40mm": {
+            "description": "Top mesh return at the surface, fill depth 40 mm (space-constant test, deep)",
+            "overrides": {"fill_depth_mm": 40.0, "reference_exposed_z_mm": [19.5, 20.5],
+                          "return": {"type": "plate", "size_mm": [300.0, 200.0], "centre_xy_mm": [150.0, 100.0],
+                                     "height_above_stim_mm": None}},
+            "planned_inputs": {"fill_depth_mm": "PLANNED 40 mm (2.4 L); confirm the measured depth and that "
+                                                "the mesh touches the surface"},
+            "inputs_confirmed": False},
     },
     "saline_concentrations": {
         "_comment": "Solutions (experiment e, three since Dec 5): readings x sigma / I must collapse. "
@@ -1052,6 +1074,9 @@ def missing_inputs(setup):
         miss.append("instrument.preamp.highpass_corner_Hz (AC coupling: the measured corner is required)")
     if setup["uncertainties"].get("probe_height_sd_mm") is None:
         miss.append("uncertainties.probe_height_sd_mm (measured depth-stop repeatability)")
+    for name, e in (setup.get("experiments") or {}).items():
+        if isinstance(e, dict) and e.get("planned_inputs") and not e.get("inputs_confirmed"):
+            miss += [f"experiments.{name}.{k} ({why})" for k, why in e["planned_inputs"].items()]
     return miss
 
 
@@ -1073,6 +1098,7 @@ def measurement_chain(setup, quick=False):
             pa[k] = v; provisional.append(f"preamp.{k}")
     if str(pa["coupling"]).upper() == "AC" and pa.get("highpass_corner_Hz") is None:
         pa["coupling"] = "DC"; provisional.append("preamp.coupling")
+    provisional += [m.split(" (")[0] for m in miss if m.startswith("experiments.")]
     h_sd = setup["uncertainties"].get("probe_height_sd_mm")
     if h_sd is None:
         h_sd = PROBE_HEIGHT_SD_PROVISIONAL_MM; provisional.append("uncertainties.probe_height_sd_mm")

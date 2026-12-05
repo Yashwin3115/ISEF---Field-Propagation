@@ -56,7 +56,8 @@ for name in names:
     free = ~(plate | disk | ret)
     zi = int(np.argmin(np.abs(z - (geo["pt"] + 1.0 * mm))))
     P = (int(np.argmin(np.abs(x - (geo["sx"] + 3 * mm)))), int(np.argmin(np.abs(y - (geo["sy"] + 4 * mm)))), zi)
-    Q = (int(np.argmin(np.abs(x - 20 * mm))), len(y) - 3, int(np.argmin(np.abs(z - 50 * mm))))
+    zq = min(50.0, 0.5 * float(s6["fill_depth_mm"])) * mm    # mid-depth in the shallow E4 fills (Dec 5)
+    Q = (int(np.argmin(np.abs(x - 20 * mm))), len(y) - 3, int(np.argmin(np.abs(z - zq))))
     assert free[P] and free[Q], (name, "probe node is not in the saline")
     fwd = (phi[P] - phi[Q]) / I
     src = np.zeros(shape); vol = node_volumes(x, y, z)

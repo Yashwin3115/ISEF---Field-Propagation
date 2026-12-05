@@ -30,6 +30,16 @@ DECAY, THREE WAYS
   (c) distances where phi falls to 1/e and to 10% of its value at the
       nearest neighbour (1 pitch). Point source: e and 10 pitches.
 
+HEIGHT SWEEP AND COLLAPSE (Dec 5, item 11, P3)
+  Top-plate return at h = 1, 2, 3.5, 5 mm. The exact layer solution makes
+  phi sigma r a function of r/h only, so every height collapses onto one
+  curve when plotted against r/h, with the exponential tail
+  exp(-pi r / 2h) (decay length 2h/pi) far out. Reported: the collapse
+  figure, the solver's deviation from the exact layer series at EVERY
+  height (the layer-series test, now at more than one height), and the tail
+  decay length fitted over r/h = 1.5-3 (where the lowest mode dominates)
+  against 2h/pi, for the heights whose tail lies on the sampled row.
+
 SENSITIVITY
   return (top_plate, well_wall, periphery: the plausible set, all ASSUMED);
   medium height 2.0 / 3.5 / 5.0 mm; conductivity (phi ~ 1/sigma exactly,
@@ -186,6 +196,7 @@ heights = [2.0 * mm, 5.0 * mm] if not QUICK else [5.0 * mm]
 for h in heights:
     for ret in RETURNS:
         add(f"medium height {h/mm:.1f} mm | {ret}", ret=ret, depth=h)
+add("medium height 1.0 mm | top_plate", ret="top_plate", depth=1.0 * mm)
 add("sigma 1.2 S/m | top_plate", ret="top_plate", sigma=1.2)
 for ret in RETURNS:
     add(f"end pad (5, 60) | {ret}", ret=ret, stim=(5, 60))
@@ -207,6 +218,65 @@ exact_dev_near = float(np.max(np.abs(tp[near] / exact[near] - 1)))
 # how much of the top-plate potential is the single exponential (lowest-mode) term
 m0 = k0(np.pi * d_m / (2 * h0)) / (np.pi * SIGMA * h0)
 m0_frac = {str(kk): float(m0[kk - 1] / exact[kk - 1]) for kk in (10, 25, 50, 100, 150, 200)}
+
+# height sweep, collapse and the layer-series test at every height (item 11)
+H_PROFILES = {1.0: sens["medium height 1.0 mm | top_plate"]["G_ohm"], 3.5: tp}
+for h_ in heights:
+    H_PROFILES[h_ / mm] = sens[f"medium height {h_/mm:.1f} mm | top_plate"]["G_ohm"]
+H_PROFILES = dict(sorted(H_PROFILES.items()))
+height_sweep = {}
+for hmm, G in H_PROFILES.items():
+    hh = hmm * mm
+    ex = layer_exact(d_m, hh, SIGMA)
+    useful = ex > 1e-3 * ex[0]                     # below that the solver's absolute error dominates
+    dev = np.abs(G / ex - 1)
+    rh = d_m / hh
+    tail = (rh >= 1.5) & (rh <= 3.0) & np.isfinite(G) & (G > 0)
+    lam_fit = None
+    if tail.sum() >= 5:
+        c, *_ = np.linalg.lstsq(np.column_stack([np.ones(tail.sum()), d_m[tail]]), np.log(G[tail]), rcond=None)
+        lam_fit = float(-1 / c[1]) if c[1] < 0 else None
+        ce, *_ = np.linalg.lstsq(np.column_stack([np.ones(tail.sum()), d_m[tail]]), np.log(ex[tail]), rcond=None)
+        lam_exact_fit = float(-1 / ce[1])
+    else:
+        lam_exact_fit = None
+    height_sweep[f"{hmm:.1f}"] = {
+        "h_mm": hmm, "lambda_2h_over_pi_um": 2 * hh / np.pi / um,
+        "lambda_fit_tail_um": None if lam_fit is None else lam_fit / um,
+        "lambda_fit_over_2h_over_pi": None if lam_fit is None else lam_fit / (2 * hh / np.pi),
+        "lambda_exact_series_same_window_over_2h_over_pi": None if lam_exact_fit is None
+        else lam_exact_fit / (2 * hh / np.pi),
+        "lambda_fit_over_exact_series_same_window": None if lam_fit is None else lam_fit / lam_exact_fit,
+        "lambda_note": "an exponential fitted over r/h 1.5-3 is shorter than 2h/pi even for the exact layer: "
+                       "K0's algebraic r^-1/2 factor adds 1/(2r) to the log-slope (about 0.88 x 2h/pi there)",
+        "tail_window_r_over_h": [1.5, 3.0], "tail_points": int(tail.sum()),
+        "solver_vs_layer_series_max_dev_1_20_pitches": float(np.nanmax(dev[:20])),
+        "solver_vs_layer_series_max_dev_useful_range": float(np.nanmax(dev[useful])),
+        "useful_range_pitches": [1, int(K[useful][-1])],
+        "max_r_over_h_sampled": float(rh[-1])}
+# collapse: phi sigma r vs r/h; spread across heights at common r/h (interpolated in log r/h)
+grid_rh = np.geomspace(0.05, 3.0, 60)
+coll = []
+for hmm, G in H_PROFILES.items():
+    rh = d_m / (hmm * mm); y = G * SIGMA * d_m
+    ok = np.isfinite(y) & (y > 0)
+    yi = np.exp(np.interp(np.log(grid_rh), np.log(rh[ok]), np.log(y[ok]), left=np.nan, right=np.nan))
+    coll.append(np.where((grid_rh >= rh[ok][0]) & (grid_rh <= rh[ok][-1]), yi, np.nan))
+coll = np.array(coll)
+n_cov = np.sum(np.isfinite(coll), 0)
+spread = np.where(n_cov >= 2, (np.nanmax(coll, 0) - np.nanmin(coll, 0)) / np.nanmean(coll, 0), np.nan)
+exact_c = np.array([layer_exact(np.array([q]), 1.0, 1.0)[0] * q for q in grid_rh])   # h = 1, sigma = 1
+collapse = {"r_over_h": grid_rh.tolist(), "relative_spread_across_heights": spread.tolist(),
+            "max_relative_spread": float(np.nanmax(spread)), "median_relative_spread": float(np.nanmedian(spread)),
+            "heights_mm": list(H_PROFILES), "exact_phi_sigma_r": exact_c.tolist(),
+            "note": "spread includes the finite pad (matters at small r/h for the larger heights' near field "
+                    "only through r) and the side walls 9.5 mm away (matter for the tallest layer)"}
+print("height sweep (top plate): " + "; ".join(
+    f"h {v['h_mm']:.1f} mm: vs layer series {v['solver_vs_layer_series_max_dev_useful_range']*100:.1f}% "
+    f"(1-{v['useful_range_pitches'][1]} pitches)" + (f", tail lambda {v['lambda_fit_over_2h_over_pi']:.3f} x 2h/pi "
+                                                        f"(exact series, same window: {v['lambda_exact_series_same_window_over_2h_over_pi']:.3f})"
+                                                     if v["lambda_fit_over_2h_over_pi"] else "")
+    for v in height_sweep.values()) + f"; collapse spread median {collapse['median_relative_spread']*100:.1f}%")
 
 # sigma check: phi * sigma identical, lambda identical
 sg = sens["sigma 1.2 S/m | top_plate"]["G_ohm"]
@@ -294,6 +364,8 @@ summary = {
                               "note": "exact series is laterally unbounded; the model's well has insulating "
                                       "side walls 9.5 mm away, and a finite pad instead of a point"},
     "sigma_scaling_max_dev": sigma_scaling_dev,
+    "height_sweep_top_plate": height_sweep,
+    "collapse_phi_sigma_r_vs_r_over_h": collapse,
     "model_vs_point_source": agree,
     "return_spread_rel": {str(kk): float((np.nanmax([base[r]["fine"]["G_ohm"][kk - 1] for r in RETURNS]) -
                                           np.nanmin([base[r]["fine"]["G_ohm"][kk - 1] for r in RETURNS])) /
@@ -339,6 +411,19 @@ ax.set_title("Predicted decay across the MaxOne (5×9 µm pad, 3.5 mm medium, σ
 ax.grid(True, which="both", color="0.93", lw=0.5); ax.legend(frameon=False, fontsize=7.5)
 fig.savefig(FIG / "decay.png", dpi=170)
 
+fig, ax = plt.subplots(figsize=(7.4, 4.8), layout="constrained")
+for j, (hmm, G) in enumerate(H_PROFILES.items()):
+    ax.plot(d_m / (hmm * mm), G * SIGMA * d_m, "o", ms=2.5, color=f"C{j}", label=f"solver, h = {hmm:.1f} mm")
+ax.plot(grid_rh, exact_c, "k-", lw=1.2, label="exact layer series (any h)")
+ax.plot(grid_rh, k0(np.pi * grid_rh / 2) * grid_rh / np.pi, "k--", lw=0.9,
+        label="lowest mode only: tail ~ exp(−πr/2h), decay length 2h/π")
+ax.plot(grid_rh, np.full_like(grid_rh, 1 / (2 * np.pi)), ":", color="0.5", lw=0.9, label="point source: φσr = 1/2π")
+ax.set_xscale("log"); ax.set_yscale("log"); ax.set_ylim(1e-4, 0.3)
+ax.set_xlabel("r / h"); ax.set_ylabel("φ σ r / I  (dimensionless)")
+ax.set_title("Top-plate return: every fluid height collapses onto one curve -- PROVISIONAL", fontsize=9)
+ax.grid(True, which="both", color="0.93", lw=0.5); ax.legend(frameon=False, fontsize=7)
+fig.savefig(FIG / "collapse.png", dpi=170)
+
 fig, ax = plt.subplots(figsize=(7.4, 4.6), layout="constrained")
 for r in RETURNS:
     ax.plot(K, desc[f"small pad 5x9 um | {r}"]["local_slope"], color=COL[r], lw=1.8, label=f"{r.replace('_', ' ')} return")
@@ -383,6 +468,13 @@ L.append(f"- Exception, top-plate return: a {h0/mm:.1f} mm layer with an insulat
          f"{T['solver_vs_exact_series_max_dev_1_20_pitches']*100:.1f}% at 1-20 pitches, {T['solver_vs_exact_series_max_dev_50_200_pitches']*100:.1f}% "
          "at 50-200 pitches (the series has no side walls and a point instead of the pad).")
 L.append("- Periphery return: the profile stops at the ring (about 115 pitches from the centre pad); beyond it the potential is that of the return.")
+L.append("- Height sweep with the top-plate return (item 11): " + "; ".join(
+    f"h {v['h_mm']:.1f} mm: solver vs exact layer series within {v['solver_vs_layer_series_max_dev_useful_range']*100:.1f}% "
+    f"over 1-{v['useful_range_pitches'][1]} pitches" + (f", tail decay length {v['lambda_fit_tail_um']:.0f} µm = "
+    f"{v['lambda_fit_over_2h_over_pi']:.3f} × 2h/π (exact layer series fitted the same way: "
+    f"{v['lambda_exact_series_same_window_over_2h_over_pi']:.3f} × 2h/π)" if v["lambda_fit_tail_um"] else ", tail beyond the sampled row")
+    for v in S["height_sweep_top_plate"].values()) + f". φσr against r/h collapses across heights (median spread "
+    f"{S['collapse_phi_sigma_r_vs_r_over_h']['median_relative_spread']*100:.1f}%); figure collapse.png.")
 L.append("## 3. Sensitivity")
 sp = S["return_spread_rel"]
 L.append("- Return arrangement, spread across the three: " + ", ".join(f"{k} pitches {v*100:.0f}%" for k, v in sp.items()) +

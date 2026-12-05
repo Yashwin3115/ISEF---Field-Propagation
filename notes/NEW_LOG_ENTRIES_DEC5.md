@@ -98,3 +98,19 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   membrane time constant, and the axon integrates the drive over ~lambda)
   is what brings the threshold ratio down to 4.1x.
   tests/test_af_rules.py PASS.
+
+2026-12-05 — Item 11 (P3), space constant.
+  runs/space_constant.py: medium heights 1, 2, 3.5, 5 mm with the top-plate
+  return; tail decay length fitted over r/h 1.5-3 against 2h/pi, the exact
+  layer series phi = (1/(pi sigma h)) sum K0((m+1/2) pi r/h) fitted in the
+  same window (0.88 x 2h/pi expected there, from the K0 r^-1/2 factor);
+  collapse plot (collapse.png). Quick: profiles within 1.4-2.1% of the
+  layer series; tail 0.881 x 2h/pi; collapse median spread 0.5%.
+  src/phantom.py: experiments E4_top_mesh_20mm and E4_top_mesh_40mm (plate
+  return at the surface, fill 20 / 40 mm). The fill depths are PLANNED
+  inputs: missing_inputs lists them until inputs_confirmed is true, so a
+  committed phantom prediction is refused. Test: 20 mm decays faster than
+  40 mm; slope / (-pi/2h) = 1.15.
+  tests/test_space_constant_phantom.py PASS; tests/test_instrument_chain.py
+  updated (6 non-experiment blanks; planned inputs confirmed in the filled case);
+  tests/test_phantom_layouts.py: the far probe node at mid-depth in the shallow fills.

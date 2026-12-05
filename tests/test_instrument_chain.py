@@ -53,7 +53,7 @@ r = subprocess.run([sys.executable, str(ROOT / "runs" / "phantom_predict.py"), "
                    capture_output=True, text=True)
 outdir = ROOT / "results" / "phantom_predictions" / "_refuse_DRAFT"
 check("required blanks: committed run refused, quick run provisional",
-      len(miss) == 6 and refused and r.returncode != 0 and "REFUSED" in (r.stderr + r.stdout)
+      len([m for m in miss if not m.startswith("experiments.")]) == 6 and refused and r.returncode != 0 and "REFUSED" in (r.stderr + r.stdout)
       and not outdir.exists() and "preamp.gain" in q["provisional"]
       and "uncertainties.probe_height_sd_mm" in q["provisional"],
       f"{len(miss)} blanks: {', '.join(m.split(' (')[0] for m in miss)}")
@@ -63,6 +63,9 @@ f = json.loads(json.dumps(s))
 f["instrument"]["preamp"].update(gain=101.3, input_impedance_ohm=10e6, input_noise_V_rms=4e-6,
                                  bandwidth_Hz=20e3, coupling="DC")
 f["uncertainties"]["probe_height_sd_mm"] = 0.08
+for e in f["experiments"].values():
+    if isinstance(e, dict) and e.get("planned_inputs"):
+        e["inputs_confirmed"] = True
 c = measurement_chain(f)
 fa = json.loads(json.dumps(f)); fa["instrument"]["preamp"]["coupling"] = "AC"
 try:
