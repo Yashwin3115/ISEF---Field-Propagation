@@ -74,3 +74,11 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   plausibility check, not a validation. Ran before the aim3-criteria-v1
   tag exists; the criteria file is unchanged since 20dd93a.
   tests/test_strength_duration.py PASS.
+
+2026-12-05 — Item 8, Aim 3 numerics (runs/aim3_numerics.py).
+  Radau (implicit RK, order 5) now runs beside BDF by default (--no-radau
+  skips it); BDF threshold over the pad at rtol = atol = 1e-5 ... 1e-9;
+  the dt/4 and dx/4 table with observed order and GCI as before. Quick:
+  BDF = Radau 128.171 mV; 1e-5 -> 1e-7 change +0.000% (bisection
+  resolution 0.4% quick, 0.05% full). The full run is under caffeinate;
+  its results are committed separately. Registered under --all (slow).

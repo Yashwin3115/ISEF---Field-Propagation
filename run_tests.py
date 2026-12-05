@@ -73,6 +73,7 @@ SLOW = [
     ("Anisotropic MaxOne (quick)",   ["runs/anisotropic_maxone.py", "--quick"]),
     ("Pad-size sensitivity (quick)", ["runs/pad_size_sensitivity.py", "--quick"]),
     ("Anisotropic block (quick)",    ["runs/aniso_predict.py", "--quick"]),
+    ("Aim 3 numerics (quick)",        ["runs/aim3_numerics.py", "--quick"]),
 ]
 
 tests = QUICK + (SLOW if "--all" in sys.argv else [])

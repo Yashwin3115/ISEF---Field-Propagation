@@ -139,6 +139,7 @@ Keep his raw files OUT of the public repo (data/array/ is git-ignored).
 | Item | Command | Output |
 |---|---|---|
 | 7 strength-duration (PW 20-1000 us), Weiss/Lapicque vs Ranck 1975 | `python runs/strength_duration.py` (~30 min) | results/runs/strength_duration/, figures/runs/strength_duration/ |
+| 8 numerics: dt/4, dx/4 order + GCI, BDF and Radau, rtol/atol 1e-5..1e-9 | `python runs/aim3_numerics.py` (hours with Radau; `--no-radau` skips it) | results/runs/aim3_numerics/ |
 
 ## Never
 - overwrite a committed prediction (the scripts refuse; use a new --label)

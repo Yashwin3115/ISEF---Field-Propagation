@@ -14,7 +14,11 @@ Run after aim3-criteria-v1 is tagged (uses notes/aim3_criteria.json).
    Thresholds compared (a) with the production integrator at dt = 1 us and
    (b) with its dt -> 0 limit (first-order Richardson extrapolation from the
    0.5 and 0.25 us values). Target: (b) < 1%; (a) includes the production
-   dt error. --radau adds Radau at the over-the-pad axon (slow: hours).
+   dt error. Radau (implicit Runge-Kutta, order 5) runs beside BDF at the
+   over-the-pad axon by default (Dec 5, item 8; --no-radau skips it).
+   Tolerance sweep (Dec 5, item 8): the over-the-pad BDF threshold at
+   rtol = atol = 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, to show that the 1e-7 value
+   has converged in the tolerance.
 3. The production integrator, named: fixed-step operator splitting --
    exponential-Euler gating, implicit (backward-Euler) ionic currents per
    compartment, implicit (backward-Euler) axial and field coupling with one
@@ -26,7 +30,7 @@ differences being measured. The criterion (level, site, window) is the v1
 primary one.
 
     python runs/aim3_numerics.py           (~1 h)
-    python runs/aim3_numerics.py --radau   (adds Radau, several more hours)
+    python runs/aim3_numerics.py --no-radau   (skips Radau, saves hours)
     python runs/aim3_numerics.py --quick   (testing only)
 
 OUTPUT results/runs/aim3_numerics/summary.json, table.csv;
@@ -122,7 +126,7 @@ g_rest = [float(g) for g in mem.init_gates(V_rest)]
 edges = [0.1, 0.1 + (pulse_end_ms() - 0.1) / 2, pulse_end_ms()]
 
 
-def fires_ode(Phi_col, amp_V, method):
+def fires_ode(Phi_col, amp_V, method, tol=1e-7):
     Ve_unit = Phi_col * 1e3 * amp_V                      # mV per ampere of the unit current
     lapVe = k * (lap @ Ve_unit)
 
@@ -142,7 +146,7 @@ def fires_ode(Phi_col, amp_V, method):
     for a, b in zip(bounds[:-1], bounds[1:]):
         if b <= a:
             continue
-        sol = solve_ivp(rhs, (a, b), y, method=method, rtol=1e-7, atol=1e-7, jac_sparsity=JS, events=ev,
+        sol = solve_ivp(rhs, (a, b), y, method=method, rtol=tol, atol=tol, jac_sparsity=JS, events=ev,
                         first_step=1e-5, max_step=0.02)
         if sol.status == 1:                            # event: the criterion is met
             return True
@@ -153,7 +157,8 @@ def fires_ode(Phi_col, amp_V, method):
 
 
 cross = {}
-methods = ["BDF"] + (["Radau"] if "--radau" in sys.argv else [])
+methods = ["BDF"] + ([] if "--no-radau" in sys.argv else ["Radau"])
+TOLS = [1e-5, 1e-7] if QUICK else [1e-5, 1e-6, 1e-7, 1e-8, 1e-9]
 ODE_ITER = 4 if QUICK else 7                       # bracket +-3% -> resolution 0.05%
 full0, point0 = profiles(F, n)
 prod_all = {"full": [table[("full", "dt", o)]["values_mV"][0] for o in OFFSETS_UM]}
@@ -189,6 +194,39 @@ for method in methods:
         print(f"  {method}: offset {off:g} um -> {th:.3f} mV (production {T:.3f}; {(th/T-1)*100:+.2f}%), "
               f"vs dt->0 {T0:.3f}: {(th/T0-1)*100:+.2f}%; {time.time()-t1:.0f} s", flush=True)
 
+
+def ode_threshold(Phi_col, T_mV, method, tol):
+    """Bisection of the ODE threshold around T_mV (bracket +-3%, widened if needed)."""
+    lo, hi = 0.97 * T_mV * 1e-3, 1.03 * T_mV * 1e-3
+    f_lo, f_hi = fires_ode(Phi_col, lo, method, tol), fires_ode(Phi_col, hi, method, tol)
+    widen = 0
+    while (f_lo or not f_hi) and widen < 4:
+        lo, hi = (lo * 0.9, hi) if f_lo else (lo, hi * 1.1)
+        f_lo, f_hi = fires_ode(Phi_col, lo, method, tol), fires_ode(Phi_col, hi, method, tol)
+        widen += 1
+    for _ in range(ODE_ITER):
+        mid = 0.5 * (lo + hi)
+        if fires_ode(Phi_col, mid, method, tol):
+            hi = mid
+        else:
+            lo = mid
+    return 0.5 * (lo + hi) * 1e3, [lo * 1e3, hi * 1e3]
+
+
+# tolerance sweep (item 8): BDF, over the pad
+tol_sweep = {}
+if np.isfinite(prod_all["full"][0]):
+    prev = None
+    for tol in TOLS:
+        t1 = time.time()
+        th, br = ode_threshold(full0[:, 0], prod_all["full"][0], "BDF", tol)
+        tol_sweep[f"{tol:.0e}"] = {"rtol": tol, "atol": tol, "threshold_mV": th, "bracket_mV": br,
+                                   "change_from_previous_rel": None if prev is None else th / prev - 1,
+                                   "seconds": time.time() - t1}
+        print(f"  BDF tolerance {tol:.0e}: {th:.4f} mV" + ("" if prev is None else f" ({(th/prev-1)*100:+.3f}%)")
+              + f"; {time.time()-t1:.0f} s", flush=True)
+        prev = th
+
 # ------------------------------------------------------------ write
 rows = []
 for (model, label, off), v in table.items():
@@ -215,7 +253,9 @@ summary = {"commit": commit, "criteria_version": crit["version"], "quick": QUICK
            "convergence": {f"{m} | {l} | {o:g} um": v for (m, l, o), v in table.items()},
            "dose_ratio_over_pad_full_over_point_by_refinement": ratio,
            "ode_cross_check": cross,
-           "ode_settings": {"methods": methods, "bisection_iterations": ODE_ITER, "rtol": 1e-7, "atol": 1e-7, "max_step_ms": 0.02, "segments_split_at_pulse_edges_ms": edges}}
+           "ode_tolerance_sweep_BDF_over_pad": tol_sweep,
+           "bisection_resolution_rel": 0.06 / 2 ** (4 if QUICK else 7),
+           "ode_settings": {"methods": methods, "tolerance_sweep": TOLS, "bisection_iterations": ODE_ITER, "rtol": 1e-7, "atol": 1e-7, "max_step_ms": 0.02, "segments_split_at_pulse_edges_ms": edges}}
 (OUT / "summary.json").write_text(json.dumps(summary, indent=2))
 
 import matplotlib
