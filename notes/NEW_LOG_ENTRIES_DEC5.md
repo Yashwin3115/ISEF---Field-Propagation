@@ -125,3 +125,12 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   runs/interface_predict.py --waveforms FILE [--waveforms-lifted FILE] feeds
   the fit into the interface pulse prediction. tests/test_eis.py PASS
   (synthetic export, recovered parameters inside their SDs).
+
+2026-12-05 — Item 13 (R1), uncertainty budget.
+  src/phantom.py: tank_bands(..., only=name) varies one input and holds the
+  rest at nominal, with the SAME random draws (the full band is bit-identical
+  to before); uncertainty_budget gives each input's relative SD per reading
+  (probe along / across / height, reference wire, electrode diameter, grid)
+  plus the common inputs (conductivity meter, temperature, current, gain),
+  their quadrature sum and the joint Monte Carlo. phantom_predict writes
+  part6_<exp>_uncertainty_budget.csv. tests/test_uncertainty_budget.py PASS.

@@ -639,7 +639,11 @@ def _pct(samples, axis=0):
     return lo, med, hi
 
 
-def tank_bands(fine, U_num_A, U_num_B, U_num_ref, dlnG_dlna, dlnGref_dlna, unc):
+BAND_INPUTS = ("probe position along the line", "probe position across the line", "probe height",
+               "reference wire position", "electrode diameter", "grid (numerical)")
+
+
+def tank_bands(fine, U_num_A, U_num_B, U_num_ref, dlnG_dlna, dlnGref_dlna, unc, only=None):
     """Monte Carlo band of G at every recording position, both conditions.
 
     Drawn independently in every sample: each probe's position along and
@@ -649,7 +653,13 @@ def tank_bands(fine, U_num_A, U_num_B, U_num_ref, dlnG_dlna, dlnGref_dlna, unc):
     normal with SD = GCI / 2, since the GCI is a 95% bound).
     Returns the samples and their 2.5 / 50 / 97.5 percentiles. sigma, the
     temperature and the current are NOT in here: they multiply every reading
-    (V = I G / sigma) and are added by transfer_band."""
+    (V = I G / sigma) and are added by transfer_band.
+    only: None (all inputs) or one name from BAND_INPUTS -- every other
+    input is held at its nominal value (the uncertainty budget, R1). The
+    random draws are the same either way, so the full band is unchanged."""
+    on = {k: (only is None or only == k) for k in BAND_INPUTS}
+    if only is not None and only not in on:
+        raise ValueError(f"only must be one of {BAND_INPUTS}")
     rng = np.random.default_rng(int(unc.get("mc_seed", 2026)))
     n = int(unc.get("mc_samples", 4000))
     geo = fine["geo"]
@@ -657,21 +667,61 @@ def tank_bands(fine, U_num_A, U_num_B, U_num_ref, dlnG_dlna, dlnGref_dlna, unc):
     m = len(xy)
     sp = unc["probe_position_sd_mm"] * mm; sh = unc["probe_height_sd_mm"] * mm
     da = rng.normal(0, sp, (n, m)); dp = rng.normal(0, sp, (n, m)); dz = rng.normal(0, sh, (n, m))
+    da *= on[BAND_INPUTS[0]]; dp *= on[BAND_INPUTS[1]]; dz *= on[BAND_INPUTS[2]]
     P = xy[None, :, :] + da[:, :, None] * d[None, None, :] + dp[:, :, None] * perp[None, None, :]
     # a probe cannot go below the support: its lowest point stays above the disk plane
     dz = np.maximum(dz, -(geo["tip_z"][0] - 0.05 * mm))
     G = fine["G_at"](P.reshape(-1, 2), dz.reshape(-1)).reshape(n, m)
     sr = unc["reference_position_sd_mm"] * mm
-    rxy = fine["ref_xy"][None, :] + rng.normal(0, sr, (n, 2))
-    rdz = rng.normal(0, sr, n)
+    rxy = fine["ref_xy"][None, :] + rng.normal(0, sr, (n, 2)) * on[BAND_INPUTS[3]]
+    rdz = rng.normal(0, sr, n) * on[BAND_INPUTS[3]]
     Gref = fine["G_reference"](rxy, fine["ref_z"][0] + rdz, fine["ref_z"][1] + rdz)
-    ea = rng.normal(0, unc["electrode_diameter_rel_sd"], n)
+    ea = rng.normal(0, unc["electrode_diameter_rel_sd"], n) * on[BAND_INPUTS[4]]
     G = G * (1 + ea[:, None] * dlnG_dlna[None, :])
     Gref = Gref * (1 + ea * dlnGref_dlna)
-    GA = G * (1 + rng.normal(0, 1, (n, m)) * (U_num_A / 2)[None, :])
-    Gref_n = Gref * (1 + rng.normal(0, 1, n) * (U_num_ref / 2))
-    GB = (G - Gref[:, None]) * (1 + rng.normal(0, 1, (n, m)) * (U_num_B / 2)[None, :])
+    gr = float(on[BAND_INPUTS[5]])
+    GA = G * (1 + rng.normal(0, 1, (n, m)) * (U_num_A / 2)[None, :] * gr)
+    Gref_n = Gref * (1 + rng.normal(0, 1, n) * (U_num_ref / 2) * gr)
+    GB = (G - Gref[:, None]) * (1 + rng.normal(0, 1, (n, m)) * (U_num_B / 2)[None, :] * gr)
     return {"A": GA, "B": GB, "ref": Gref_n, "pct_A": _pct(GA), "pct_B": _pct(GB), "pct_ref": _pct(Gref_n)}
+
+
+def _rel_sd(x):
+    """Robust relative SD of samples along axis 0: (p84 - p16) / 2 / |median|."""
+    lo, med, hi = np.percentile(x, [15.865, 50, 84.135], axis=0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return (hi - lo) / 2 / np.abs(med)
+
+
+def uncertainty_budget(fine, U_num_A, U_num_B, U_num_ref, dlnG_dlna, dlnGref_dlna, unc):
+    """R1: how much each input contributes to each reading's uncertainty.
+    For every input in BAND_INPUTS, the Monte Carlo of tank_bands is rerun
+    with only that input varied; its relative SD (half the 16-84% width over
+    the median) is the input's contribution. The inputs common to every
+    reading (conductivity meter, temperature through the conductivity, the
+    current, the scope gain) are added from their stated relative SDs. The
+    quadrature sum of the contributions is compared with the joint Monte
+    Carlo SD. Returns {"inputs": [...], "A": {input: [rel SD per reading]},
+    "B": {...}, "quadrature_A", "joint_A", "quadrature_B", "joint_B"}."""
+    out = {"inputs": list(BAND_INPUTS), "A": {}, "B": {}}
+    for k in BAND_INPUTS:
+        mc = tank_bands(fine, U_num_A, U_num_B, U_num_ref, dlnG_dlna, dlnGref_dlna, unc, only=k)
+        out["A"][k] = _rel_sd(mc["A"]).tolist(); out["B"][k] = _rel_sd(mc["B"]).tolist()
+    m = len(out["A"][BAND_INPUTS[0]])
+    common = {"conductivity meter": unc["sigma_meter_rel_sd"],
+              "temperature (through sigma)": unc["sigma_temp_coeff_per_C"] * unc["temperature_sd_C"],
+              "current": unc.get("current_rel_sd", 0.0), "scope / preamp gain": unc.get("scope_gain_rel_sd", 0.0)}
+    for k, v in common.items():
+        out["A"][k] = [float(v)] * m; out["B"][k] = [float(v)] * m
+    out["inputs"] += list(common)
+    full = tank_bands(fine, U_num_A, U_num_B, U_num_ref, dlnG_dlna, dlnGref_dlna, unc)
+    for c in ("A", "B"):
+        q = np.sqrt(np.sum([np.square(np.nan_to_num(np.array(out[c][k]))) for k in out["inputs"]], axis=0))
+        joint_geom = _rel_sd(full[c])
+        joint = np.sqrt(joint_geom ** 2 + sum(v ** 2 for v in common.values()))
+        out[f"quadrature_{c}"] = q.tolist(); out[f"joint_{c}"] = joint.tolist()
+        out[f"largest_{c}"] = [max(out["inputs"], key=lambda k: np.nan_to_num(out[c][k][i])) for i in range(m)]
+    return out
 
 
 def transfer_band(G_samples, sigma_nominal, unc, seed_offset=1):

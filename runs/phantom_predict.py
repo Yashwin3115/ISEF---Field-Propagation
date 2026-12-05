@@ -59,6 +59,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from phantom import (load_setup, solve_tank, solve_sphere, idealized_tank, gci, fd_ratio,
                      experiment_names, layout_setup, tank_bands, transfer_band, _pct, mm, on_day_sensitivity,
+                     uncertainty_budget,
                      measurement_chain, ac_coupling_factor)
 from phantom_criteria import resolve_criteria, k_min
 from phantom import V11_RULE
@@ -147,6 +148,7 @@ for name in names:
     UB_for_mc = UB_abs / np.maximum(np.abs(GB[2]), 1e-12)
     mc = tank_bands(fine, UA, UB_for_mc, float(UD[0]), dlna, dlna_ref, unc)
     samples[name] = mc
+    budget = uncertainty_budget(fine, UA, UB_for_mc, float(UD[0]), dlna, dlna_ref, unc)    # R1 (Dec 5)
     RA = transfer_band(mc["A"], sig, unc); RB = transfer_band(mc["B"], sig, unc)
     Rref = transfer_band(mc["ref"], sig, unc)
     # repositioning band: ratio of two independent placements of the same probe
@@ -191,6 +193,7 @@ for name in names:
     experiments[name or "baseline"] = {
         "description": desc, "setup_part6": s6, "rows": rows, "difference_A_minus_B": difference,
         "R_disk_to_return_x_sigma_by_grid": [r["R_disk_to_return_x_sigma"] for r in runs6],
+        "uncertainty_budget": budget,
         # P2 (Dec 5): the predicted solution resistance R_s seen by an EIS sweep of the
         # stimulating electrode, at each solution's NOMINAL conductivity (the comparison
         # rescales to the conductivity measured on the day: R_s = R x sigma / sigma_day)
@@ -391,6 +394,16 @@ for name, ex in experiments.items():
     lines.append(f"# difference A-B (all positions): G {D['G_A_minus_B_per_m']:.6g} 1/m "
                  f"[{D['G_lo_per_m']:.6g}, {D['G_hi_per_m']:.6g}]")
     (OUT / f"part6_{name}_predictions.csv").write_text("\n".join(lines) + "\n")
+    # R1: the uncertainty budget next to the predictions (relative SD per input, per reading)
+    B_ = ex["uncertainty_budget"]
+    hdr = ["distance_mm", "condition"] + B_["inputs"] + ["quadrature_sum", "joint_monte_carlo", "largest"]
+    L = [",".join(f'"{h}"' if "," in h else h for h in hdr)]
+    for c in ("A", "B"):
+        for i, r in enumerate(ex["rows"]):
+            vals = [B_[c][k][i] for k in B_["inputs"]] + [B_[f"quadrature_{c}"][i], B_[f"joint_{c}"][i]]
+            L.append(",".join([f"{r['distance_mm']:g}", c] + [f"{v:.4g}" for v in vals] + [B_[f"largest_{c}"][i]]))
+    L.append("# relative SD (1 sigma) of each reading from each input alone; the common inputs multiply every reading")
+    (OUT / f"part6_{name}_uncertainty_budget.csv").write_text("\n".join(L) + "\n")
 for k, rec in enumerate(part7):
     L = ["distance_from_agar_centre_mm,inside_agar,G_per_m,G_lo_per_m,G_hi_per_m,U_num_rel,dlnG_dln_ratio"]
     L += [f"{a:.4g},{int(b)},{c:.6g},{l_:.6g},{h_:.6g},{dd:.4g},{f_:.4g}" for a, b, c, l_, h_, dd, f_ in
