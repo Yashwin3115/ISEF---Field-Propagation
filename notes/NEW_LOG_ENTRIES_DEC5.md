@@ -182,3 +182,13 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   the ground decides the pattern. Checks: reciprocity 3e-6, mirror symmetry,
   spreading resistance vs 1/(4 sigma a) after the half-cell correction.
   tests/test_kolber.py PASS. Not compared with Kolber data.
+
+2026-12-05 — Step 28 addendum, two-probe mismatch path (runs/mismatch_compare.py).
+  40-60 single pulses, probe B with a 1 nF series capacitor: predicted
+  B = HP_tau(A), tau = R_in x 1 nF (R_in the preamp input resistance,
+  REQUIRED blank). Per pulse rms(B - HP(A)) vs rms(B - A) over the pulse +
+  2 ms, Wilcoxon one-sided; fitted tau vs band. Pass: p < 0.05 and >= 90% of
+  fitted tau in band. Data runs refuse without R_in, without the tag
+  mismatch-prediction-v1, or outside 40-60 files. Demo (synthetic, 48
+  pulses, tau 100 us): right model passes (p 4e-15, tau 100.0 us); R x 10
+  fails. NOT run on data. tests/test_mismatch_compare.py PASS.

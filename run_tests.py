@@ -75,6 +75,7 @@ QUICK = [
     ("Magnetic signature P5/R5 (item 16)", ["tests/test_magnetic.py"]),
     ("Shadmani saturation (item 17)", ["tests/test_shadmani.py"]),
     ("Kolber MEA 48 (item 18)",       ["tests/test_kolber.py"]),
+    ("Mismatch compare demo (step 28)", ["tests/test_mismatch_compare.py"]),
 ]
 SLOW = [
     ("Step 7 point source (x1)",     ["tests/step7_point_source_cube.py"]),
