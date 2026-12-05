@@ -1,0 +1,89 @@
+{
+ "label": "SIMULATED",
+ "current_A": 9.33e-06,
+ "pixels_m": [
+  [
+   2e-05,
+   0.0,
+   -1e-05
+  ],
+  [
+   0.0002,
+   0.0,
+   -1e-05
+  ],
+  [
+   0.001,
+   0.0,
+   -1e-05
+  ],
+  [
+   0.0,
+   0.0003,
+   -1e-05
+  ]
+ ],
+ "B_pad_feed_nT": [
+  93.3,
+  9.330000000000002,
+  1.8659999999999999,
+  6.2200000000000015
+ ],
+ "grids": [
+  [
+   24,
+   20,
+   40
+  ],
+  [
+   48,
+   40,
+   80
+  ],
+  [
+   96,
+   60,
+   120
+  ]
+ ],
+ "rows": [
+  {
+   "return_xyz_mm": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "max_rel_q_dependent_field_by_grid": [
+    0.015291757523440554,
+    0.0054794858311825526,
+    0.0011310027445128803
+   ]
+  },
+  {
+   "return_xyz_mm": [
+    3.0,
+    0.0,
+    1.0
+   ],
+   "max_rel_q_dependent_field_by_grid": [
+    0.025488958602442185,
+    0.011543511325579651,
+    0.004391799795941785
+   ]
+  },
+  {
+   "return_xyz_mm": [
+    1.0,
+    2.0,
+    0.3
+   ],
+   "max_rel_q_dependent_field_by_grid": [
+    0.022050495991569163,
+    0.00250559864581501,
+    0.0012307759960979632
+   ]
+  }
+ ],
+ "eta_T_per_rtHz": 1.5e-11,
+ "conclusion": "B under the insulating chip is mu0 I / (2 pi rho) for every return position; the return-dependent part falls toward 0 with quadrature refinement. A camera under the chip cannot locate the return; it sees only wires (a non-vertical lead would show up as a wire)."
+}
