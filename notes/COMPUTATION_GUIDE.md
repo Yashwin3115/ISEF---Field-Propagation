@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (46 tests)
+    python run_tests.py              # ~10 min, all should PASS (47 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -31,6 +31,8 @@ Three separate blind predictions, each with its own git tag, each tagged before 
 `aniso-prediction-v1` (anisotropic block, last).
 
 ### 2a. Before the first session
+0. (P1, Dec 5) `python runs/quasistatic_check.py [notes/phantom_setup.json]`: omega eps/sigma, eps/sigma,
+   skin depth and wavelength vs the tank for aCSF and the salines at 10 and 100 kHz (seconds).
 1. Copy `notes/phantom_setup_template.json` to `notes/phantom_setup.json` and replace every ASSUMED
    value with the measured one:
    - `instrument` (Dec 5): the Analog Discovery 3 is described already (14-bit; +-2.5 V range, 0.336 mV

@@ -46,6 +46,7 @@ QUICK = [
     ("Pass criteria A2-A4 (Dec 2)",  ["tests/test_pass_criteria_a1_a4.py"]),
     ("Three solutions (Dec 5)",      ["tests/test_solutions.py"]),
     ("AD3 + preamp chain (Dec 5)",   ["tests/test_instrument_chain.py"]),
+    ("Quasi-static check (P1)",      ["tests/test_quasistatic.py"]),
     ("Array comparison (fake data)", ["tests/test_array_compare.py"]),
     ("Disk-size design",             ["runs/disk_size_design.py"]),
     ("Phantom layouts, reciprocity", ["tests/test_phantom_layouts.py"]),
