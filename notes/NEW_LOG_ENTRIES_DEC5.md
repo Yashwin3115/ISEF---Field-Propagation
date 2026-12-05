@@ -161,3 +161,12 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   stimulus/axon ratio is LARGER than the electric one, so hypothesis 5
   (magnetic recording escapes the artifact) is NOT supported in this model;
   this depends on the ASSUMED vertical feed wire. tests/test_magnetic.py PASS.
+
+2026-12-05 — Item 17, Shadmani 2019 saturation radius.
+  runs/shadmani_saturation.py: dual-mode chip (item 5), stimulating
+  electrode at the centre, returns top plate / well wall / periphery;
+  saturation where |Z_k| i_peak exceeds the amplifier input range. The
+  experiment's stimulus amplitude and input range are REQUIRED blanks, so
+  the output is a FAMILY over 100-1000 mV x +-1-30 mV and no verdict.
+  Quick (top plate): (200 mV, +-10 mV) and (600 mV, +-30 mV) give 5 +- 1
+  electrodes. tests/test_shadmani.py PASS.
