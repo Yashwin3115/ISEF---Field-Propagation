@@ -17,7 +17,7 @@ the rules in pass_criteria.json, written before any measurement):
      it was near-testable at commit time (A3, A4); the rest are descriptive
   3. the A - B difference: inside its band? the same at every position?
   4. the plate ratio and the return ratios
-  5. two saline concentrations: do the readings collapse?
+  5. the solutions (9 g/L saline, 4.5 g/L saline, aCSF): do the readings collapse?
   6. the gradient ratio across the agar interface
   7. linearity in current, reciprocity, conductivity drift
   8. VERDICTS
@@ -83,7 +83,21 @@ for lay in layouts:
     for c in ("A", "B"):
         groups[f"{lay}, condition {c}"] = [r for r in P6 if r["layout"] == lay and r["condition"] == c]
 groups["Part 7, traverse"] = [r for r in rows if int(r["part"]) == 7]
-report["coverage"] = {k: show_cov(k, v) for k, v in groups.items() if v}
+# Rule 1 per solution (Dec 5): a layout and condition passes only if it passes
+# in every solution it was measured in
+report["coverage"] = {}
+for k, v in groups.items():
+    if not v:
+        continue
+    sols = list(dict.fromkeys(r.get("solution", "") for r in v))
+    if k.startswith("Part 7") or len(sols) == 1:
+        report["coverage"][k] = show_cov(k + (f", {sols[0]}" if sols[0] and not k.startswith("Part 7") else ""), v)
+        continue
+    per = {sol: show_cov(f"{k}, {sol}", [r for r in v if r.get("solution", "") == sol]) for sol in sols}
+    report["coverage"][k] = {"per_solution": per, "pass": all(q["pass"] for q in per.values()),
+                             "covered": sum(q["covered"] for q in per.values()),
+                             "n": sum(q["n"] for q in per.values()),
+                             "coverage": sum(q["covered"] for q in per.values()) / sum(q["n"] for q in per.values())}
 
 print("\n2. FULL MODEL vs POINT-SOURCE FORMULAS (condition B)")
 report["models_B"] = {}
@@ -199,9 +213,15 @@ if sc:
     k, n = sum(q["covered"] for q in sc), len(sc)
     need = k_min(n)
     c = np.array([q["collapse_ratio"] for q in sc])
-    print(f"\n5. TWO SALINE CONCENTRATIONS: (V sigma / I) ratio between sessions, {n} pairs: median "
+    print(f"\n5. SOLUTIONS (conductivity collapse): (V sigma / I) ratio to "
+          f"{sc[0]['solutions'][0]}, {n} pairs: median "
           f"{np.median(c):.3f}, range {c.min():.3f}-{c.max():.3f} (predicted 1); {k}/{n} inside the band "
           f"(needed >= {need}): {'PASS' if k >= need else 'NOT PASSED'}")
+    for sol in sorted(set(q["solutions"][1] for q in sc)):
+        qq = [q for q in sc if q["solutions"][1] == sol]
+        print(f"   {sol} vs {qq[0]['solutions'][0]}: sigma ratio {np.median([q['sigma_ratio'] for q in qq]):.3f}, "
+              f"collapse median {np.median([q['collapse_ratio'] for q in qq]):.3f}, "
+              f"{sum(q['covered'] for q in qq)}/{len(qq)} inside")
     report["sigma_collapse"] = {"rows": sc, "pass": bool(k >= need)}
     verdicts.append(("conductivity collapse", "PASS" if k >= need else "NOT PASSED"))
 

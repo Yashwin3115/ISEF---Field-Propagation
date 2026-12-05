@@ -38,6 +38,7 @@ RULES = {
     "average_repeats": True,           # A2: repeats of (layout, condition, solution, position) averaged first
     "verdict_models": "fairest referenced point source; uniform-current disk only if near-testable",  # A3/A4
     "v1_1_always_rerun": True,         # v1.1: always rerun with the measured on-the-day inputs
+    "rule1_per_solution": True,        # Dec 5: Rule 1 applied separately in each solution
 }
 
 UNIFORM_DISK = "uniform disk, half space"
@@ -98,8 +99,18 @@ def resolve_criteria(experiments, derived, part7, setup, md_path=None):
     if md_path is not None and md_path.exists():
         C["rules_text_sha256"] = hashlib.sha256(md_path.read_bytes()).hexdigest()
         C["rules_text_file"] = "notes/phantom_pass_criteria.md"
+    sol = setup.get("saline_concentrations", {}).get("solutions")
+    if sol:
+        C["solutions"] = sol
+        C["solution_rules"] = ("Rule 1 is applied per solution (a layout and condition passes only if it passes "
+                               "in every solution); the conductivity collapse compares each solution with "
+                               "saline_9g, band = repositioning band + both solutions' measured start-end "
+                               "conductivity drift + meter, current, gain and noise terms")
     L = C["summary_lines"]
     L.append(f"expected measurement uncertainty (95%): {m_rel*100:.1f}% of each reading, plus its noise floor")
+    if sol:
+        L.append("solutions: " + ", ".join(f"{k} ({v['nominal_sigma_S_per_m']:g} S/m nominal)" for k, v in sol.items())
+                 + "; Rule 1 per solution")
     for name, ex in experiments.items():
         rows = ex["rows"]
         d = [r["distance_mm"] for r in rows]

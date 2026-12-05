@@ -153,11 +153,11 @@ out = c.stdout
 vsec = out.split("8. VERDICTS")[-1] if "8. VERDICTS" in out else ""
 vlines = [l for l in vsec.splitlines() if "full model vs" in l]
 named = sorted(set(l.split("full model vs ")[1].split(":")[0].split(" [")[0] for l in vlines))
-cov = [l for l in out.splitlines() if "U_far, condition B" in l and "inside the committed band" in l]
+cov = [l for l in out.splitlines() if "U_far, condition B, S1" in l and "inside the committed band" in l]
 check("end to end: verdicts only for verdict-bearing models; others descriptive; n = averaged positions",
       c.returncode == 0 and named == sorted([fair, UNIFORM_DISK])
       and not any("U_near: full model vs uniform" in l for l in vlines)
-      and out.count("descriptive, no verdict") == 9 and bool(cov) and "/20 " in cov[0],
+      and out.count("descriptive, no verdict") == 9 and bool(cov) and "/10 " in cov[0],
       f"verdict models: {named}; {out.count('descriptive, no verdict')} descriptive lines; "
       + (cov[0].strip() if cov else c.stderr[-400:]))
 shutil.rmtree(tmp, ignore_errors=True)

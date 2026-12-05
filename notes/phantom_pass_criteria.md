@@ -1,7 +1,7 @@
 # Phantom pass criteria (fixed BEFORE any measurement)
 
 Written Nov 15, 2026; Rule 3 added Nov 16, 2026; amendments A1-A5 and the v1.1 rule added
-Dec 2, 2026 (all before any measurement). Committed under the same git tag as the blind
+Dec 2, 2026; three solutions (Rule 1 per solution) Dec 5 (all before any measurement). Committed under the same git tag as the blind
 predictions (`phantom-prediction-v1`). The numbers these rules use are the
 constants in `src/phantom_criteria.py` (RULES). `runs/phantom_predict.py`
 resolves them for the measured geometry into `pass_criteria.json` next to the
@@ -22,7 +22,7 @@ only applies them. Nothing in this file may change after the tag.
   raw rows. The averaged reading's noise term is the quadrature sum of the
   rms noise floor / √n and the standard error of the repeats (SD / √n), so
   the spread between repeats is carried into its band. The paired checks
-  below (A − B, reciprocity, linearity, the two salines, the layout ratios)
+  below (A − B, reciprocity, linearity, the solutions, the layout ratios)
   and the decay-exponent bootstrap keep using the individual readings.
 - **Band:** the committed 95% prediction band for that reading. It comes from
   a Monte Carlo over the measured inputs (probe position and height, electrode
@@ -62,9 +62,11 @@ only applies them. Nothing in this file may change after the tag.
   `pass_criteria.json` before any data exist.
 
 ## Rule 1: does the full model pass?
-For each layout and referencing condition, with repeats averaged (A2): the
-full model **passes** if at least k_min(n) of its n averaged readings are
-covered. Derived ratios use the same rule on their own committed bands.
+For each layout, referencing condition and solution (Dec 5: Rule 1 runs
+separately in each solution), with repeats averaged (A2): the full model
+**passes** if at least k_min(n) of its n averaged readings are covered. A
+layout and condition passes only if it passes in every solution it was
+measured in; that is the "full model passes" used by Rules 2 and 3. Derived ratios use the same rule on their own committed bands.
 
 ## Rule 2: does the simple model fail?
 Applied only to the verdict-bearing simple models (A3, A4). Only averaged
@@ -103,9 +105,17 @@ its place.
 - **A − B difference:** covered by its band (Rule 1), and its spread across
   positions within a session is no more than
   sqrt(0.02² + (2·√2·2·noise/|V_A − V_B|)²). The prediction is zero spread.
-- **Two saline concentrations:** for the same layout, position and condition,
-  (V·σ/I) in the two salines has ratio 1 within the committed repositioning
-  band widened by both sessions' uncertainties (Rule 1 on those ratios).
+- **Three solutions (Dec 5):** 9 g/L saline (`saline_9g`), 4.5 g/L saline
+  (`saline_4.5g`) and aCSF (`acsf`: NaCl + 3 mM KCl, 2 mM CaCl2, 1 mM MgSO4,
+  NaCl adjusted to match the 9 g/L saline's conductivity; no bicarbonate,
+  phosphate, glucose or HEPES; 6.00 L). For the same layout, position,
+  condition and pulse width, (V·σ/I) in each solution divided by its value in
+  `saline_9g` must be 1 within the committed repositioning band widened in
+  quadrature by both solutions' measured start–end conductivity drift (full
+  range, relative), the meter, current, gain and noise terms (Rule 1 on those
+  ratios). The 4.5 g/L pair tests the 1/σ scaling; the aCSF pair (same
+  conductivity) tests that the ionic composition does not matter. Each
+  session records σ, temperature and pH at its start and end.
 - **Linearity:** V/I at two currents agrees within the two readings' bands.
 
 ## Part 7

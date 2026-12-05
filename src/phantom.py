@@ -91,6 +91,20 @@ um = 1e-6
 # default setup: numbers from research plan v13 where it gives them; the rest
 # are marked ASSUMED and must be checked against the built apparatus
 # ---------------------------------------------------------------------------
+# Solutions of the conductivity-collapse experiment (Dec 5). The name is the
+# `solution` column of the measurements and sessions CSVs.
+SOLUTIONS = {
+    "saline_9g": {"description": "0.9% NaCl (9 g/L)", "nominal_sigma_S_per_m": 1.55},
+    "saline_4.5g": {"description": "0.45% NaCl (4.5 g/L)", "nominal_sigma_S_per_m": 0.80},
+    "acsf": {"description": "artificial CSF, simplified: NaCl + 3 mM KCl, 2 mM CaCl2, 1 mM MgSO4; NaCl "
+                            "adjusted so the conductivity matches the 9 g/L saline; no bicarbonate, "
+                            "phosphate, glucose or HEPES; 6.00 L",
+             "nominal_sigma_S_per_m": 1.55,
+             "recipe": {"volume_L": 6.00, "KCl_mM": 3.0, "CaCl2_mM": 2.0, "MgSO4_mM": 1.0,
+                        "NaCl": "adjusted to match the 9 g/L saline conductivity (measured)",
+                        "omitted": ["bicarbonate", "phosphate", "glucose", "HEPES"]}},
+}
+
 DEFAULT_SETUP = {
     "_comment": "Phantom geometry and instruments (research plan v16 + Nov 15 experiments). Units: "
                 "mm, S/m, A, V. Replace every value marked ASSUMED with the measured one BEFORE "
@@ -184,9 +198,11 @@ DEFAULT_SETUP = {
                                                           # width_mm = strip width, radius_mm = its mid-radius
     },
     "saline_concentrations": {
-        "_comment": "Two concentrations (experiment e): readings x sigma / I must collapse. "
-                    "Nominal conductivities; the measured values go in the sessions CSV.",
+        "_comment": "Solutions (experiment e, three since Dec 5): readings x sigma / I must collapse. "
+                    "Nominal conductivities; the measured values (sigma, temperature, pH at the start "
+                    "and end of each session) go in the sessions CSV.",
         "nominal_sigma_S_per_m": [1.55, 0.80],
+        "solutions": SOLUTIONS,
     },
     "anisotropic": None,                                  # filled from aniso_phantom.ANISO_DEFAULT by load_setup
     "part7": {

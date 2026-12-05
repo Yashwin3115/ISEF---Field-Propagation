@@ -153,11 +153,38 @@
     }
   },
   "saline_concentrations": {
-    "_comment": "Two concentrations (experiment e): readings x sigma / I must collapse. Nominal conductivities; the measured values go in the sessions CSV.",
+    "_comment": "Solutions (experiment e, three since Dec 5): readings x sigma / I must collapse. Nominal conductivities; the measured values (sigma, temperature, pH at the start and end of each session) go in the sessions CSV. The solution name is the `solution` column of both CSVs.",
     "nominal_sigma_S_per_m": [
       1.55,
       0.8
-    ]
+    ],
+    "solutions": {
+      "saline_9g": {
+        "description": "0.9% NaCl (9 g/L)",
+        "nominal_sigma_S_per_m": 1.55
+      },
+      "saline_4.5g": {
+        "description": "0.45% NaCl (4.5 g/L)",
+        "nominal_sigma_S_per_m": 0.8
+      },
+      "acsf": {
+        "description": "artificial CSF, simplified: NaCl + 3 mM KCl, 2 mM CaCl2, 1 mM MgSO4; NaCl adjusted so the conductivity matches the 9 g/L saline; no bicarbonate, phosphate, glucose or HEPES; 6.00 L",
+        "nominal_sigma_S_per_m": 1.55,
+        "recipe": {
+          "volume_L": 6.0,
+          "KCl_mM": 3.0,
+          "CaCl2_mM": 2.0,
+          "MgSO4_mM": 1.0,
+          "NaCl": "adjusted to match the 9 g/L saline conductivity (measured)",
+          "omitted": [
+            "bicarbonate",
+            "phosphate",
+            "glucose",
+            "HEPES"
+          ]
+        }
+      }
+    }
   },
   "anisotropic": {
     "_comment": "Anisotropic block (experiment 8, built last). ASSUMED until printed and measured. Keep: plates and gaps 1.0 mm, slot width an odd whole number of mm (1 or 3), slot pitch an even whole number of mm. A variant may set its own slot_width_mm.",

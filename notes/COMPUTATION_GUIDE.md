@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (44 tests)
+    python run_tests.py              # ~10 min, all should PASS (45 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -72,7 +72,9 @@ Three separate blind predictions, each with its own git tag, each tagged before 
   It prints plateau_V, plateau_V_sd, n_traces and noise_floor_V (8-bit quantization included).
 - Fill copies of `notes/phantom_*_template.csv` in `data/phantom/`. Measurement rows have a
   `layout` column (E1_distance, ...) and a `condition` column (A = ground at the return,
-  B = ground at the far reference wire). Two salines = two sessions with their own sigma.
+  B = ground at the far reference wire). Solutions (Dec 5): saline_9g, saline_4.5g, acsf; each reading has a `solution` column and each
+  session records sigma, temperature and pH at its start and end (sessions template). aCSF recipe
+  in `notes/phantom_setup_template.json` (saline_concentrations.solutions.acsf). Rule 1 runs per solution.
   The sessions CSV has a `solution` column (S1, S2, ...): repeat readings of one layout,
   condition, solution and position are averaged before Rules 1-3 (A2), so n counts positions.
 - Compare: `python runs/phantom_compare.py results/phantom_predictions/phantom-prediction-v1 data/phantom/measurements.csv data/phantom/sessions.csv data/phantom/reciprocity.csv`

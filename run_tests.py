@@ -44,6 +44,7 @@ QUICK = [
     ("Anisotropic point source",     ["tests/test_anisotropic.py"]),
     ("Phantom analysis chain",       ["tests/test_phantom_compare.py"]),
     ("Pass criteria A2-A4 (Dec 2)",  ["tests/test_pass_criteria_a1_a4.py"]),
+    ("Three solutions (Dec 5)",      ["tests/test_solutions.py"]),
     ("Array comparison (fake data)", ["tests/test_array_compare.py"]),
     ("Disk-size design",             ["runs/disk_size_design.py"]),
     ("Phantom layouts, reciprocity", ["tests/test_phantom_layouts.py"]),

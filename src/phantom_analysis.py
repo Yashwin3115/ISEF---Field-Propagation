@@ -101,6 +101,7 @@ def predict_rows(meas, sessions, pred):
     2 x the reading's noise floor."""
     sess = {str(s["session"]): s for s in sessions}
     u_gain = gain_sd(pred)
+    decl = declared_solutions(pred)
     out = []
     for m in meas:
         s = sess[str(m["session"])]
@@ -109,6 +110,14 @@ def predict_rows(meas, sessions, pred):
         I = m["current_A"]
         r = dict(m)
         r["condition"] = _cond(m)
+        r["solution"] = solution_of_row(m, sess)
+        if decl and not r["solution"].startswith("session ") and r["solution"] not in decl:
+            raise ValueError(f"solution {r['solution']!r} is not declared in the setup "
+                             f"({list(decl)})")
+        if str(m.get("solution", "") or "").strip() and \
+                _clean(sess[str(m["session"])].get("solution", "")) not in ("", r["solution"]):
+            raise ValueError(f"session {m['session']}: measurement solution {r['solution']!r} differs from "
+                             f"the session's {sess[str(m['session'])]['solution']!r}")
         u_extra = 0.0
         if int(m["part"]) == 6:
             lay = layout_of(m, pred)
@@ -137,6 +146,7 @@ def predict_rows(meas, sessions, pred):
             r["well_above_zero"] = True
         _set_band(r, I, G, G_lo, G_hi, sig, u_sig, u_I, u_gain, u_extra, m.get("noise_floor_V", 0.0) or 0.0)
         r["sigma_drift_rel"] = drift
+        r["sigma_meter_rel_sd"] = float(s.get("sigma_rel_sd", 0.0) or 0.0)
         out.append(r)
     return out
 
@@ -159,14 +169,25 @@ def _set_band(r, I, G, G_lo, G_hi, sig, u_sig, u_I, u_gain, u_extra, noise_floor
     return r
 
 
-def solution_of(session):
-    """Which saline a session used: the optional 'solution' column of the
-    sessions CSV; a session without one is its own solution."""
-    v = session.get("solution", "")
+def _clean(v):
     v = "" if v is None else str(v).strip()
-    if v.endswith(".0"):
-        v = v[:-2]
-    return v or f"session {session['session']}"
+    return v[:-2] if v.endswith(".0") else v
+
+
+def solution_of(session):
+    """Which solution a session used: the 'solution' column of the sessions
+    CSV; a session without one is its own solution."""
+    return _clean(session.get("solution", "")) or f"session {session['session']}"
+
+
+def solution_of_row(m, sess):
+    """A reading's solution: its own 'solution' column (measurements CSV,
+    Dec 5) if filled, else its session's."""
+    return _clean(m.get("solution", "")) or solution_of(sess[str(m["session"])])
+
+
+def declared_solutions(pred):
+    return pred.get("setup", {}).get("saline_concentrations", {}).get("solutions") or {}
 
 
 def average_repeats(rows, sessions, pred):
@@ -189,7 +210,7 @@ def average_repeats(rows, sessions, pred):
         if int(r["part"]) != 6:
             out.append(r)
             continue
-        key = (r["layout"], r["condition"], solution_of(sess[str(r["session"])]), int(r["position"]))
+        key = (r["layout"], r["condition"], r.get("solution") or solution_of_row(r, sess), int(r["position"]))
         groups.setdefault(key, []).append(r)
     for (lay, c, sol, pos), rs in groups.items():
         row = _exp(pred, lay)["rows"][pos]
@@ -311,44 +332,59 @@ def ratio_test(rows, pred, table, num_layout, den_layout, simple_value, conditio
     return out
 
 
-def sigma_collapse_test(rows, pred, min_sigma_ratio=1.1):
-    """Two saline concentrations (experiment e): the same layout, position and
-    condition read in sessions whose conductivities differ by more than
-    min_sigma_ratio. G does not depend on sigma, so (V sigma / I) must be the
-    same. Band: the committed repositioning band (the probe is put back between
-    sessions) widened by both sessions' conductivity, current, gain and noise."""
+def sigma_collapse_test(rows, pred, min_sigma_ratio=1.1, reference=None):
+    """Conductivity collapse (experiment e; three solutions since Dec 5:
+    saline_9g, saline_4.5g, acsf). G does not depend on sigma, so for the same
+    layout, position, condition and pulse width, (V sigma / I) must be the
+    same in every solution. Each solution's readings (all its sessions) are
+    averaged; every other solution is compared with the reference solution
+    (saline_9g if present, else the highest-conductivity one). Band: the
+    committed repositioning band (the probe is put back between sessions)
+    widened in quadrature by both solutions' measured start-end conductivity
+    drift (full range, relative), conductivity-meter, current, gain and noise
+    terms. Two solutions of near-equal conductivity (aCSF vs 9 g/L saline,
+    ratio < min_sigma_ratio) are still compared: their test is that the ionic
+    composition does not matter, not the scaling."""
     u_gain = gain_sd(pred)
     groups = {}
     for r in rows:
         if int(r["part"]) != 6:
             continue
         key = (r["layout"], int(r["position"]), r["condition"], r.get("pulse_width_us"))
-        groups.setdefault(key, {}).setdefault(str(r["session"]), []).append(r)
+        groups.setdefault(key, {}).setdefault(r.get("solution") or str(r["session"]), []).append(r)
     out = []
-    for key, by_s in groups.items():
-        ss = sorted(by_s, key=lambda k: by_s[k][0]["sigma_used"])
-        if len(ss) < 2:
+    for key, by_sol in groups.items():
+        if len(by_sol) < 2:
             continue
-        lo_s, hi_s = ss[0], ss[-1]
-        if by_s[hi_s][0]["sigma_used"] / by_s[lo_s][0]["sigma_used"] < min_sigma_ratio:
+        sig = {k: float(np.mean([r["sigma_used"] for r in v])) for k, v in by_sol.items()}
+        ref = reference if reference in by_sol else ("saline_9g" if "saline_9g" in by_sol else max(sig, key=sig.get))
+        row = _exp(pred, key[0])["rows"][key[1]]
+        rep = row.get(f"reposition_ratio_{key[2]}_band", [1.0, 1.0])
+        if not all(np.isfinite(rep)) or not by_sol[ref][0]["well_above_zero"]:
             continue
         def norm(rr):
             x = np.mean([r["plateau_V"] * r["sigma_used"] / r["current_A"] for r in rr])
             nz = np.sqrt(np.mean([((r.get("noise_floor_V", 0) or 0) / abs(r["plateau_V"])) ** 2 for r in rr]) / len(rr))
-            return x, nz, rr[0]["u_sigma"], max((r.get("current_rel_sd", 0) or 0) for r in rr)
-        xh, nh, uh, ih = norm(by_s[hi_s]); xl, nl, ul, il = norm(by_s[lo_s])
-        c = xh / xl
-        row = _exp(pred, key[0])["rows"][key[1]]
-        rep = row.get(f"reposition_ratio_{key[2]}_band", [1.0, 1.0])
-        w = 2 * np.sqrt(uh ** 2 + ul ** 2 + ih ** 2 + il ** 2 + 2 * u_gain ** 2 + nh ** 2 + nl ** 2)
-        if not all(np.isfinite(rep)) or not by_s[hi_s][0]["well_above_zero"]:
-            continue
-        lo, hi = 1 - np.hypot(1 - rep[0], w), 1 + np.hypot(rep[1] - 1, w)
-        out.append({"layout": key[0], "position": key[1], "distance_mm": row["distance_mm"],
-                    "condition": key[2], "pulse_width_us": key[3], "sessions": [lo_s, hi_s],
-                    "sigma": [by_s[lo_s][0]["sigma_used"], by_s[hi_s][0]["sigma_used"]],
-                    "collapse_ratio": float(c), "band": [float(lo), float(hi)],
-                    "covered": bool(lo <= c <= hi)})
+            u_meter = np.sqrt(np.mean([(r.get("sigma_meter_rel_sd", r["u_sigma"])) ** 2 for r in rr]))
+            drift = max((r.get("sigma_drift_rel", 0.0) or 0.0) for r in rr)
+            return x, nz, u_meter, max((r.get("current_rel_sd", 0) or 0) for r in rr), drift
+        xr, nr, ur, ir, dr = norm(by_sol[ref])
+        for sol in sorted(by_sol):
+            if sol == ref:
+                continue
+            xs, ns, us, is_, ds = norm(by_sol[sol])
+            c = xs / xr
+            w = 2 * np.sqrt(ur ** 2 + us ** 2 + ir ** 2 + is_ ** 2 + 2 * u_gain ** 2 + nr ** 2 + ns ** 2)
+            lo = 1 - np.sqrt((1 - rep[0]) ** 2 + w ** 2 + dr ** 2 + ds ** 2)
+            hi = 1 + np.sqrt((rep[1] - 1) ** 2 + w ** 2 + dr ** 2 + ds ** 2)
+            out.append({"layout": key[0], "position": key[1], "distance_mm": row["distance_mm"],
+                        "condition": key[2], "pulse_width_us": key[3], "solutions": [ref, sol],
+                        "sessions": [sorted(set(str(r["session"]) for r in by_sol[ref])),
+                                     sorted(set(str(r["session"]) for r in by_sol[sol]))],
+                        "sigma": [sig[ref], sig[sol]], "sigma_ratio": sig[sol] / sig[ref],
+                        "scaling_test": bool(max(sig[sol], sig[ref]) / min(sig[sol], sig[ref]) >= min_sigma_ratio),
+                        "drift_rel": [dr, ds], "collapse_ratio": float(c),
+                        "band": [float(lo), float(hi)], "covered": bool(lo <= c <= hi)})
     return out
 
 
