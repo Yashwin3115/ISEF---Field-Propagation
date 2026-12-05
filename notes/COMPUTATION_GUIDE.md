@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (66 tests)
+    python run_tests.py              # ~10 min, all should PASS (67 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -152,6 +152,7 @@ Keep his raw files OUT of the public repo (data/array/ is git-ignored).
 | NV 1 (SIMULATED) current camera under the chip: can it locate the return? (no) | `python runs/nv_camera.py` | results/runs/nv_camera/ |
 | NV 2 (SIMULATED) NV as artifact reference vs physics template, eta sweep | `python runs/nv_reference.py` | results/runs/nv_reference/ |
 | NV 5 (SIMULATED) averaging / trials for the axon field | `python runs/nv_averaging.py` | results/runs/nv_averaging/ |
+| NV feasibility (SIMULATED, Aim 4 extension): sensor size, angle sweep, matched-noise baseline, dynamic range, maps; definitions in notes/NV_METHODS.md | `python runs/nv_feasibility.py` (~14 min) | results/runs/nv_feasibility/ |
 | 17 Shadmani 2019 saturation radius (published 5 electrodes, 67.5 um) | `python runs/shadmani_saturation.py [--amplitude-mV A --range-mV R]` | results/runs/shadmani_saturation/ |
 | 18 Kolber CytoView MEA 48: normalized artifact, band over grounds | `python runs/kolber_predict.py --draft` (refused without the plate schematic's ground) | results/runs/kolber_DRAFT/ |
 | step 28 two-probe 1 nF mismatch: loader + Wilcoxon comparison | `python runs/mismatch_compare.py --demo`; data: `--data DIR` (refused until R_in is filled and mismatch-prediction-v1 is tagged) | results/runs/mismatch_demo/ |
