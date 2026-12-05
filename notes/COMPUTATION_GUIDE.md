@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (47 tests)
+    python run_tests.py              # ~10 min, all should PASS (48 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -113,7 +113,7 @@ experiment uses its own shallow fill and its own 0.5 mm electrode (`anisotropic.
 | Plan step | Command | Output |
 |---|---|---|
 | 18 saturation map | `python runs/saturation_map.py` (~3 min); stimulator end of the band: `--rsrc 100000` | results/runs/saturation[_rsrc100k]/ |
-| 19-31 budget study, 8 arms, variability sweep, spike-absorption check | `python runs/aim2_budget.py` (~2-3 h; leave it running). Uses the frozen `notes/aim2_split.json` -- never delete it | results/runs/aim2_budget/ |
+| 19-31 budget study, 9 arms (Dec 5: + hybrid = physics + small learned correction), budgets 1/2/3/5/10/20, variability sweep, spike-absorption check, S1 precision/recall/F1 per SNR at one threshold | `caffeinate -i python runs/aim2_budget.py` (~2-3 h; leave it running). Checks itself against the previous summary.json: the original arms must be unchanged. Uses the frozen `notes/aim2_split.json` -- never delete it | results/runs/aim2_budget/ |
 | 33 latency classes | `python runs/aim2_latency_classes.py` | results/runs/aim2_budget/latency_classes.json |
 | (Nov 10 exploration) | `python runs/aim2_recovery.py` | results/runs/aim2/ |
 | 32 real artifacts + software spikes (one scope channel) | `python runs/aim2_scope.py data/phantom/raw/artifact_*.csv --phase-us 200 --template results/interface_predictions/phantom-interface-prediction-v1/probe_trace_200us.csv` (seconds). Needs 40-60 single sweeps (NOT scope-averaged), stimulus on, at one probe position, with a time base giving 1, 2, 2.5, 5 or 10 us per sample and at least 0.3 ms before the pulse and 1.5 ms after it. `--demo` runs it on made-up traces | results/runs/aim2_scope/ |

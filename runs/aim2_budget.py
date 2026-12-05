@@ -46,6 +46,10 @@ Processing arms (step 26), same detector, same budget, same traces:
     from that pulse's own trace (no calibration pulses needed -> flat line)
   supplementary: physics fixed with scale + tau only (no offset), so the
     offset's contribution stays visible (step 22)
+  9 HYBRID (Dec 5): physics fixed (arm 6) plus a SMALL learned correction:
+    the rank-r SVD of the calibration-mean residual inside the artifact
+    window only (recovery.hybrid_template), r 0-5 chosen on the validation
+    split like the low-rank arms (r = 0 is arm 6 itself)
   8 SALPA (step 28): the ORIGINAL implementation (author's PyPI package
     `salpa` 1.0, GPL-3.0-or-later, installed not copied) with the author's
     command-line defaults; per channel, no calibration -> flat line. Its main
@@ -61,7 +65,10 @@ Spike-absorption check (step 22): the per-pulse physics fit is repeated on the
   the three parameters is reported against that parameter's pulse-to-pulse
   spread.
 
-Budgets (step 23): 1, 2, 5, 10, 20 calibration pulses, 10 random draws each.
+Budgets (step 23): 1, 2, 3, 5, 10, 20 calibration pulses, 10 random draws each.
+  (budget 3 added Dec 5; its draws are taken AFTER the original budgets' so
+  the Nov 26 draws, and so the eight original arms' numbers, are unchanged --
+  checked against the previous summary.json at the end of the run)
 Detector: threshold -k x noise, k set per arm/budget/draw on the validation
   split as the smallest k in 4-12 giving <= 2 false detections per electrode
   per second in 0-3 ms (fixed false-positive rate). Match tolerance +-2
@@ -72,10 +79,17 @@ Effective degrees of freedom (step 25): physics = linear coefficients (trace of
   the hat matrix) + 1 nonlinear; low-rank fixed r (n_el + n_t - r); low-rank
   per-pulse r x n_t per pulse (+ the frozen basis); per-channel n_el x n_t.
 Failure diagnostics (step 31) for the physics template at budget 20.
+S1 (Dec 5): precision, recall and F1 of every method at several SNRs (noise
+  2.5-40 uV; SNR = median spike amplitude / noise rms), all methods with ONE
+  detection threshold (k = 5 x each trace's own noise estimate, not tuned per
+  method), high-pass 300 Hz, variability none, the largest budget's first
+  calibration draw, ranks frozen from the main run; spikes and false
+  detections counted 0-3 ms after the pulse; instrument-saturated spikes
+  excluded as elsewhere.
 
 Usage:
     python runs/aim2_budget.py            (~1.5-3 h; leave it running)
-    python runs/aim2_budget.py --quick    (2 draws, 3 budgets, 2 levels, ~3 min)
+    python runs/aim2_budget.py --quick    (2 draws, 4 budgets, 2 levels, ~4 min)
 """
 import sys
 import json
@@ -94,7 +108,8 @@ from interface import capacitance_from_impedance
 from recovery import (WAVEFORMS, record, noise_level, detect_fast, fit_physics, lowrank,
                       blank_interp, unit_current_fine, unit_current_binned, bin_average, TS,
                       salpa_available, salpa_clean, SALPA_LABEL, SALPA_PEG_LABEL, SALPA_DEFAULTS,
-                      salpa_provenance, SALPA_INSTALL)
+                      salpa_provenance, SALPA_INSTALL, hybrid_template, hybrid_dof,
+                      precision_recall_f1)
 
 QUICK = "--quick" in sys.argv
 label = "aim2_budget_quick" if QUICK else "aim2_budget"
@@ -112,7 +127,13 @@ VARIANTS = [(r, sf, z) for r in ["top_plate", "well_wall", "periphery"]
 if QUICK:
     VARIANTS = [("top_plate", 1.1, 300e3), ("periphery", 0.9, 600e3)]
 PROVISIONAL_VARIANT = ("top_plate", 1.1, 300e3)
-BUDGETS = [1, 5, 20] if QUICK else [1, 2, 5, 10, 20]
+ORIG_BUDGETS = [1, 5, 20] if QUICK else [1, 2, 5, 10, 20]     # Nov 26 run
+BUDGETS = sorted(ORIG_BUDGETS + [3])                              # budget 3 added Dec 5
+HYBRID = "hybrid (physics + learned correction)"
+HYBRID_RANKS = range(0, 6)
+S1_K = 5.0                                           # one threshold for every method (S1)
+S1_NOISE = [5e-6, 20e-6] if QUICK else [2.5e-6, 5e-6, 10e-6, 20e-6, 40e-6]
+S1_HP = 300.0
 LEVELS = {"none": (0.0, 0.0, 0.0), "low": (0.01, 0.02, 5e-6),
           "medium": (0.03, 0.05, 10e-6), "high": (0.10, 0.10, 25e-6)}
 if QUICK:
@@ -361,7 +382,7 @@ def physics_perpulse(y, u, Zh, Rh, HP):
                                  window=WIN, offset=True, hp_hz=HP, refine=True)
     return model, coef, C
 
-def make_data(HP, level, with_spikes=True, ids=None):
+def make_data(HP, level, with_spikes=True, ids=None, noise=None):
     """Recorded traces for every pulse under filter HP and variability level."""
     a_j, c_j, d_v = LEVELS[level]
     jr = np.random.default_rng(31 + list(LEVELS).index(level))
@@ -375,7 +396,8 @@ def make_data(HP, level, with_spikes=True, ids=None):
         drift = d_v * (2 * p / (N_PULSES - 1) - 1) * drift_pattern
         art = Z_true[:, None] * i_p[None, :] + drift[:, None]
         sp, truth = pulses[p]
-        y, s = record(art, sp if with_spikes else np.zeros_like(sp), NOISE, SAT_V, SUB, rec_n,
+        y, s = record(art, sp if with_spikes else np.zeros_like(sp), NOISE if noise is None else noise,
+                      SAT_V, SUB, rec_n,
                       np.random.default_rng(5000 + p), hp_hz=HP)
         data[p] = (y, ~s, noise_level(y, BASE), truth)
         truth_par[p] = {"amplitude_factor": float(amp_f[p]), "capacitance_factor": float(cap_f[p])}
@@ -396,7 +418,13 @@ results = {"settings": {"true_world": TRUE, "budgets": BUDGETS, "draws": N_DRAWS
            "split": split, "by_condition": {}}
 draw_rng = np.random.default_rng(99)
 draws = {b: [sorted(draw_rng.choice(split["calibration"], b, replace=False).tolist())
-             for _ in range(N_DRAWS)] for b in BUDGETS}
+             for _ in range(N_DRAWS)] for b in ORIG_BUDGETS}
+for b in BUDGETS:                        # new budgets drawn after the original ones
+    if b not in draws:
+        draws[b] = [sorted(draw_rng.choice(split["calibration"], b, replace=False).tolist())
+                    for _ in range(N_DRAWS)]
+draws = {b: draws[b] for b in BUDGETS}
+s1_frozen = {}                           # ranks chosen in the main run, for S1
 results["draws"] = draws
 V, T = split["validation"], split["test"]
 n_t = n
@@ -529,6 +557,8 @@ for HP, level in itertools.product(HP_LIST, LEVELS):
                 _, rk, kk, fn = best
                 r, *_ = evaluate(*lists(T, fn), kk)
                 r["rank"] = rk
+                if HP == S1_HP and level == "none" and b == BUDGETS[-1] and d_i == 0:
+                    s1_frozen[arm] = rk
                 r["dof"] = rk * (n_el + n_t - rk) if arm == "low-rank fixed" else rk * n_el + rk * n_t
                 r["nominal_params"] = r["dof"]
                 out["methods"].setdefault(arm, {}).setdefault(str(b), []).append(r)
@@ -550,11 +580,90 @@ for HP, level in itertools.product(HP_LIST, LEVELS):
                     out["physics_variants"].setdefault(key, {}).setdefault(str(b), []).append(r)
                     if var == PROVISIONAL_VARIANT:
                         out["methods"].setdefault(arm, {}).setdefault(str(b), []).append(r)
+                        if off:
+                            phys_fixed_model = model
                     if b == BUDGETS[-1] and d_i == 0 and off:
                         be = out["methods"]["blanking 1 ms + interpolation"][str(b)][0]["earliest_recovery_ms"]
                         out["diagnostics"][key] = _diagnose(tmpl, C, Rh, Zh, T, data, f, ev, sat, r, be)
+            # --- 9 hybrid: physics fixed + small learned correction (rank on validation)
+            best = None
+            for rk in HYBRID_RANKS:
+                tmpl_h, _ = hybrid_template(M, U_all, phys_fixed_model, rk, WIN)
+                fn = lambda y, p, tmpl_h=tmpl_h: y - tmpl_h
+                cv, uv, sv, tv, iv = lists(V, fn)
+                kk = calibrate_k(cv, uv, sv, tv)
+                rv, *_ = evaluate(cv, uv, sv, tv, iv, kk)
+                sc = rv["recall_evoked_0_1ms"] or 0.0
+                if best is None or sc > best[0]:
+                    best = (sc, rk, kk, fn)
+            _, rk, kk, fn = best
+            r, *_ = evaluate(*lists(T, fn), kk)
+            r["rank"] = rk
+            r["dof"] = hybrid_dof(n_el, int(WIN.sum()), rk); r["nominal_params"] = r["dof"]
+            out["methods"].setdefault(HYBRID, {}).setdefault(str(b), []).append(r)
+            if HP == S1_HP and level == "none" and b == BUDGETS[-1] and d_i == 0:
+                s1_frozen[HYBRID] = rk
         print(f"  budget {b:2d}: done ({time.time()-t_start:.0f} s)", flush=True)
     results["by_condition"][cond] = out
+
+# ------------------------------------------------------------------ S1
+def s1_scores(clean_list, usable_list, sigma_list, truth_list, inst_list, k=S1_K):
+    """Precision / recall / F1 at ONE fixed threshold, 0-3 ms after the pulse."""
+    tp = fp = nt = 0
+    for c, u, s_, tr, ui in zip(clean_list, usable_list, sigma_list, truth_list, inst_list):
+        f, fps = score(c, u, s_, k, tr)
+        tm = np.array([x[3] for x in tr]); smp = np.array([min(max(x[1], 0), n - 1) for x in tr], int)
+        sat = ~ui[np.array([x[0] for x in tr], int), smp] if len(tr) else np.zeros(0, bool)
+        m = (tm >= 0) & (tm < 3e-3) & ~sat
+        tp += int(f[m].sum()); nt += int(m.sum()); fp += int(POST[fps].sum()) if len(fps) else 0
+    return precision_recall_f1(tp, fp, nt)
+
+S1 = {"settings": {"threshold_k": S1_K, "high_pass_Hz": S1_HP, "variability": "none",
+                   "budget": BUDGETS[-1], "calibration_pulses": draws[BUDGETS[-1]][0],
+                   "frozen_ranks": dict(s1_frozen), "window_ms": [0, 3],
+                   "snr_definition": "median planted spike amplitude / noise rms",
+                   "note": "one threshold for every method; not tuned per method"}, "by_snr": {}}
+if S1_HP in HP_LIST and "none" in LEVELS:
+    print("\n===== S1: precision / recall / F1 at one threshold (k = %g) =====" % S1_K, flush=True)
+    cal = draws[BUDGETS[-1]][0]
+    for nz in S1_NOISE:
+        snr = float(np.median(amp_of) / nz)
+        d1, _ = make_data(S1_HP, "none", ids=sorted(set(cal) | set(T)), noise=nz)
+        Ys = np.array([d1[p][0] for p in cal]); Us = np.array([d1[p][1] for p in cal])
+        cnt = Us.sum(0); U_all = cnt > 0
+        M = np.where(U_all, (Ys * Us).sum(0) / np.maximum(cnt, 1), 0.0)
+        Uf, sf_, Vtf = np.linalg.svd(M, full_matrices=False)
+        rf, rp = s1_frozen.get("low-rank fixed", 1), s1_frozen.get("low-rank per-pulse", 1)
+        Mr = (Uf[:, :rf] * sf_[:rf]) @ Vtf[:rf]; Ur = Uf[:, :rp]
+        pmodel, *_ = fit_physics(M, U_all, Zp, Rp, C_GRID, t_fine - T0, -T0, SUB, PHASE, window=WIN,
+                                 offset=True, hp_hz=S1_HP, refine=True)
+        hmodel, _ = hybrid_template(M, U_all, pmodel, s1_frozen.get(HYBRID, 0), WIN)
+        blank = (t_samp >= 0) & (t_samp < 1e-3)
+        arms = {"no correction": lambda y, p: y,
+                "blanking 1 ms + interpolation": lambda y, p: blank_interp(y, t_samp, 0, 1e-3)[0],
+                "per-channel average": lambda y, p: y - M,
+                "low-rank fixed": lambda y, p: y - Mr,
+                "low-rank per-pulse": lambda y, p: y - perpulse_project(y, d1[p][1], Ur),
+                "physics fixed": lambda y, p: y - pmodel,
+                "physics per-pulse": lambda y, p: y - physics_perpulse(y, d1[p][1], Zp, Rp, S1_HP)[0],
+                HYBRID: lambda y, p: y - hmodel}
+        row = {}
+        for nm, fn in arms.items():
+            us = [d1[p][1] & ~blank[None, :] if nm.startswith("blanking") else d1[p][1] for p in T]
+            row[nm] = s1_scores([fn(d1[p][0], p) for p in T], us, [d1[p][2] for p in T],
+                                [d1[p][3] for p in T], [d1[p][1] for p in T])
+        if salpa_available():
+            onset = int(round(-T0 / TS)); peg = (onset, int(np.ceil(2 * PHASE / TS)) + 1)
+            for lab, fpg in ((SALPA_LABEL, None), (SALPA_PEG_LABEL, peg)):
+                sc = {p: salpa_clean(d1[p][0], d1[p][1], d1[p][2], SAT_V, seed=p, forcepeg=fpg) for p in T}
+                row[lab] = s1_scores([sc[p][0] for p in T], [sc[p][1] for p in T], [d1[p][2] for p in T],
+                                     [d1[p][3] for p in T], [d1[p][1] for p in T])
+        S1["by_snr"][f"{snr:.1f}"] = {"noise_uV": nz * 1e6, "snr": snr, "methods": row}
+        fmt = lambda v: "  -  " if v is None else f"{v:.2f}"
+        print(f"  SNR {snr:5.1f} (noise {nz*1e6:4.1f} uV): " + "; ".join(
+            f"{nm.replace(' (original implementation)', '').replace(' (original), forced peg over the stimulus', ' + peg').split(' (')[0]} P {fmt(v['precision'])} R {fmt(v['recall'])} F1 {fmt(v['f1'])}"
+            for nm, v in row.items()), flush=True)
+results["S1_precision_recall_f1"] = S1
 
 # ------------------------------------------------------------------ summary
 def med_iqr(vals):
@@ -565,14 +674,16 @@ def med_iqr(vals):
 
 ORDER = ["no correction", "blanking 1 ms + interpolation", "per-channel average",
          "low-rank fixed", "low-rank per-pulse", "physics fixed", "physics per-pulse", SALPA_LABEL,
-         SALPA_PEG_LABEL, "physics fixed, scale + tau only"]
+         SALPA_PEG_LABEL, HYBRID, "physics fixed, scale + tau only"]
 COLORS = {"no correction": "0.6", "blanking 1 ms + interpolation": "#eb6834",
           "per-channel average": "#1baf7a", "low-rank fixed": "#7b4fd0", "low-rank per-pulse": "#c084fc",
           "physics fixed": "#111111", "physics per-pulse": "#2a78d6",
-          "physics fixed, scale + tau only": "#9ca3af", SALPA_LABEL: "#c2410c", SALPA_PEG_LABEL: "#f59e0b"}
+          "physics fixed, scale + tau only": "#9ca3af", SALPA_LABEL: "#c2410c", SALPA_PEG_LABEL: "#f59e0b",
+          HYBRID: "#0e7490"}
 STYLE = {"low-rank per-pulse": "--", "physics per-pulse": "--", "physics fixed, scale + tau only": ":",
          SALPA_LABEL: "-.", SALPA_PEG_LABEL: "-."}
-summary = {"settings": results["settings"], "split": split, "by_condition": {}}
+summary = {"settings": results["settings"], "split": split, "by_condition": {},
+           "S1_precision_recall_f1": S1}
 for cond, out in results["by_condition"].items():
     S = {}
     print(f"\n===== {cond}: recall of evoked spikes < 1 ms, at <= {FP_TARGET:g} false/el/s "
@@ -659,6 +770,26 @@ for HP in HP_LIST:
     fig.savefig(FIG / f"budget_variability_HP{HP or 'off'}.png", dpi=180)
     plt.close(fig)
 
+# the original arms must be unchanged by the Dec 5 additions
+prev_file = OUT / "summary.json"
+if prev_file.exists():
+    prev = json.loads(prev_file.read_text())
+    diffs, n_cmp = [], 0
+    for cond, pc in prev.get("by_condition", {}).items():
+        nc = summary["by_condition"].get(cond, {}).get("methods", {})
+        for m, byb in pc.get("methods", {}).items():
+            for b in ORIG_BUDGETS:
+                old = byb.get(str(b), {}).get("recall_median"); new = nc.get(m, {}).get(str(b), {}).get("recall_median")
+                if m in nc:
+                    n_cmp += 1
+                    if not ((old is None and new is None) or (old is not None and new is not None
+                                                                 and abs(old - new) < 1e-12)):
+                        diffs.append({"condition": cond, "method": m, "budget": b, "previous": old, "new": new})
+    summary["unchanged_vs_previous_run"] = {"compared": n_cmp, "differences": diffs,
+                                            "unchanged": not diffs,
+                                            "previous_settings_budgets": prev.get("settings", {}).get("budgets")}
+    print(f"original arms vs previous summary.json: {n_cmp} medians compared, {len(diffs)} differ"
+          + ("" if not diffs else f" (first: {diffs[0]})"))
 (OUT / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
 (OUT / "full_results.json").write_text(json.dumps(results, default=float))
 print(f"\ntotal {time.time()-t_start:.0f} s; wrote {OUT.relative_to(ROOT)}/ and {FIG.relative_to(ROOT)}/")

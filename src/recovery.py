@@ -371,3 +371,40 @@ def salpa_clean(y, usable, sigma, sat_V, fs=FS, seed=0, forcepeg=None):
         out[k] = yy[SALPA_PAD:SALPA_PAD + len(x)]
     ok = np.isfinite(out) & usable
     return np.where(np.isfinite(out), out, 0.0), ok
+
+
+# ------------------------------------------------------------------ hybrid + S1 (Dec 5)
+def hybrid_template(M, U_all, physics_model, rank, window):
+    """Hybrid (ninth) method: the physics template plus a SMALL learned
+    correction. The correction is the rank-`rank` SVD of the calibration-mean
+    residual (M - physics_model), fitted only on usable samples inside
+    `window` (the artifact window) and zero outside it, so it cannot learn
+    spikes or noise elsewhere. rank 0 returns the physics template unchanged.
+    Returns (template, correction)."""
+    corr = np.zeros_like(M)
+    if rank <= 0:
+        return physics_model.copy(), corr
+    R = np.where(U_all & window[None, :], M - physics_model, 0.0)
+    cols = np.flatnonzero(window)
+    U, s, Vt = np.linalg.svd(R[:, cols], full_matrices=False)
+    r = min(rank, len(s))
+    corr[:, cols] = (U[:, :r] * s[:r]) @ Vt[:r]
+    return physics_model + corr, corr
+
+
+def hybrid_dof(n_el, n_t_window, rank, physics_dof=3):
+    """Physics parameters plus a rank-r matrix on the artifact window."""
+    return physics_dof + (rank * (n_el + n_t_window - rank) if rank > 0 else 0)
+
+
+def precision_recall_f1(tp, fp, n_true):
+    """S1 scores from counts. precision = tp/(tp+fp) (None if nothing was
+    detected), recall = tp/n_true (None if nothing to find), F1 their
+    harmonic mean (0 if both are 0; None if either is None)."""
+    p = tp / (tp + fp) if (tp + fp) > 0 else None
+    r = tp / n_true if n_true > 0 else None
+    if p is None or r is None:
+        f = None
+    else:
+        f = 0.0 if p + r == 0 else 2 * p * r / (p + r)
+    return {"tp": int(tp), "fp": int(fp), "n_true": int(n_true), "precision": p, "recall": r, "f1": f}

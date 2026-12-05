@@ -34,3 +34,20 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   100 kHz (5e-2 across the whole tank). Displacement current and induction
   negligible: the conduction (Poisson) model holds.
   tests/test_quasistatic.py PASS.
+
+2026-12-05 — Item 4, Aim 2: budget 3, hybrid (ninth) method, S1 scores.
+  runs/aim2_budget.py: budget 3 added (its draws taken AFTER the original
+  budgets', so the Nov 26 draws are unchanged); arm 9 "hybrid (physics +
+  learned correction)" = physics fixed + the rank-r SVD of the calibration-
+  mean residual inside the artifact window only (r 0-5, chosen on the
+  validation split; r = 0 is physics fixed); S1 = precision / recall / F1
+  of every method at noise 2.5, 5, 10, 20, 40 uV (SNR = median spike
+  amplitude / noise: 50 ... 3), ONE threshold for all (k = 5), HP 300 Hz,
+  variability none, the b = 20 first draw, ranks frozen from the main run.
+  The run compares itself with the previous summary.json: quick run, 60/60
+  original medians identical. Quick (synthetic): at variability none the
+  hybrid equals physics (0.93); at high variability it chose r = 0 too
+  (0.62, = physics fixed; physics per-pulse 0.88). S1 at SNR 25: physics
+  F1 0.90, low-rank 0.86, per-channel 0.67, SALPA 0.31, no correction 0.32.
+  tests/test_aim2_hybrid.py PASS. Production rerun under caffeinate: results
+  committed separately when it finishes.
