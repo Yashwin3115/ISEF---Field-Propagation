@@ -134,3 +134,10 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   plus the common inputs (conductivity meter, temperature, current, gain),
   their quadrature sum and the joint Monte Carlo. phantom_predict writes
   part6_<exp>_uncertainty_budget.csv. tests/test_uncertainty_budget.py PASS.
+
+2026-12-05 — Item 14 (R2), resistor-network calibration.
+  src/calibration.py: nodal solve of the test network, band from the
+  resistor tolerances, and the gain/offset calibration of the measurement
+  chain from the measured node voltages. Template ladder 1k/100/10/1/1 Ohm
+  behind 47 kOhm from the 5 V generator (notes/calibration_network_template.json);
+  blank measurements -> REFUSED. tests/test_calibration.py PASS.

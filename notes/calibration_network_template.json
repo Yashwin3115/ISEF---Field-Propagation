@@ -1,0 +1,53 @@
+{
+  "_comment": "R2 resistor-network calibration. Fill measured_ohm (multimeter) for every resistor before a committed calibration; until then the nominal value and tolerance are used and the result is PROVISIONAL. Nodes: 0 = ground (the return), 1 = the generator side of the ladder, 2-5 = probe nodes.",
+  "n_nodes": 6,
+  "source": {
+    "type": "voltage",
+    "node": 1,
+    "volts": 5.0,
+    "series_ohm": 47000.0
+  },
+  "resistors": [
+    {
+      "a": 1,
+      "b": 2,
+      "nominal_ohm": 1000.0,
+      "tolerance_rel": 0.01,
+      "measured_ohm": null
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "nominal_ohm": 100.0,
+      "tolerance_rel": 0.01,
+      "measured_ohm": null
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "nominal_ohm": 10.0,
+      "tolerance_rel": 0.01,
+      "measured_ohm": null
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "nominal_ohm": 1.0,
+      "tolerance_rel": 0.01,
+      "measured_ohm": null
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "nominal_ohm": 1.0,
+      "tolerance_rel": 0.01,
+      "measured_ohm": null
+    }
+  ],
+  "probe_nodes": [
+    2,
+    3,
+    4,
+    5
+  ]
+}

@@ -69,6 +69,7 @@ QUICK = [
     ("Space constant, phantom E4 (item 11)", ["tests/test_space_constant_phantom.py"]),
     ("EIS fit + R_s (item 12)",       ["tests/test_eis.py"]),
     ("Uncertainty budget R1 (item 13)", ["tests/test_uncertainty_budget.py"]),
+    ("Resistor network R2 (item 14)", ["tests/test_calibration.py"]),
 ]
 SLOW = [
     ("Step 7 point source (x1)",     ["tests/step7_point_source_cube.py"]),
