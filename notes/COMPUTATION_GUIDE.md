@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (61 tests)
+    python run_tests.py              # ~10 min, all should PASS (62 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -151,6 +151,7 @@ Keep his raw files OUT of the public repo (data/array/ is git-ignored).
 | 17 Shadmani 2019 saturation radius (published 5 electrodes, 67.5 um) | `python runs/shadmani_saturation.py [--amplitude-mV A --range-mV R]` | results/runs/shadmani_saturation/ |
 | 18 Kolber CytoView MEA 48: normalized artifact, band over grounds | `python runs/kolber_predict.py --draft` (refused without the plate schematic's ground) | results/runs/kolber_DRAFT/ |
 | step 28 two-probe 1 nF mismatch: loader + Wilcoxon comparison | `python runs/mismatch_compare.py --demo`; data: `--data DIR` (refused until R_in is filled and mismatch-prediction-v1 is tagged) | results/runs/mismatch_demo/ |
+| 6 mena-prediction-v1 (3C.1-3C.2, 4B, step 9): spatial artifact band, hybrid rule, cell order rule | `python runs/mena_predict.py` (done; commit, then `git tag mena-prediction-v1`); after the tag only: `python runs/mena_compare.py DIR [--observed-thresholds FILE.csv]` | results/mena_predictions/mena-prediction-v1/; rules notes/mena_pass_criteria.md |
 
 ## Never
 - overwrite a committed prediction (the scripts refuse; use a new --label)

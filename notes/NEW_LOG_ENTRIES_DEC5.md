@@ -233,3 +233,17 @@ item commits; the quick numbers in the entries above are superseded here).
   pad; band up to 0.80 wide. DRAFT: not taggable until the plate schematic
   gives the ground.
   Mismatch demo (step 28): synthetic only.
+
+2026-12-05 — Item 6 + plan step 9, mena-prediction-v1 (src/mena.py, runs/mena_predict.py).
+  Yashwin's OK (message, 17:34 UTC). Downloaded ONLY Utils/getElectrodeCoords.m,
+  README.md, LICENCE from gomena/spike_separation_artifacts @ 898e8c2 (MIT);
+  sha256 in data/mena_geometry/SOURCE.md. Art0.mat / Data.mat not downloaded.
+  Shapes from the README: Art0(j, e, t) 34 x 512 x 55; TracesAll(j, n_j, t, e)
+  with 51 trials; 24 EIs; stimulating electrode 404 (at 705, 330 um).
+  Prediction: normalized artifact (to the 6 neighbours) per electrode; band over
+  5 returns x 2 references, +-2 x 5% gains. Nominal 60 / 120 / 300 / 600 um:
+  1.08 / 0.54 / 0.215 / 0.107 (band at 600 um 0.070-0.289). Pass rules fixed in
+  notes/mena_pass_criteria.md (P1 in-band >= 80% and rho >= 0.8; 4B hybrid
+  non-inferior on >= 70% and physics VE >= 0.8; step 9 rho >= 0.5, p < 0.05,
+  first cell in predicted top 3). runs/mena_compare.py written, NOT run; it
+  refuses without the tag. tests/test_mena.py PASS (synthetic only).

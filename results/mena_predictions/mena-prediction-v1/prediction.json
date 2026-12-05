@@ -1,0 +1,85 @@
+{
+  "label": "mena-prediction-v1",
+  "code_commit_at_run": "3699ebe9ffc93f227df92ff95b1c8903155bff47",
+  "geometry_file": "data/mena_geometry/getElectrodeCoords.m",
+  "geometry_sha256": "9b2f494bd2b450516c3c6edc5d9fb954323e0eeea354c8c1b0d7601b5f530c96",
+  "source": "gomena/spike_separation_artifacts @ 898e8c21759bdf81dc0dead6b8a46303936cf8bd (MIT)",
+  "stimulating_electrode_1based": 404,
+  "stim_xy_um": [
+    705.0,
+    330.0
+  ],
+  "normalization_neighbours_1based": [
+    405,
+    403,
+    397,
+    413,
+    412,
+    396
+  ],
+  "assumed": {
+    "stim_disk_radius_um": 5.0,
+    "gain_sd": 0.05,
+    "return_equivalent_radius_mm": 0.25,
+    "medium": "homogeneous conductor above an insulating plane (retina + Ames as one)",
+    "returns": {
+      "distant ground (half-space)": {
+        "type": "infinity"
+      },
+      "bath ring r = 3 mm in the array plane": {
+        "type": "ring",
+        "radius_m": 0.003,
+        "height_m": 0.0
+      },
+      "bath ring r = 6 mm in the array plane": {
+        "type": "ring",
+        "radius_m": 0.006,
+        "height_m": 0.0
+      },
+      "wire 2 mm above the array centre": {
+        "type": "point",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.002
+        ]
+      },
+      "wire 3 mm to the side, 1 mm up": {
+        "type": "point",
+        "xyz_m": [
+          0.003,
+          0.0,
+          0.001
+        ]
+      }
+    },
+    "references": [
+      "distant reference",
+      "reference at the return"
+    ]
+  },
+  "data_shapes_from_README_only": {
+    "Art0": "Art0(j, e, t): J = 34 amplitudes, E = 512 electrodes, T = 55 samples",
+    "TracesAll": "TracesAll(j, n_j, t, e): n_j = 51 trials (note the axis order differs from Art0: e last)",
+    "templates": "24 EIs, each V(e, t)",
+    "stimElecs": 404,
+    "open_questions_settled": "51 trials (not 50) and J = 34 artifact amplitudes per the README; mena_compare.py checks the shapes on load and stops if they differ"
+  },
+  "rules": {
+    "P1_radius_um": 600.0,
+    "P1_min_predicted": 0.05,
+    "P1_in_band_fraction": 0.8,
+    "P1_spearman": 0.8,
+    "H_rank": 2,
+    "H_gain_clip_sd": 3.0,
+    "H_noninferior_margin": 0.02,
+    "H_win_fraction": 0.7,
+    "H_physics_VE": 0.8,
+    "S9_footprint_rel": 0.1,
+    "S9_spearman": 0.5,
+    "S9_perm_p": 0.05,
+    "S9_first_in_top": 3
+  },
+  "P1_scored_electrodes": "distance <= 600 um, not the stimulating electrode, predicted nominal >= 0.05",
+  "step9_rule": "cells ordered by the smallest distance from electrode 404 to their EI footprint (peak-to-peak >= 10% of the cell's own maximum); nearest = predicted first to respond"
+}
