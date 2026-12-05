@@ -27,6 +27,26 @@ Magnetic: |B_stim| / |B_AP| at the sensor point rho from the pad, depth z.
 If the magnetic ratio is smaller, magnetic sensing is relatively cleaner just
 after stimulation (hypothesis 5).
 
+FOLLOW-UP (Dec 5, item 16b).
+  Feed vs medium: B_stim split into the feed wire's part and the part from
+  the currents in the medium (inside the +-0.6 mm box), with the medium-only
+  ratio.
+  Horizontal feed (sensitivity case): the feed runs in the chip plane, 2 um
+  under the pad (CMOS metal routing; ASSUMED depth and path) from the pad
+  along -y to 1.2 mm away, then straight down. The vertical case is kept.
+  Time after the pulse: the circuit current i(t) of the interface model
+  (biphasic 200 us/phase, the source held at 0 V afterwards, so the double
+  layer discharges through the solution). In the quasi-static model BOTH the
+  medium potential and B are proportional to i(t), so their ratios to the
+  spike have the same time course. The electric RECORDING differs: the
+  amplifier's AC coupling (first-order high-pass, 1 Hz and 300 Hz cases)
+  turns the artifact into a tail that outlasts the current. A magnetometer
+  under the chip follows i(t) itself (its own readout bandwidth is not
+  modelled). Not modelled either: the recording electrodes' own
+  electrochemical recovery and amplifier saturation recovery (electric only).
+  Reported: ratios at times after the pulse end, and the time after which
+  each artifact falls below the spike (ratio < 1).
+
 NV. Resonance shift gamma B (28.025 GHz/T) and the averaging time for SNR 1,
 t = (eta / B)^2, at eta = 15 pT/sqrt(Hz) (Barry et al. 2016, PNAS 113:14133).
 
@@ -43,6 +63,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from maxone import transfer_run, electrode_xy, CHIPS, PROVISIONAL, um, mm
 from interface import capacitance_from_impedance, pulse_summary
 from neuron import Axon, MainenMembrane
+from recovery import highpass
 from magnetic import (biot_savart_volume, biot_savart_segments, ampere_below_plane, nv_numbers, NV_SENSITIVITY,
                       GAMMA_NV_HZ_PER_T)
 
@@ -51,6 +72,9 @@ NAME = "magnetic_signature_quick" if QUICK else "magnetic_signature"
 OUT = ROOT / "results" / "runs" / NAME
 OUT.mkdir(parents=True, exist_ok=True)
 RHO_UM = [20.0, 50.0, 100.0, 200.0]
+T_AFTER_US = [0.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 2000.0]
+HP_CASES_HZ = [None, 1.0, 300.0]
+H_FEED_DEPTH, H_FEED_LEN = 2 * um, 1.2 * mm
 DEPTH_UM = [10.0, 30.0, 100.0]
 BOX = 0.6 * mm
 SIGMA = PROVISIONAL["sigma_S_per_m"]
@@ -149,7 +173,58 @@ def run():
                      "phi_stim_V": float(phi_s[j]), "phi_axon_V": phi_ap, "electric_ratio": float(e_ratio),
                      "magnetic_ratio": float(m_ratio), "magnetic_cleaner": bool(m_ratio < e_ratio),
                      "nv_axon": nv_numbers([Bax[dep]]), "nv_stim": nv_numbers([Bs[i]])})
-    out = {"stimulus": {"threshold_V": A_th, "peak_current_A": float(I_peak), "R_solution_ohm": S["r"]["R_solution_ohm"],
+    # ---- follow-up: feed vs medium, horizontal feed, time after the pulse
+    Bv_n, Bw_n = np.linalg.norm(Bv, axis=1), np.linalg.norm(Bw, axis=1)
+    h_a = [[sx, sy, -H_FEED_DEPTH], [sx, sy - H_FEED_LEN, -H_FEED_DEPTH]]
+    h_b = [[sx, sy - H_FEED_LEN, -H_FEED_DEPTH], [sx, sy - H_FEED_LEN, -1e3]]
+    Bh = biot_savart_segments(h_a, h_b, [I_peak, I_peak], pts)
+    Bs_h = np.linalg.norm(Bv + Bh, axis=1)
+    for i, q in enumerate(rows):
+        dep = q["depth_um"]
+        q.update({"B_medium_only_T": float(Bv_n[i]), "B_feed_vertical_only_T": float(Bw_n[i]),
+                  "magnetic_ratio_medium_only": float(Bv_n[i] / Bax[dep]),
+                  "B_stim_horizontal_feed_T": float(Bs_h[i]),
+                  "magnetic_ratio_horizontal_feed": float(Bs_h[i] / Bax[dep]),
+                  "magnetic_cleaner_medium_only": bool(Bv_n[i] / Bax[dep] < q["electric_ratio"]),
+                  "magnetic_cleaner_horizontal_feed": bool(Bs_h[i] / Bax[dep] < q["electric_ratio"])})
+    ps = pulse_summary(A_th, 200e-6, S["r"]["R_solution_ohm"], C, dt=0.05e-6)
+    tt, ii = ps["t"], ps["i"]
+    t_end = 400e-6
+    # extend 3 ms after the pulse (current is ~0 there, but the high-pass tail is not)
+    dt_ = tt[1] - tt[0]
+    ext = np.arange(tt[-1] + dt_, t_end + 3e-3, dt_)
+    tt = np.concatenate([tt, ext]); ii = np.concatenate([ii, np.zeros(len(ext))])
+    fs = 1 / dt_
+    rec = {str(hp): highpass(ii, fs, hp) for hp in HP_CASES_HZ}
+    time_rows = []
+    for rho in (20.0, 50.0, 100.0):
+        j = RHO_UM.index(rho); i = RHO_UM.index(rho) * len(DEPTH_UM) + DEPTH_UM.index(10.0)
+        G = phi_s[j] / I_peak                                     # V per A at the chip point
+        kB = {"vertical feed": Bs[i] / I_peak, "horizontal feed": Bs_h[i] / I_peak, "medium only": Bv_n[i] / I_peak}
+        def at(sig, ta):
+            k = int(round((t_end + ta * 1e-6) / dt_)) + 1          # just after the edge at the pulse end
+            return float(abs(sig[k]))
+        def clean_after(sig, thr):
+            after = np.abs(sig[tt >= t_end]); ta = tt[tt >= t_end] - t_end
+            above = np.nonzero(after >= thr)[0]
+            return 0.0 if len(above) == 0 else float(ta[above[-1]] * 1e6)
+        row = {"rho_um": rho, "depth_um": 10.0, "G_V_per_A": float(G), "kB_T_per_A": {k: float(v) for k, v in kB.items()},
+               "during_pulse_peak": {"electric_ratio": float(abs(G) * np.abs(ii).max() / phi_ap),
+                                     **{f"magnetic_ratio_{k}": float(v * np.abs(ii).max() / Bax[10.0]) for k, v in kB.items()}},
+               "after_pulse": {}}
+        for ta in T_AFTER_US:
+            e = {f"electric_ratio_HP_{hp}": at(rec[str(hp)], ta) * abs(G) / phi_ap for hp in HP_CASES_HZ}
+            m = {f"magnetic_ratio_{k}": at(ii, ta) * v / Bax[10.0] for k, v in kB.items()}
+            row["after_pulse"][f"{ta:g}"] = {**e, **m}
+        row["artifact_below_spike_after_us"] = {
+            **{f"electric_HP_{hp}": clean_after(rec[str(hp)], phi_ap / abs(G)) for hp in HP_CASES_HZ},
+            **{f"magnetic_{k}": clean_after(ii, Bax[10.0] / v) for k, v in kB.items()}}
+        time_rows.append(row)
+    out_time = {"t_after_us": T_AFTER_US, "interface_tau_us": float(ps["tau_s"] * 1e6),
+                "pulse": "biphasic 200 us/phase at the over-the-pad threshold; source at 0 V after",
+                "hp_cases_Hz": HP_CASES_HZ, "rows": time_rows}
+    out = {"follow_up_time_and_feed": out_time,
+           "stimulus": {"threshold_V": A_th, "peak_current_A": float(I_peak), "R_solution_ohm": S["r"]["R_solution_ohm"],
                         "feed": "ASSUMED straight vertical wire under the pad", "box_half_width_mm": BOX / mm},
            "axon": {k: v for k, v in AP.items() if k in ("V_peak_mV", "cv_m_per_s", "Ia_max_nA")},
            "nv": {"gamma_Hz_per_T": GAMMA_NV_HZ_PER_T, **NV_SENSITIVITY}, "rows": rows, "quick": QUICK,
@@ -163,6 +238,20 @@ def run():
               f"(Ampere {q['B_stim_ampere_T']*1e9:8.3f}), B_axon {q['B_axon_T']*1e12:8.3f} pT; ratios electric "
               f"{q['electric_ratio']:8.1f}, magnetic {q['magnetic_ratio']:8.1f}; NV axon {q['nv_axon']['shift_Hz'][0]*1e3:.2f} mHz, "
               f"t(SNR1) {q['nv_axon']['averaging_time_s_for_SNR1'][0]:.3g} s")
+    print("feed vs medium and horizontal feed (depth 10 um):")
+    for q in rows:
+        if q["depth_um"] == 10.0:
+            print(f"  rho {q['rho_um']:5.0f} um: B total {q['B_stim_T']*1e9:7.2f} nT = feed {q['B_feed_vertical_only_T']*1e9:7.2f} "
+                  f"+ medium {q['B_medium_only_T']*1e9:7.2f} nT (vector sum); ratios electric {q['electric_ratio']:7.1f}, "
+                  f"magnetic vertical {q['magnetic_ratio']:7.1f}, medium only {q['magnetic_ratio_medium_only']:7.1f}, "
+                  f"horizontal feed {q['magnetic_ratio_horizontal_feed']:7.1f}")
+    print(f"time after the pulse (interface tau {out_time['interface_tau_us']:.1f} us), depth 10 um:")
+    for r_ in time_rows:
+        print(f"  rho {r_['rho_um']:g} um: artifact below the spike after (us): " +
+              ", ".join(f"{k} {v:.1f}" for k, v in r_["artifact_below_spike_after_us"].items()))
+        for ta in (0.0, 20.0, 100.0, 500.0):
+            a = r_["after_pulse"][f"{ta:g}"]
+            print(f"     +{ta:6.0f} us: " + ", ".join(f"{k.replace('_ratio','')} {v:.3g}" for k, v in a.items()))
     print(f"wrote {OUT.relative_to(ROOT)}/magnetic_signature.json ({time.time()-t0:.0f} s)")
     return out
 

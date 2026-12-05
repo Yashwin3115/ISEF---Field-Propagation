@@ -247,3 +247,24 @@ item commits; the quick numbers in the entries above are superseded here).
   non-inferior on >= 70% and physics VE >= 0.8; step 9 rho >= 0.5, p < 0.05,
   first cell in predicted top 3). runs/mena_compare.py written, NOT run; it
   refuses without the tag. tests/test_mena.py PASS (synthetic only).
+
+2026-12-05 — Item 16b, magnetic follow-up (runs/magnetic_signature.py; the
+time-after-pulse part was missing from item 16 and is added here).
+  Feed vs medium at 10 um depth: rho 20 um B 93.5 nT = vertical feed 67.5 nT
+  + medium 25.9 nT (vector sum); 200 um 9.28 = 4.90 + 4.38. Stimulus/spike
+  ratio at 20 um: electric 1084; magnetic with the vertical feed 4521,
+  horizontal feed in the chip plane (2 um deep, 1.2 mm, ASSUMED) 2454, medium
+  only (no feed field at all) 1255. At 200 um: 104 vs 449 / 306 / 212. The
+  magnetic ratio is larger (worse) than the electric one in every case.
+  Time after the pulse (interface tau 14.3 us; source at 0 V after): both the
+  medium potential and B follow the same current i(t), so their ratios keep a
+  constant proportion. Artifact below the spike after (rho 20 / 50 / 100 um):
+  electric raw 90 / 77 / 67 us; electric through a 300 Hz first-order AC
+  coupling 217 / 71 / 64 us; magnetic vertical feed 110 / 97 / 87, horizontal
+  92-102 / 84-91 / 76-82, medium only 92 / 84 / 76 us. Only next to the pad
+  (20 um) and only against a 300 Hz AC-coupled electric recording does the
+  magnetic artifact clear sooner (by ~110 us). Not modelled: the recording
+  electrodes' own electrochemical recovery and amplifier saturation recovery
+  (electric only), and the magnetometer's own bandwidth.
+  tests/test_magnetic.py extended (semi-infinite wire, high-pass tail, the
+  follow-up block); PASS.

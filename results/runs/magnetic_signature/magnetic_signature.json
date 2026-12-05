@@ -1,4 +1,345 @@
 {
+  "follow_up_time_and_feed": {
+    "t_after_us": [
+      0.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0,
+      100.0,
+      200.0,
+      500.0,
+      1000.0,
+      2000.0
+    ],
+    "interface_tau_us": 14.274828172903504,
+    "pulse": "biphasic 200 us/phase at the over-the-pad threshold; source at 0 V after",
+    "hp_cases_Hz": [
+      null,
+      1.0,
+      300.0
+    ],
+    "rows": [
+      {
+        "rho_um": 20.0,
+        "depth_um": 10.0,
+        "G_V_per_A": 5293.00282321772,
+        "kB_T_per_A": {
+          "vertical feed": 0.010016193036110968,
+          "horizontal feed": 0.005437055574339681,
+          "medium only": 0.0027801250593802443
+        },
+        "during_pulse_peak": {
+          "electric_ratio": 1084.3847424759608,
+          "magnetic_ratio_vertical feed": 4520.584470469961,
+          "magnetic_ratio_horizontal feed": 2453.8933011603945,
+          "magnetic_ratio_medium only": 1254.7472002674642
+        },
+        "after_pulse": {
+          "0": {
+            "electric_ratio_HP_None": 542.1917021471178,
+            "electric_ratio_HP_1.0": 542.2400807239734,
+            "electric_ratio_HP_300.0": 555.6518084172344,
+            "magnetic_ratio_vertical feed": 2260.2894459281556,
+            "magnetic_ratio_horizontal feed": 1226.9451364703787,
+            "magnetic_ratio_medium only": 627.3728259252306
+          },
+          "5": {
+            "electric_ratio_HP_None": 381.9740673347387,
+            "electric_ratio_HP_1.0": 382.00809964223174,
+            "electric_ratio_HP_300.0": 391.026012578822,
+            "magnetic_ratio_vertical feed": 1592.3739695682286,
+            "magnetic_ratio_horizontal feed": 864.3828784509884,
+            "magnetic_ratio_medium only": 441.9841711058234
+          },
+          "10": {
+            "electric_ratio_HP_None": 269.1007397170652,
+            "electric_ratio_HP_1.0": 269.12466507902667,
+            "electric_ratio_HP_300.0": 275.05117540431456,
+            "magnetic_ratio_vertical feed": 1121.8275002462162,
+            "magnetic_ratio_horizontal feed": 608.9577588681833,
+            "magnetic_ratio_medium only": 311.37785928168984
+          },
+          "20": {
+            "electric_ratio_HP_None": 133.5601556230057,
+            "electric_ratio_HP_1.0": 133.57194436379794,
+            "electric_ratio_HP_300.0": 135.7970217807335,
+            "magnetic_ratio_vertical feed": 556.7857437797687,
+            "magnetic_ratio_horizontal feed": 302.23808796581164,
+            "magnetic_ratio_medium only": 154.54314762176608
+          },
+          "50": {
+            "electric_ratio_HP_None": 16.329127908684917,
+            "electric_ratio_HP_1.0": 16.330419531722043,
+            "electric_ratio_HP_300.0": 15.409912939926958,
+            "magnetic_ratio_vertical feed": 68.07288884549672,
+            "magnetic_ratio_horizontal feed": 36.951771838307145,
+            "magnetic_ratio_medium only": 18.8945184524172
+          },
+          "100": {
+            "electric_ratio_HP_None": 0.49178255071458593,
+            "electric_ratio_HP_1.0": 0.49165611308864376,
+            "electric_ratio_HP_300.0": 0.7413607936514697,
+            "magnetic_ratio_vertical feed": 2.0501437123989663,
+            "magnetic_ratio_horizontal feed": 1.1128724515900748,
+            "magnetic_ratio_medium only": 0.5690441357931577
+          },
+          "200": {
+            "electric_ratio_HP_None": 0.00044606008581392733,
+            "electric_ratio_HP_1.0": 0.00027573407924772636,
+            "electric_ratio_HP_300.0": 1.0320873497795224,
+            "magnetic_ratio_vertical feed": 0.001859535843544608,
+            "magnetic_ratio_horizontal feed": 0.0010094054385112233,
+            "magnetic_ratio_medium only": 0.0005161384349139326
+          },
+          "500": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 0.0001700450175290725,
+            "electric_ratio_HP_300.0": 0.5865879063640473,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          },
+          "1000": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 0.00016951164369531624,
+            "electric_ratio_HP_300.0": 0.22858066190418175,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          },
+          "2000": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 0.00016844990982126958,
+            "electric_ratio_HP_300.0": 0.034709810935733554,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          }
+        },
+        "artifact_below_spike_after_us": {
+          "electric_HP_None": 89.8999999999999,
+          "electric_HP_1.0": 89.8999999999999,
+          "electric_HP_300.0": 216.95,
+          "magnetic_vertical feed": 110.24999999999994,
+          "magnetic_horizontal feed": 101.55,
+          "magnetic_medium only": 91.9999999999999
+        }
+      },
+      {
+        "rho_um": 50.0,
+        "depth_um": 10.0,
+        "G_V_per_A": 2101.2303430047973,
+        "kB_T_per_A": {
+          "vertical feed": 0.004018101027823613,
+          "horizontal feed": 0.0025659701596553587,
+          "medium only": 0.0016258687590533572
+        },
+        "during_pulse_peak": {
+          "electric_ratio": 430.4819401166995,
+          "magnetic_ratio_vertical feed": 1813.4799361066919,
+          "magnetic_ratio_horizontal feed": 1158.0931810726365,
+          "magnetic_ratio_medium only": 733.7994622009245
+        },
+        "after_pulse": {
+          "0": {
+            "electric_ratio_HP_None": 215.24070444087894,
+            "electric_ratio_HP_1.0": 215.25990989703223,
+            "electric_ratio_HP_300.0": 220.58413323913615,
+            "magnetic_ratio_vertical feed": 906.7388490936196,
+            "magnetic_ratio_horizontal feed": 579.0458759656174,
+            "magnetic_ratio_medium only": 366.89927832895415
+          },
+          "5": {
+            "electric_ratio_HP_None": 151.63708150769224,
+            "electric_ratio_HP_1.0": 151.6505917436651,
+            "electric_ratio_HP_300.0": 155.23054681374757,
+            "magnetic_ratio_vertical feed": 638.7975412149175,
+            "magnetic_ratio_horizontal feed": 407.93783368521304,
+            "magnetic_ratio_medium only": 258.4805504962596
+          },
+          "10": {
+            "electric_ratio_HP_None": 106.82832760606576,
+            "electric_ratio_HP_1.0": 106.8378255599116,
+            "electric_ratio_HP_300.0": 109.19054739656004,
+            "magnetic_ratio_vertical feed": 450.0328833049635,
+            "magnetic_ratio_horizontal feed": 287.3922137417424,
+            "magnetic_ratio_medium only": 182.0995541041845
+          },
+          "20": {
+            "electric_ratio_HP_None": 53.02106592130918,
+            "electric_ratio_HP_1.0": 53.025745846993296,
+            "electric_ratio_HP_300.0": 53.90906299987505,
+            "magnetic_ratio_vertical feed": 223.36044855498102,
+            "magnetic_ratio_horizontal feed": 142.6385852099279,
+            "magnetic_ratio_medium only": 90.37970245123216
+          },
+          "50": {
+            "electric_ratio_HP_None": 6.482380641481829,
+            "electric_ratio_HP_1.0": 6.482893393431522,
+            "electric_ratio_HP_300.0": 6.117468237576431,
+            "magnetic_ratio_vertical feed": 27.308154270878067,
+            "magnetic_ratio_horizontal feed": 17.43906101143811,
+            "magnetic_ratio_medium only": 11.049865244547858
+          },
+          "100": {
+            "electric_ratio_HP_None": 0.19522914538964684,
+            "electric_ratio_HP_1.0": 0.19517895184450804,
+            "electric_ratio_HP_300.0": 0.29430738028353964,
+            "magnetic_ratio_vertical feed": 0.8224366811100204,
+            "magnetic_ratio_horizontal feed": 0.525210283992626,
+            "magnetic_ratio_medium only": 0.33278757723037766
+          },
+          "200": {
+            "electric_ratio_HP_None": 0.0001770781196269531,
+            "electric_ratio_HP_1.0": 0.00010946164838121039,
+            "electric_ratio_HP_300.0": 0.40972078202478107,
+            "magnetic_ratio_vertical feed": 0.0007459723327299759,
+            "magnetic_ratio_horizontal feed": 0.0004763799447696823,
+            "magnetic_ratio_medium only": 0.00030184734094671595
+          },
+          "500": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 6.750492347020095e-05,
+            "electric_ratio_HP_300.0": 0.23286522770877685,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          },
+          "1000": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 6.729318330661416e-05,
+            "electric_ratio_HP_300.0": 0.09074255931063405,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          },
+          "2000": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 6.687169336851006e-05,
+            "electric_ratio_HP_300.0": 0.013779193092095406,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          }
+        },
+        "artifact_below_spike_after_us": {
+          "electric_HP_None": 76.69999999999996,
+          "electric_HP_1.0": 76.69999999999996,
+          "electric_HP_300.0": 71.09999999999994,
+          "magnetic_vertical feed": 97.24999999999996,
+          "magnetic_horizontal feed": 90.85000000000001,
+          "magnetic_medium only": 84.29999999999994
+        }
+      },
+      {
+        "rho_um": 100.0,
+        "depth_um": 10.0,
+        "G_V_per_A": 1039.240347229054,
+        "kB_T_per_A": {
+          "vertical feed": 0.002003463599899821,
+          "horizontal feed": 0.0013458307334685998,
+          "medium only": 0.0009039598861221705
+        },
+        "during_pulse_peak": {
+          "electric_ratio": 212.91059422022354,
+          "magnetic_ratio_vertical feed": 904.218439501592,
+          "magnetic_ratio_horizontal feed": 607.4105692317596,
+          "magnetic_ratio_medium only": 407.9820554974381
+        },
+        "after_pulse": {
+          "0": {
+            "electric_ratio_HP_None": 106.45516573927303,
+            "electric_ratio_HP_1.0": 106.46466450031457,
+            "electric_ratio_HP_300.0": 109.09795396007965,
+            "magnetic_ratio_vertical feed": 452.1086618267751,
+            "magnetic_ratio_horizontal feed": 303.70490982928806,
+            "magnetic_ratio_medium only": 203.99077601420566
+          },
+          "5": {
+            "electric_ratio_HP_None": 74.99766684955712,
+            "electric_ratio_HP_1.0": 75.00434883107826,
+            "electric_ratio_HP_300.0": 76.77494659656483,
+            "magnetic_ratio_vertical feed": 318.51056324056515,
+            "magnetic_ratio_horizontal feed": 213.9601163529904,
+            "magnetic_ratio_medium only": 143.71150665779334
+          },
+          "10": {
+            "electric_ratio_HP_None": 52.83585811751883,
+            "electric_ratio_HP_1.0": 52.84055567811022,
+            "electric_ratio_HP_300.0": 54.00418034524473,
+            "magnetic_ratio_vertical feed": 224.39069954092696,
+            "magnetic_ratio_horizontal feed": 150.73490716866453,
+            "magnetic_ratio_medium only": 101.24475993176672
+          },
+          "20": {
+            "electric_ratio_HP_None": 26.22350811844816,
+            "electric_ratio_HP_1.0": 26.22582274692721,
+            "electric_ratio_HP_300.0": 26.662699564231062,
+            "magnetic_ratio_vertical feed": 111.36965577482869,
+            "magnetic_ratio_horizontal feed": 74.8127919694063,
+            "magnetic_ratio_medium only": 50.249828026180985
+          },
+          "50": {
+            "electric_ratio_HP_None": 3.2060985275373457,
+            "electric_ratio_HP_1.0": 3.2063521277749474,
+            "electric_ratio_HP_300.0": 3.0256177465485634,
+            "magnetic_ratio_vertical feed": 13.616106883152952,
+            "magnetic_ratio_horizontal feed": 9.146647393272776,
+            "magnetic_ratio_medium only": 6.143567783381591
+          },
+          "100": {
+            "electric_ratio_HP_None": 0.09655771701537093,
+            "electric_ratio_HP_1.0": 0.09653289196111053,
+            "electric_ratio_HP_300.0": 0.1455604832169705,
+            "magnetic_ratio_vertical feed": 0.4100747946397017,
+            "magnetic_ratio_horizontal feed": 0.27546857436018873,
+            "magnetic_ratio_medium only": 0.18502515577653264
+          },
+          "200": {
+            "electric_ratio_HP_None": 8.758046310364105e-05,
+            "electric_ratio_HP_1.0": 5.413826325641157e-05,
+            "electric_ratio_HP_300.0": 0.20264240386396362,
+            "magnetic_ratio_vertical feed": 0.0003719489392645683,
+            "magnetic_ratio_horizontal feed": 0.0002498574537457691,
+            "magnetic_ratio_medium only": 0.00016782282483079485
+          },
+          "500": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 3.338702981345734e-05,
+            "electric_ratio_HP_300.0": 0.11517201857820757,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          },
+          "1000": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 3.328230596827737e-05,
+            "electric_ratio_HP_300.0": 0.04488005285112192,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          },
+          "2000": {
+            "electric_ratio_HP_None": 0.0,
+            "electric_ratio_HP_1.0": 3.307384269765733e-05,
+            "electric_ratio_HP_300.0": 0.006815004105208048,
+            "magnetic_ratio_vertical feed": 0.0,
+            "magnetic_ratio_horizontal feed": 0.0,
+            "magnetic_ratio_medium only": 0.0
+          }
+        },
+        "artifact_below_spike_after_us": {
+          "electric_HP_None": 66.64999999999996,
+          "electric_HP_1.0": 66.64999999999996,
+          "electric_HP_300.0": 63.699999999999974,
+          "magnetic_vertical feed": 87.29999999999995,
+          "magnetic_horizontal feed": 81.59999999999998,
+          "magnetic_medium only": 75.94999999999997
+        }
+      }
+    ]
+  },
   "stimulus": {
     "threshold_V": 0.1259765625,
     "peak_current_A": 9.330960874668083e-06,
@@ -44,7 +385,14 @@
         "averaging_time_s_for_SNR1": [
           2.5758727787960236e-08
         ]
-      }
+      },
+      "B_medium_only_T": 2.5941238155761342e-08,
+      "B_feed_vertical_only_T": 6.751946718448915e-08,
+      "magnetic_ratio_medium_only": 1254.7472002674645,
+      "B_stim_horizontal_feed_T": 5.073295283755957e-08,
+      "magnetic_ratio_horizontal_feed": 2453.8933011603945,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 20.0,
@@ -73,7 +421,14 @@
         "averaging_time_s_for_SNR1": [
           2.5808254090830063e-08
         ]
-      }
+      },
+      "B_medium_only_T": 7.897038187990522e-09,
+      "B_feed_vertical_only_T": 8.547394808445284e-08,
+      "magnetic_ratio_medium_only": 1693.2243529942002,
+      "B_stim_horizontal_feed_T": 2.885481020426013e-08,
+      "magnetic_ratio_horizontal_feed": 6186.834377118685,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 20.0,
@@ -102,7 +457,14 @@
         "averaging_time_s_for_SNR1": [
           2.5842285881368575e-08
         ]
-      }
+      },
+      "B_medium_only_T": 9.058823542534548e-10,
+      "B_feed_vertical_only_T": 9.240360396997827e-08,
+      "magnetic_ratio_medium_only": 1609.1658293286118,
+      "B_stim_horizontal_feed_T": 1.0160069444518603e-08,
+      "magnetic_ratio_horizontal_feed": 18047.858529266316,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 50.0,
@@ -131,7 +493,14 @@
         "averaging_time_s_for_SNR1": [
           1.600619402729856e-07
         ]
-      }
+      },
+      "B_medium_only_T": 1.5170917778072025e-08,
+      "B_feed_vertical_only_T": 2.232182571706717e-08,
+      "magnetic_ratio_medium_only": 733.7994622009245,
+      "B_stim_horizontal_feed_T": 2.3942967165309965e-08,
+      "magnetic_ratio_horizontal_feed": 1158.0931810726365,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 50.0,
@@ -160,7 +529,14 @@
         "averaging_time_s_for_SNR1": [
           1.6072959425526748e-07
         ]
-      }
+      },
+      "B_medium_only_T": 9.151390722550104e-09,
+      "B_feed_vertical_only_T": 2.8263401277490242e-08,
+      "magnetic_ratio_medium_only": 1962.1733194543372,
+      "B_stim_horizontal_feed_T": 1.899716533873274e-08,
+      "magnetic_ratio_horizontal_feed": 4073.2312828772915,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 50.0,
@@ -189,7 +565,14 @@
         "averaging_time_s_for_SNR1": [
           1.615412656994879e-07
         ]
-      }
+      },
+      "B_medium_only_T": 1.9670257522164138e-09,
+      "B_feed_vertical_only_T": 3.535365199825513e-08,
+      "magnetic_ratio_medium_only": 3494.1299066197043,
+      "B_stim_horizontal_feed_T": 9.400988141623044e-09,
+      "magnetic_ratio_horizontal_feed": 16699.463024522865,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 100.0,
@@ -218,7 +601,14 @@
         "averaging_time_s_for_SNR1": [
           6.43823565175578e-07
         ]
-      }
+      },
+      "B_medium_only_T": 8.434814329675388e-09,
+      "B_feed_vertical_only_T": 1.0259426183736944e-08,
+      "magnetic_ratio_medium_only": 407.9820554974381,
+      "B_stim_horizontal_feed_T": 1.2557893917921354e-08,
+      "magnetic_ratio_horizontal_feed": 607.4105692317596,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 100.0,
@@ -247,7 +637,14 @@
         "averaging_time_s_for_SNR1": [
           6.448598125814944e-07
         ]
-      }
+      },
+      "B_medium_only_T": 6.667021534434881e-09,
+      "B_feed_vertical_only_T": 1.2012192752306209e-08,
+      "magnetic_ratio_medium_only": 1429.4933056306313,
+      "B_stim_horizontal_feed_T": 1.1319412710831263e-08,
+      "magnetic_ratio_horizontal_feed": 2427.024513154677,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 100.0,
@@ -276,7 +673,14 @@
         "averaging_time_s_for_SNR1": [
           6.47544312069162e-07
         ]
-      }
+      },
+      "B_medium_only_T": 2.711508869826612e-09,
+      "B_feed_vertical_only_T": 1.59289465841322e-08,
+      "magnetic_ratio_medium_only": 4816.59389738553,
+      "B_stim_horizontal_feed_T": 7.694751088097285e-09,
+      "magnetic_ratio_horizontal_feed": 13668.585614916325,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 200.0,
@@ -305,7 +709,14 @@
         "averaging_time_s_for_SNR1": [
           2.6150307056485997e-06
         ]
-      }
+      },
+      "B_medium_only_T": 4.377368602887481e-09,
+      "B_feed_vertical_only_T": 4.898463412272759e-09,
+      "magnetic_ratio_medium_only": 211.72817450087402,
+      "B_stim_horizontal_feed_T": 6.32854546307879e-09,
+      "magnetic_ratio_horizontal_feed": 306.1043059658239,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 200.0,
@@ -334,7 +745,14 @@
         "averaging_time_s_for_SNR1": [
           2.6202738608216836e-06
         ]
-      }
+      },
+      "B_medium_only_T": 3.908987048179703e-09,
+      "B_feed_vertical_only_T": 5.357559918545277e-09,
+      "magnetic_ratio_medium_only": 838.1360084572418,
+      "B_stim_horizontal_feed_T": 6.050330161915755e-09,
+      "magnetic_ratio_horizontal_feed": 1297.2669157647733,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     },
     {
       "rho_um": 200.0,
@@ -363,9 +781,16 @@
         "averaging_time_s_for_SNR1": [
           2.625836684273333e-06
         ]
-      }
+      },
+      "B_medium_only_T": 2.504779754209787e-09,
+      "B_feed_vertical_only_T": 6.751946718448822e-09,
+      "magnetic_ratio_medium_only": 4449.370242773041,
+      "B_stim_horizontal_feed_T": 5.117689312483809e-09,
+      "magnetic_ratio_horizontal_feed": 9090.817067030617,
+      "magnetic_cleaner_medium_only": false,
+      "magnetic_cleaner_horizontal_feed": false
     }
   ],
   "quick": false,
-  "runtime_s": 52.7814781665802
+  "runtime_s": 130.6940040588379
 }
