@@ -10,8 +10,9 @@
    component; shuffled fails (physics variance explained low)
 5. step 9: synthetic EIs whose thresholds rise with footprint distance pass;
    shuffled thresholds fail
-6. blind guard: no Art0.mat / Data.mat in the repository, and
-   runs/mena_compare.py refuses while the tag does not exist
+6. blind guard: before the tag, no Art0.mat / Data.mat anywhere in the
+   repository and runs/mena_compare.py refuses; after the tag, the data may
+   be present (downloaded for the compare) but must not be tracked by git
 """
 import sys
 import hashlib
@@ -82,8 +83,13 @@ mats = [p for p in ROOT.rglob("*.mat") if ".venv" not in p.parts and p.name in (
 tagged = "mena-prediction-v1" in subprocess.run(["git", "-C", str(ROOT), "tag", "--list"], capture_output=True,
                                                 text=True).stdout.split()
 r = subprocess.run([sys.executable, str(ROOT / "runs" / "mena_compare.py"), "/nonexistent"], capture_output=True, text=True)
-check("blind guard", not mats and (tagged or (r.returncode != 0 and "REFUSED" in r.stdout + r.stderr)),
-      "no Art0.mat / Data.mat in the repository; compare refused without the tag" if not tagged else "tag exists")
+tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "*.mat"], capture_output=True, text=True).stdout.split()
+tracked = [t for t in tracked if t.endswith(("Art0.mat", "Data.mat"))]
+if tagged:
+    check("blind guard", not tracked, f"tag exists; Art0/Data.mat present: {len(mats)}, tracked by git: {len(tracked)}")
+else:
+    check("blind guard", not mats and r.returncode != 0 and "REFUSED" in r.stdout + r.stderr,
+          "no Art0.mat / Data.mat in the repository; compare refused without the tag")
 
 print("ALL PASS" if ok_all else "SOME FAILED")
 sys.exit(0 if ok_all else 1)
