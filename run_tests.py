@@ -74,6 +74,7 @@ QUICK = [
     ("Inverse test 6F (item 15)",     ["tests/test_inverse_test.py"]),
     ("Magnetic signature P5/R5 (item 16)", ["tests/test_magnetic.py"]),
     ("Shadmani saturation (item 17)", ["tests/test_shadmani.py"]),
+    ("Kolber MEA 48 (item 18)",       ["tests/test_kolber.py"]),
 ]
 SLOW = [
     ("Step 7 point source (x1)",     ["tests/step7_point_source_cube.py"]),

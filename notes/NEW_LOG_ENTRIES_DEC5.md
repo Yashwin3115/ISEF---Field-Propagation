@@ -170,3 +170,15 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   the output is a FAMILY over 100-1000 mV x +-1-30 mV and no verdict.
   Quick (top plate): (200 mV, +-10 mV) and (600 mV, +-30 mV) give 5 +- 1
   electrodes. tests/test_shadmani.py PASS.
+
+2026-12-05 — Item 18, Kolber CytoView MEA 48 (src/kolber.py).
+  16 PEDOT 50 um electrodes, 4 x 4 at 350 um; the 5.3 mm well as an
+  equal-area square (4.70 mm), fluid 18.1 mm (400 uL); insulating walls,
+  floor and surface. Normalized artifact at the 15 recording electrodes per
+  stimulating electrode (voltage control: the amplitude is not predicted).
+  The ground is a REQUIRED blank (plate schematic); until then the band over
+  candidates (side wall, floor pad at 8 positions 1.9 mm out). Quick: far
+  electrode 0.14 of the nearest with the side wall vs 0.92 with a floor pad:
+  the ground decides the pattern. Checks: reciprocity 3e-6, mirror symmetry,
+  spreading resistance vs 1/(4 sigma a) after the half-cell correction.
+  tests/test_kolber.py PASS. Not compared with Kolber data.

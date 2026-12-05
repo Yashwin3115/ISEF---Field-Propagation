@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (59 tests)
+    python run_tests.py              # ~10 min, all should PASS (60 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -149,6 +149,7 @@ Keep his raw files OUT of the public repo (data/array/ is git-ignored).
 | 15 probes 6E.1-6E.3, RC chain; 6F inverse-test rule | `python runs/probe_predict.py`; `python runs/inverse_test.py` | results/probe_predictions/, results/inverse_test/ |
 | 16 P5 + R5 magnetic signature (Biot-Savart, NV sensitivity) | `python runs/magnetic_signature.py` | results/runs/magnetic_signature/ |
 | 17 Shadmani 2019 saturation radius (published 5 electrodes, 67.5 um) | `python runs/shadmani_saturation.py [--amplitude-mV A --range-mV R]` | results/runs/shadmani_saturation/ |
+| 18 Kolber CytoView MEA 48: normalized artifact, band over grounds | `python runs/kolber_predict.py --draft` (refused without the plate schematic's ground) | results/runs/kolber_DRAFT/ |
 
 ## Never
 - overwrite a committed prediction (the scripts refuse; use a new --label)
