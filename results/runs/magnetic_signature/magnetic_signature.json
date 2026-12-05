@@ -1,0 +1,371 @@
+{
+  "stimulus": {
+    "threshold_V": 0.1259765625,
+    "peak_current_A": 9.330960874668083e-06,
+    "R_solution_ohm": 26907.417191550154,
+    "feed": "ASSUMED straight vertical wire under the pad",
+    "box_half_width_mm": 0.6
+  },
+  "axon": {
+    "V_peak_mV": 54.866407484037836,
+    "cv_m_per_s": 0.8561643835616437,
+    "Ia_max_nA": 1.5575127000112141
+  },
+  "nv": {
+    "gamma_Hz_per_T": 28025000000.0,
+    "eta_T_per_rtHz": 1.5e-11,
+    "source": "Barry et al. 2016, PNAS 113(49):14133, doi 10.1073/pnas.1601513113 (PMC5150388): 15 +- 1 pT/sqrt(Hz) from a 13 x 200 x 2000 um^3 NV volume, ~10 um from the sample; 4.1 nT peak-to-peak from a single worm giant-axon AP"
+  },
+  "rows": [
+    {
+      "rho_um": 20.0,
+      "depth_um": 10.0,
+      "B_stim_T": 9.346070533307437e-08,
+      "B_stim_ampere_T": 9.330960874668085e-08,
+      "biot_savart_over_ampere": 1.0016193036110967,
+      "B_axon_T": 2.0674473830450992e-11,
+      "phi_stim_V": 0.04938880225295225,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 1084.3847424759608,
+      "magnetic_ratio": 4520.584470469961,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.5794021290983891
+        ],
+        "averaging_time_s_for_SNR1": [
+          0.5263972201487237
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          2619.236266959409
+        ],
+        "averaging_time_s_for_SNR1": [
+          2.5758727787960236e-08
+        ]
+      }
+    },
+    {
+      "rho_um": 20.0,
+      "depth_um": 30.0,
+      "B_stim_T": 9.337098624598117e-08,
+      "B_stim_ampere_T": 9.330960874668085e-08,
+      "biot_savart_over_ampere": 1.0006577832671761,
+      "B_axon_T": 4.663905390934081e-12,
+      "phi_stim_V": 0.04938880225295225,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 1084.3847424759608,
+      "magnetic_ratio": 20019.914303467667,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.13070594858092763
+        ],
+        "averaging_time_s_for_SNR1": [
+          10.343870007513498
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          2616.721889543622
+        ],
+        "averaging_time_s_for_SNR1": [
+          2.5808254090830063e-08
+        ]
+      }
+    },
+    {
+      "rho_um": 20.0,
+      "depth_um": 100.0,
+      "B_stim_T": 9.330948571363151e-08,
+      "B_stim_ampere_T": 9.330960874668085e-08,
+      "biot_savart_over_ampere": 0.999998681453593,
+      "B_axon_T": 5.629515229212976e-13,
+      "phi_stim_V": 0.04938880225295225,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 1084.3847424759608,
+      "magnetic_ratio": 165750.48101730863,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.015776716429869365
+        ],
+        "averaging_time_s_for_SNR1": [
+          709.9708559072111
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          2614.998337124523
+        ],
+        "averaging_time_s_for_SNR1": [
+          2.5842285881368575e-08
+        ]
+      }
+    },
+    {
+      "rho_um": 50.0,
+      "depth_um": 10.0,
+      "B_stim_T": 3.749274348108574e-08,
+      "B_stim_ampere_T": 3.7323843498672334e-08,
+      "biot_savart_over_ampere": 1.0045252569559031,
+      "B_axon_T": 2.0674473830450992e-11,
+      "phi_stim_V": 0.01960649811924316,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 430.4819401166995,
+      "magnetic_ratio": 1813.4799361066919,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.5794021290983891
+        ],
+        "averaging_time_s_for_SNR1": [
+          0.5263972201487237
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          1050.7341360574278
+        ],
+        "averaging_time_s_for_SNR1": [
+          1.600619402729856e-07
+        ]
+      }
+    },
+    {
+      "rho_um": 50.0,
+      "depth_um": 30.0,
+      "B_stim_T": 3.7414791971889605e-08,
+      "B_stim_ampere_T": 3.7323843498672334e-08,
+      "biot_savart_over_ampere": 1.0024367392179347,
+      "B_axon_T": 4.663905390934081e-12,
+      "phi_stim_V": 0.01960649811924316,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 430.4819401166995,
+      "magnetic_ratio": 8022.202175159522,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.13070594858092763
+        ],
+        "averaging_time_s_for_SNR1": [
+          10.343870007513498
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          1048.5495450122062
+        ],
+        "averaging_time_s_for_SNR1": [
+          1.6072959425526748e-07
+        ]
+      }
+    },
+    {
+      "rho_um": 50.0,
+      "depth_um": 100.0,
+      "B_stim_T": 3.732067743947685e-08,
+      "B_stim_ampere_T": 3.7323843498672334e-08,
+      "biot_savart_over_ampere": 0.9999151732807047,
+      "B_axon_T": 5.629515229212976e-13,
+      "phi_stim_V": 0.01960649811924316,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 430.4819401166995,
+      "magnetic_ratio": 66294.6557916931,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.015776716429869365
+        ],
+        "averaging_time_s_for_SNR1": [
+          709.9708559072111
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          1045.9119852413387
+        ],
+        "averaging_time_s_for_SNR1": [
+          1.615412656994879e-07
+        ]
+      }
+    },
+    {
+      "rho_um": 100.0,
+      "depth_um": 10.0,
+      "B_stim_T": 1.86942404644869e-08,
+      "B_stim_ampere_T": 1.8661921749336167e-08,
+      "biot_savart_over_ampere": 1.0017317999499105,
+      "B_axon_T": 2.0674473830450992e-11,
+      "phi_stim_V": 0.009697111019370775,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 212.91059422022354,
+      "magnetic_ratio": 904.2184395015921,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.5794021290983891
+        ],
+        "averaging_time_s_for_SNR1": [
+          0.5263972201487237
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          523.9060890172453
+        ],
+        "averaging_time_s_for_SNR1": [
+          6.43823565175578e-07
+        ]
+      }
+    },
+    {
+      "rho_um": 100.0,
+      "depth_um": 30.0,
+      "B_stim_T": 1.8679214216615518e-08,
+      "B_stim_ampere_T": 1.8661921749336167e-08,
+      "biot_savart_over_ampere": 1.0009266177144895,
+      "B_axon_T": 4.663905390934081e-12,
+      "phi_stim_V": 0.009697111019370775,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 212.91059422022354,
+      "magnetic_ratio": 4005.0585616348594,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.13070594858092763
+        ],
+        "averaging_time_s_for_SNR1": [
+          10.343870007513498
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          523.4849784206499
+        ],
+        "averaging_time_s_for_SNR1": [
+          6.448598125814944e-07
+        ]
+      }
+    },
+    {
+      "rho_um": 100.0,
+      "depth_um": 100.0,
+      "B_stim_T": 1.8640455155320458e-08,
+      "B_stim_ampere_T": 1.8661921749336167e-08,
+      "biot_savart_over_ampere": 0.9988497114978808,
+      "B_axon_T": 5.629515229212976e-13,
+      "phi_stim_V": 0.009697111019370775,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 212.91059422022354,
+      "magnetic_ratio": 33112.0076886735,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.015776716429869365
+        ],
+        "averaging_time_s_for_SNR1": [
+          709.9708559072111
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          522.3987557278558
+        ],
+        "averaging_time_s_for_SNR1": [
+          6.47544312069162e-07
+        ]
+      }
+    },
+    {
+      "rho_um": 200.0,
+      "depth_um": 10.0,
+      "B_stim_T": 9.275831752733177e-09,
+      "B_stim_ampere_T": 9.330960874668084e-09,
+      "biot_savart_over_ampere": 0.9940918065486082,
+      "B_axon_T": 2.0674473830450992e-11,
+      "phi_stim_V": 0.00474476957700959,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 104.17656434593454,
+      "magnetic_ratio": 448.6610797838541,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.5794021290983891
+        ],
+        "averaging_time_s_for_SNR1": [
+          0.5263972201487237
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          259.9551848703473
+        ],
+        "averaging_time_s_for_SNR1": [
+          2.6150307056485997e-06
+        ]
+      }
+    },
+    {
+      "rho_um": 200.0,
+      "depth_um": 30.0,
+      "B_stim_T": 9.266546658577499e-09,
+      "B_stim_ampere_T": 9.330960874668084e-09,
+      "biot_savart_over_ampere": 0.9930967220894198,
+      "B_axon_T": 4.663905390934081e-12,
+      "phi_stim_V": 0.00474476957700959,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 104.17656434593454,
+      "magnetic_ratio": 1986.864201102846,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.13070594858092763
+        ],
+        "averaging_time_s_for_SNR1": [
+          10.343870007513498
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          259.6949701066344
+        ],
+        "averaging_time_s_for_SNR1": [
+          2.6202738608216836e-06
+        ]
+      }
+    },
+    {
+      "rho_um": 200.0,
+      "depth_um": 100.0,
+      "B_stim_T": 9.256725885360116e-09,
+      "B_stim_ampere_T": 9.330960874668084e-09,
+      "biot_savart_over_ampere": 0.9920442288521965,
+      "B_axon_T": 5.629515229212976e-13,
+      "phi_stim_V": 0.00474476957700959,
+      "phi_axon_V": 4.5545460313452474e-05,
+      "electric_ratio": 104.17656434593454,
+      "magnetic_ratio": 16443.20249339522,
+      "magnetic_cleaner": false,
+      "nv_axon": {
+        "shift_Hz": [
+          0.015776716429869365
+        ],
+        "averaging_time_s_for_SNR1": [
+          709.9708559072111
+        ]
+      },
+      "nv_stim": {
+        "shift_Hz": [
+          259.4197429372172
+        ],
+        "averaging_time_s_for_SNR1": [
+          2.625836684273333e-06
+        ]
+      }
+    }
+  ],
+  "quick": false,
+  "runtime_s": 52.7814781665802
+}

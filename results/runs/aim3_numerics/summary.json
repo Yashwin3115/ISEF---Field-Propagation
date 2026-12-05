@@ -1,0 +1,303 @@
+{
+  "commit": "e3ef187",
+  "criteria_version": "aim3-criteria-v1",
+  "quick": false,
+  "production_integrator": "fixed-step operator splitting (src/neuron.py Axon.run): exponential-Euler gating; implicit (backward-Euler) ionic currents per compartment; implicit (backward-Euler) axial + field coupling, one sparse LU factorisation reused; first order in time; dt 1 us, compartments 2 um",
+  "dt_ms": [
+    0.001,
+    0.0005,
+    0.00025
+  ],
+  "compartments": [
+    1000,
+    2000,
+    4000
+  ],
+  "compartment_um": [
+    2.0,
+    1.0,
+    0.5
+  ],
+  "bisection_iterations": 16,
+  "offsets_um": [
+    0.0,
+    10.0,
+    20.0
+  ],
+  "convergence": {
+    "full | dt | 0 um": {
+      "values_mV": [
+        124.603271484375,
+        123.8250732421875,
+        123.4130859375
+      ],
+      "observed_order": 0.9175378398080271,
+      "gci_rel": 0.004694454747774481,
+      "monotone": true,
+      "change_production_to_finest_rel": -0.009551800146950784
+    },
+    "full | dt | 10 um": {
+      "values_mV": [
+        324.920654296875,
+        323.18115234375,
+        322.265625
+      ],
+      "observed_order": 0.925999418556223,
+      "gci_rel": 0.003945707070707072,
+      "monotone": true,
+      "change_production_to_finest_rel": -0.008171315863623518
+    },
+    "full | dt | 20 um": {
+      "values_mV": [
+        1050.84228515625,
+        1046.905517578125,
+        1044.8455810546875
+      ],
+      "observed_order": 0.9344116583724233,
+      "gci_rel": 0.002704832634306628,
+      "monotone": true,
+      "change_production_to_finest_rel": -0.005706569088691382
+    },
+    "full | dx | 0 um": {
+      "values_mV": [
+        124.603271484375,
+        124.420166015625,
+        124.420166015625
+      ],
+      "observed_order": NaN,
+      "gci_rel": 0.0014716703458425313,
+      "monotone": false,
+      "change_production_to_finest_rel": -0.0014695077149154967
+    },
+    "full | dx | 10 um": {
+      "values_mV": [
+        324.920654296875,
+        324.920654296875,
+        324.920654296875
+      ],
+      "observed_order": NaN,
+      "gci_rel": 0.0,
+      "monotone": false,
+      "change_production_to_finest_rel": 0.0
+    },
+    "full | dx | 20 um": {
+      "values_mV": [
+        1050.84228515625,
+        1050.84228515625,
+        1050.84228515625
+      ],
+      "observed_order": NaN,
+      "gci_rel": 0.0,
+      "monotone": false,
+      "change_production_to_finest_rel": 0.0
+    },
+    "point | dt | 0 um": {
+      "values_mV": [
+        33.5540771484375,
+        33.1878662109375,
+        33.0047607421875
+      ],
+      "observed_order": 1.0,
+      "gci_rel": 0.006934812760055479,
+      "monotone": true,
+      "change_production_to_finest_rel": -0.016371077762619368
+    },
+    "point | dt | 10 um": {
+      "values_mV": [
+        384.70458984375,
+        382.781982421875,
+        381.7291259765625
+      ],
+      "observed_order": 0.8687554667217473,
+      "gci_rel": 0.0041734778245529885,
+      "monotone": true,
+      "change_production_to_finest_rel": -0.007734412184673967
+    },
+    "point | dt | 20 um": {
+      "values_mV": [
+        1108.2000732421875,
+        1104.1259765625,
+        1101.9744873046875
+      ],
+      "observed_order": 0.9211445792887604,
+      "gci_rel": 0.002731028439290808,
+      "monotone": true,
+      "change_production_to_finest_rel": -0.0056177454665620186
+    },
+    "point | dx | 0 um": {
+      "values_mV": [
+        33.5540771484375,
+        30.2581787109375,
+        30.4412841796875
+      ],
+      "observed_order": NaN,
+      "gci_rel": 0.10827067669172932,
+      "monotone": false,
+      "change_production_to_finest_rel": -0.09276944065484316
+    },
+    "point | dx | 10 um": {
+      "values_mV": [
+        384.70458984375,
+        384.70458984375,
+        384.70458984375
+      ],
+      "observed_order": NaN,
+      "gci_rel": 0.0,
+      "monotone": false,
+      "change_production_to_finest_rel": 0.0
+    },
+    "point | dx | 20 um": {
+      "values_mV": [
+        1108.2000732421875,
+        1108.2000732421875,
+        1108.2000732421875
+      ],
+      "observed_order": NaN,
+      "gci_rel": 0.0,
+      "monotone": false,
+      "change_production_to_finest_rel": 0.0
+    }
+  },
+  "dose_ratio_over_pad_full_over_point_by_refinement": {
+    "dt": [
+      3.713506139154161,
+      3.731034482758621,
+      3.739251040221914
+    ],
+    "dx": [
+      3.713506139154161,
+      4.1119515885022695,
+      4.087218045112782
+    ]
+  },
+  "ode_cross_check": {
+    "BDF | 0 um": {
+      "threshold_mV": 122.93864965438841,
+      "bracket_mV": [
+        122.90944576263426,
+        122.96785354614258
+      ],
+      "production_mV": 124.603271484375,
+      "difference_rel": -0.013359375000000062,
+      "production_dt0_extrapolated_mV": 123.0010986328125,
+      "difference_vs_dt0_rel": -0.0005077107368813838,
+      "seconds": 1012.1878848075867
+    },
+    "BDF | 10 um": {
+      "threshold_mV": 321.341450214386,
+      "bracket_mV": [
+        321.2652969360351,
+        321.4176034927368
+      ],
+      "production_mV": 324.920654296875,
+      "difference_rel": -0.011015624999999973,
+      "production_dt0_extrapolated_mV": 321.35009765625,
+      "difference_vs_dt0_rel": -2.6909722222190346e-05,
+      "seconds": 981.4410359859467
+    },
+    "BDF | 20 um": {
+      "threshold_mV": 1042.7146768569946,
+      "bracket_mV": [
+        1042.4683856964111,
+        1042.9609680175781
+      ],
+      "production_mV": 1050.84228515625,
+      "difference_rel": -0.00773437499999996,
+      "production_dt0_extrapolated_mV": 1042.78564453125,
+      "difference_vs_dt0_rel": -6.805586040381506e-05,
+      "seconds": 1217.985720872879
+    },
+    "Radau | 0 um": {
+      "threshold_mV": 122.93864965438841,
+      "bracket_mV": [
+        122.90944576263426,
+        122.96785354614258
+      ],
+      "production_mV": 124.603271484375,
+      "difference_rel": -0.013359375000000062,
+      "production_dt0_extrapolated_mV": 123.0010986328125,
+      "difference_vs_dt0_rel": -0.0005077107368813838,
+      "seconds": 3603.2404148578644
+    }
+  },
+  "ode_tolerance_sweep_BDF_over_pad": {
+    "1e-05": {
+      "rtol": 1e-05,
+      "atol": 1e-05,
+      "threshold_mV": 122.93864965438841,
+      "bracket_mV": [
+        122.90944576263426,
+        122.96785354614258
+      ],
+      "change_from_previous_rel": null,
+      "seconds": 865.665766954422
+    },
+    "1e-06": {
+      "rtol": 1e-06,
+      "atol": 1e-06,
+      "threshold_mV": 122.93864965438841,
+      "bracket_mV": [
+        122.90944576263426,
+        122.96785354614258
+      ],
+      "change_from_previous_rel": 0.0,
+      "seconds": 1055.832478761673
+    },
+    "1e-07": {
+      "rtol": 1e-07,
+      "atol": 1e-07,
+      "threshold_mV": 122.93864965438841,
+      "bracket_mV": [
+        122.90944576263426,
+        122.96785354614258
+      ],
+      "change_from_previous_rel": 0.0,
+      "seconds": 989.2060248851776
+    },
+    "1e-08": {
+      "rtol": 1e-08,
+      "atol": 1e-08,
+      "threshold_mV": 122.93864965438841,
+      "bracket_mV": [
+        122.90944576263426,
+        122.96785354614258
+      ],
+      "change_from_previous_rel": 0.0,
+      "seconds": 1047.2413623332977
+    },
+    "1e-09": {
+      "rtol": 1e-09,
+      "atol": 1e-09,
+      "threshold_mV": 122.93864965438841,
+      "bracket_mV": [
+        122.90944576263426,
+        122.96785354614258
+      ],
+      "change_from_previous_rel": 0.0,
+      "seconds": 1178.0493259429932
+    }
+  },
+  "bisection_resolution_rel": 0.00046875,
+  "ode_settings": {
+    "methods": [
+      "BDF",
+      "Radau"
+    ],
+    "tolerance_sweep": [
+      1e-05,
+      1e-06,
+      1e-07,
+      1e-08,
+      1e-09
+    ],
+    "bisection_iterations": 7,
+    "rtol": 1e-07,
+    "atol": 1e-07,
+    "max_step_ms": 0.02,
+    "segments_split_at_pulse_edges_ms": [
+      0.1,
+      0.30000000000000004,
+      0.5
+    ]
+  }
+}

@@ -192,3 +192,44 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   mismatch-prediction-v1, or outside 40-60 files. Demo (synthetic, 48
   pulses, tau 100 us): right model passes (p 4e-15, tau 100.0 us); R x 10
   fails. NOT run on data. tests/test_mismatch_compare.py PASS.
+
+2026-12-05 — Production runs for items 4, 8-11, 16-18 (code identical to the
+item commits; the quick numbers in the entries above are superseded here).
+  Aim 2 (item 4, 3203 s): the original eight arms vs the previous
+  summary.json: 400 medians compared, 0 differ. Hybrid chose r = 0 in every
+  case (= physics fixed: HP off, variability high 0.80). S1 at SNR 25
+  (noise 5 uV, k = 5): F1 physics 0.90, hybrid 0.90, low-rank 0.87,
+  blanking 0.76, per-channel 0.65, no correction 0.34, SALPA 0.33.
+  Aim 3 numerics (item 8, 13149 s): over the pad BDF = Radau = 122.939 mV
+  (dt->0 limit 123.001, -0.05%; production dt 1 us 124.603, +1.3%). BDF
+  tolerance 1e-5 ... 1e-9: 122.9386 mV every time (change 0.000%). dt: order
+  0.87-1.00, GCI 0.27-0.69%. dx: full field GCI <= 0.15%; the point-source
+  comparison over the pad is grid-sensitive (GCI 10.8%: the point field is
+  singular-like over the axon). Dose ratio over the pad solved/point by dx
+  refinement 3.71, 4.11, 4.09.
+  AF map (item 9, 655 s): variant (a) 8/79 points within +-20%, ratio
+  0.80-8.90, median by PW 3.1-3.7; variant (b) 4/76, 0.88-8.79. The AF rule
+  does NOT substitute for the cable model.
+  Peak AF vs height (item 10): point-source numerics vs closed form 1.5e-5;
+  at 1 um point/uniform 114.75, point/Newman 51.90, point/solved 40.50; the
+  remainder of 4.1x is 0.04-0.10x, i.e. the peak AF overstates the dose
+  error ~10x; membrane charging and spatial integration bring it to 4.1x.
+  Space constant (item 11): top plate, heights 1, 2, 3.5, 5 mm: solver vs
+  layer series within 0.58% (1-3.5 mm) and 2.3% (5 mm) over the useful range.
+  Tail fit over r/h 1.5-3: 1 mm 0.879 x 2h/pi, 2 mm 0.849 (window cut at r/h
+  1.92 by the array end); fit / exact series in the same window 1.0008 and
+  1.0003 -- the layer-series test passes at two heights. 3.5 and 5 mm: the
+  array (r/h <= 1.1 and 0.77) is too short for a tail fit. Collapse of
+  phi sigma r vs r/h across the four heights: median spread 0.28%, max 2.1%.
+  Magnetic (item 16): threshold 126 mV -> 9.33 uA; B_stim 93.5 nT at 20 um
+  (Ampere 93.3); B_axon 20.7 pT at 10 um depth, 4.7 pT at 30 um; phi_AP on
+  the chip 45.5 uV. Stimulus/axon ratio electric 1084, magnetic 4521 (20 um,
+  10 um deep): hypothesis 5 not supported with the assumed vertical feed
+  wire. NV at 15 pT/rtHz: SNR 1 for the axon in 0.53 s averaging at 10 um.
+  Shadmani (item 17): R_sol 55.8 kOhm; all three returns: (200 mV, +-10 mV)
+  and (600 mV, +-30 mV) give 5 +- 1 electrodes; no verdict.
+  Kolber (item 18, --draft, 2647 s, 16 stims x 9 grounds): far electrode
+  0.14-0.27 of the nearest with the side wall vs 0.91-0.95 with any floor
+  pad; band up to 0.80 wide. DRAFT: not taggable until the plate schematic
+  gives the ground.
+  Mismatch demo (step 28): synthetic only.

@@ -1,0 +1,34 @@
+{
+  "demo": true,
+  "note": "SYNTHETIC pulses only; tau_true 100 us",
+  "right_model": {
+    "n_pulses": 48,
+    "tau_predicted_s": 0.0001,
+    "tau_band_s": [
+      7.763932022500211e-05,
+      0.0001223606797749979
+    ],
+    "tau_fit_median_s": 9.999092065543253e-05,
+    "fraction_tau_inside_band": 1.0,
+    "wilcoxon_p_prediction_better_than_null": 3.552713678800501e-15,
+    "median_rms_prediction_V": 2.8259872062154024e-05,
+    "median_rms_null_V": 0.001266344897698763,
+    "pass": true,
+    "pass_rule": "Wilcoxon p < 0.05 AND >= 90% of fitted tau inside the band AND the median inside"
+  },
+  "wrong_model_R_x10": {
+    "n_pulses": 48,
+    "tau_predicted_s": 0.001,
+    "tau_band_s": [
+      0.0007763932022500211,
+      0.001223606797749979
+    ],
+    "tau_fit_median_s": 9.999090847998583e-05,
+    "fraction_tau_inside_band": 0.0,
+    "wilcoxon_p_prediction_better_than_null": 3.552713678800501e-15,
+    "median_rms_prediction_V": 0.0011280066544109941,
+    "median_rms_null_V": 0.001266344897698763,
+    "pass": false,
+    "pass_rule": "Wilcoxon p < 0.05 AND >= 90% of fitted tau inside the band AND the median inside"
+  }
+}
