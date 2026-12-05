@@ -51,3 +51,13 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   F1 0.90, low-rank 0.86, per-channel 0.67, SALPA 0.31, no correction 0.32.
   tests/test_aim2_hybrid.py PASS. Production rerun under caffeinate: results
   committed separately when it finishes.
+
+2026-12-05 — Item 5, published chip specs (notes/chip_specs.md).
+  src/maxone.py CHIPS adds "MaxOne (Ballini 2014, 9.3x5.4)" (pad 5.4 x 9.3 um,
+  Pt; Ballini et al. 2014 IEEE JSSC 49(11):2705) and "DualMode (Shadmani
+  2019, 3x7.5)" (pad 3 x 7.5 um Pt-black, 450 kOhm at 1 kHz, pitch 13.5 um,
+  332 x 180 = 59,760 electrodes over 4.482 x 2.43 mm; measured saturation
+  radius 67.5 um). The small (published) pad is the default for NEW runs
+  only (maxone.NEW_RUN_CHIP); PROVISIONAL and results/predictions/ are
+  unchanged against the provisional-prediction-v1 tag (checked by the test).
+  tests/test_chip_specs.py PASS (coarse dual-mode solve included).

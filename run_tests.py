@@ -48,6 +48,7 @@ QUICK = [
     ("AD3 + preamp chain (Dec 5)",   ["tests/test_instrument_chain.py"]),
     ("Quasi-static check (P1)",      ["tests/test_quasistatic.py"]),
     ("Aim 2 hybrid + S1 scores",     ["tests/test_aim2_hybrid.py"]),
+    ("Published chip specs (item 5)", ["tests/test_chip_specs.py"]),
     ("Array comparison (fake data)", ["tests/test_array_compare.py"]),
     ("Disk-size design",             ["runs/disk_size_design.py"]),
     ("Phantom layouts, reciprocity", ["tests/test_phantom_layouts.py"]),

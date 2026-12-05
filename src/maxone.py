@@ -50,7 +50,42 @@ CHIPS = {
     # scaling it with area).
     "MaxOne (5x9, Ronchi 2019)": {"pad_x": 5.00 * um, "pad_y": 9.00 * um, "coating": "platinum black",
                                   "z_1kHz": (300e3, 600e3), "recommended_mV": (300, 600)},
+    # ---- published chip specifications (Dec 5, item 5); quotes in notes/chip_specs.md
+    # Ballini et al. 2014, IEEE JSSC 49(11):2705, the MaxOne's published chip:
+    # "electrode areas (9.3 x 5.4 um2)", platinum, pitch 17.5 um, 26,400
+    # electrodes over 3.85 x 2.10 mm2 (read at PMC5424881). Orientation of
+    # the 9.3 um side is not stated: ASSUMED along y (rows), as the user-guide
+    # pad's long side. Impedance not stated there: MaxOne Pt-black range reused.
+    "MaxOne (Ballini 2014, 9.3x5.4)": {"pad_x": 5.40 * um, "pad_y": 9.30 * um, "coating": "platinum",
+                                       "z_1kHz": (300e3, 600e3), "recommended_mV": (300, 600),
+                                       "source": "Ballini et al. 2014 IEEE JSSC 49(11):2705-2719, "
+                                                 "doi 10.1109/JSSC.2014.2359219 (PMC5424881)",
+                                       "orientation": "assumed: 9.3 um side along y"},
+    # Shadmani et al. 2019, IEEE TBME 66(9):2481 (the 2048-channel dual-mode
+    # chip of Dragas et al. 2017): "59'760 (= 332 x 180) electrodes of
+    # 3 x 7.5 um2 size at a pitch of 13.5 um", sensing area 4.48 x 2.43 mm2;
+    # Pt-black impedance "450 kOhm with a phase angle of 55 degrees in the kHz
+    # range"; saturation "within a radius of up to 5 electrodes (67.5 um)"
+    # (read at PMC6711758). Orientation of the 7.5 um side ASSUMED along y.
+    "DualMode (Shadmani 2019, 3x7.5)": {"pad_x": 3.00 * um, "pad_y": 7.50 * um, "coating": "platinum black",
+                                        "z_1kHz": (450e3, 450e3), "recommended_mV": None,
+                                        "pitch": 13.5 * um, "n_cols": 332, "n_rows": 180,
+                                        "measured_saturation_radius_um": 67.5,
+                                        "measured_saturation_radius_electrodes": 5,
+                                        "source": "Shadmani et al. 2019 IEEE TBME 66(9):2481-2490, "
+                                                  "doi 10.1109/TBME.2018.2890530 (PMC6711758)",
+                                        "orientation": "assumed: 7.5 um side along y"},
 }
+
+# Layout of a chip: the MaxOne layout unless the chip entry gives its own.
+def layout(chip=None):
+    c = CHIPS.get(chip, {}) if chip else {}
+    return c.get("pitch", PITCH), c.get("n_cols", N_COLS), c.get("n_rows", N_ROWS)
+
+# Default chip for NEW runs (item 5): the published small pad. PROVISIONAL is
+# NOT changed, so reruns of the provisional-prediction-v1 scripts and their
+# committed outputs stay exactly as tagged.
+NEW_RUN_CHIP = "MaxOne (Ballini 2014, 9.3x5.4)"
 
 PROVISIONAL = {
     "chip": "MaxOne",
@@ -78,22 +113,25 @@ RETURNS = {
 # layout
 # --------------------------------------------------------------------------
 
-def electrode_xy(col, row):
+def electrode_xy(col, row, chip=None):
     """Centre (x, y) of electrode (col, row), array centred at the origin."""
-    return ((np.asarray(col) - (N_COLS - 1) / 2) * PITCH,
-            (np.asarray(row) - (N_ROWS - 1) / 2) * PITCH)
+    pitch, nc, nr = layout(chip)
+    return ((np.asarray(col) - (nc - 1) / 2) * pitch,
+            (np.asarray(row) - (nr - 1) / 2) * pitch)
 
 
-def all_electrodes():
-    """(col, row, x, y) for all 26,400 electrodes, as flat arrays."""
-    C, R = np.meshgrid(np.arange(N_COLS), np.arange(N_ROWS), indexing="ij")
-    X, Y = electrode_xy(C, R)
+def all_electrodes(chip=None):
+    """(col, row, x, y) for all electrodes (26,400 on the MaxOne), flat arrays."""
+    _, nc, nr = layout(chip)
+    C, R = np.meshgrid(np.arange(nc), np.arange(nr), indexing="ij")
+    X, Y = electrode_xy(C, R, chip)
     return C.ravel(), R.ravel(), X.ravel(), Y.ravel()
 
 
-def array_extent():
+def array_extent(chip=None):
     """Half-widths of the array including the pads (x, y)."""
-    return N_COLS * PITCH / 2, N_ROWS * PITCH / 2
+    pitch, nc, nr = layout(chip)
+    return nc * pitch / 2, nr * pitch / 2
 
 
 # --------------------------------------------------------------------------
@@ -116,7 +154,7 @@ def build_grid(chip, stim_xy, depth, half_width, n_pad=8, growth=1.10,
     h = min(px, py) / n_pad
     hx = px / max(1, round(px / h))
     hy = py / max(1, round(py / h))
-    ax, ay = array_extent()
+    ax, ay = array_extent(chip)
     m = 0.2 * mm
     zx = [(-ax - m, ax + m, h_array)]
     zy = [(-ay - m, ay + m, h_array)]
@@ -142,7 +180,7 @@ def rectangle_on_substrate(x, y, z, center, wx, wy):
     return m
 
 
-def return_mask(kind, x, y, z):
+def return_mask(kind, x, y, z, chip=None):
     shape = (len(x), len(y), len(z))
     if kind == "top_plate":
         return face_mask(shape, ["z+"])
@@ -153,7 +191,7 @@ def return_mask(kind, x, y, z):
         # ring. Selecting by node position alone can leave a side of a thin ring
         # with no nodes at all on a coarse grid, i.e. a ring with gaps --
         # a different return path on every grid (found Nov 9, 2026).
-        ax, ay = array_extent()
+        ax, ay = array_extent(chip)
         gap, w = RING_GAP, RING_WIDTH
         def cell_lo_hi(a):
             lo, hi = a.copy(), a.copy()
@@ -189,13 +227,13 @@ def transfer_run(params=None, n_pad=8, growth=1.10, h_array=50 * um, h_far=0.5 *
     from electrodes import stimulate
     p = {**PROVISIONAL, **(params or {})}
     chip = CHIPS[p["chip"]]
-    sx, sy = electrode_xy(*p["stim_col_row"])
+    sx, sy = electrode_xy(*p["stim_col_row"], p["chip"])
     x, y, z = build_grid(p["chip"], (sx, sy), p["depth_m"], p["well_half_width_m"],
                          n_pad, growth, h_array, h_far, ring=(p["return"] == "periphery"),
                          extra_x_zone=p.get("extra_x_zone_m"))
     shape = (len(x), len(y), len(z))
     stim = rectangle_on_substrate(x, y, z, (sx, sy), chip["pad_x"], chip["pad_y"])
-    ret = return_mask(p["return"], x, y, z)
+    ret = return_mask(p["return"], x, y, z, p["chip"])
     if verbose:
         print(f"chip {p['chip']} ({chip['pad_x']/um:.2f} x {chip['pad_y']/um:.2f} um), "
               f"stim pad {p['stim_col_row']}, return '{p['return']}'")
@@ -209,7 +247,7 @@ def transfer_run(params=None, n_pad=8, growth=1.10, h_array=50 * um, h_far=0.5 *
     r = stimulate(x, y, z, sigma, stim, "current", I_test, ret,
                   reference=("return",), params=p)
 
-    col, row, ex, ey = all_electrodes()
+    col, row, ex, ey = all_electrodes(p["chip"])
     pts = np.column_stack([ex, ey, np.zeros_like(ex)])
     Z = interpolate_at(r["phi_rel"], x, y, z, pts) / I_test       # ohms
     dist = np.hypot(ex - sx, ey - sy)

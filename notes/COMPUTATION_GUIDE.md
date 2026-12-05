@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (48 tests)
+    python run_tests.py              # ~10 min, all should PASS (49 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -20,6 +20,7 @@ notes/ASSUMPTIONS.md.
 | 2 anisotropic verification | `python tests/test_anisotropic.py` | results/anisotropic_verification.json |
 | 2 MaxOne at 9:1:1 | `python runs/anisotropic_maxone.py` (~3 min) | results/runs/anisotropic/ |
 | 7-13 blind prediction v1 | already committed + tagged `provisional-prediction-v1` | results/predictions/ |
+| published chip specs (item 5, Dec 5) | notes/chip_specs.md; `python tests/test_chip_specs.py`. New runs default to the Ballini 2014 pad 9.3 x 5.4 um (`maxone.NEW_RUN_CHIP`); provisional-prediction-v1 outputs untouched. Dual-mode chip (Shadmani 2019): `CHIPS["DualMode (Shadmani 2019, 3x7.5)"]` | - |
 | pad size 8.75x12 vs 5x9 um | `python runs/pad_size_sensitivity.py` (~3 min) | results/runs/pad_size/ |
 | stimulator output resistance 0-100 kOhm | `python runs/stimulator_sweep.py` (~2 min) | results/runs/stimulator_sweep/ |
 | report for Dr. Muller: predicted space constant (Hub Nov 29, deliverable 1) | `python runs/space_constant.py` (~30-40 min, ~6 GB) | results/runs/space_constant/ (summary.json, profiles.csv, table.csv, outline.md), figures/runs/space_constant/ |
