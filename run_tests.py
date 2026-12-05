@@ -77,6 +77,10 @@ QUICK = [
     ("Kolber MEA 48 (item 18)",       ["tests/test_kolber.py"]),
     ("Mismatch compare demo (step 28)", ["tests/test_mismatch_compare.py"]),
     ("Mena prediction rules (item 6)", ["tests/test_mena.py"]),
+    ("NV direction + feed (NV 3, 4)", ["tests/test_nv_direction_feed.py"]),
+    ("NV current camera (NV 1)",      ["tests/test_nv_camera.py"]),
+    ("NV artifact reference (NV 2)",  ["tests/test_nv_reference.py"]),
+    ("NV averaging (NV 5)",           ["tests/test_nv_averaging.py"]),
 ]
 SLOW = [
     ("Step 7 point source (x1)",     ["tests/step7_point_source_cube.py"]),

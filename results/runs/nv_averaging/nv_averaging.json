@@ -1,0 +1,169 @@
+{
+ "label": "SIMULATED",
+ "t_eff_s": 0.001,
+ "rate_Hz_ASSUMED": 10.0,
+ "rows": [
+  {
+   "depth_um": 10.0,
+   "B_axon_pT": 20.674473830450992,
+   "eta_pT_per_rtHz": 15.0,
+   "snr": 1.0,
+   "averaging_time_s": 0.5263972201487237,
+   "trials": 527.0,
+   "minutes_at_rate": 0.8783333333333334
+  },
+  {
+   "depth_um": 10.0,
+   "B_axon_pT": 20.674473830450992,
+   "eta_pT_per_rtHz": 15.0,
+   "snr": 5.0,
+   "averaging_time_s": 13.159930503718092,
+   "trials": 13160.0,
+   "minutes_at_rate": 21.933333333333334
+  },
+  {
+   "depth_um": 10.0,
+   "B_axon_pT": 20.674473830450992,
+   "eta_pT_per_rtHz": 1.0,
+   "snr": 1.0,
+   "averaging_time_s": 0.0023395432006609942,
+   "trials": 3.0,
+   "minutes_at_rate": 0.005
+  },
+  {
+   "depth_um": 10.0,
+   "B_axon_pT": 20.674473830450992,
+   "eta_pT_per_rtHz": 1.0,
+   "snr": 5.0,
+   "averaging_time_s": 0.05848858001652485,
+   "trials": 59.0,
+   "minutes_at_rate": 0.09833333333333334
+  },
+  {
+   "depth_um": 10.0,
+   "B_axon_pT": 20.674473830450992,
+   "eta_pT_per_rtHz": 0.3,
+   "snr": 1.0,
+   "averaging_time_s": 0.00021055888805948948,
+   "trials": 1.0,
+   "minutes_at_rate": 0.0016666666666666668
+  },
+  {
+   "depth_um": 10.0,
+   "B_axon_pT": 20.674473830450992,
+   "eta_pT_per_rtHz": 0.3,
+   "snr": 5.0,
+   "averaging_time_s": 0.005263972201487236,
+   "trials": 6.0,
+   "minutes_at_rate": 0.01
+  },
+  {
+   "depth_um": 30.0,
+   "B_axon_pT": 4.663905390934081,
+   "eta_pT_per_rtHz": 15.0,
+   "snr": 1.0,
+   "averaging_time_s": 10.343870007513498,
+   "trials": 10344.0,
+   "minutes_at_rate": 17.240000000000002
+  },
+  {
+   "depth_um": 30.0,
+   "B_axon_pT": 4.663905390934081,
+   "eta_pT_per_rtHz": 15.0,
+   "snr": 5.0,
+   "averaging_time_s": 258.5967501878375,
+   "trials": 258597.0,
+   "minutes_at_rate": 430.995
+  },
+  {
+   "depth_um": 30.0,
+   "B_axon_pT": 4.663905390934081,
+   "eta_pT_per_rtHz": 1.0,
+   "snr": 1.0,
+   "averaging_time_s": 0.04597275558894887,
+   "trials": 46.0,
+   "minutes_at_rate": 0.07666666666666666
+  },
+  {
+   "depth_um": 30.0,
+   "B_axon_pT": 4.663905390934081,
+   "eta_pT_per_rtHz": 1.0,
+   "snr": 5.0,
+   "averaging_time_s": 1.1493188897237219,
+   "trials": 1150.0,
+   "minutes_at_rate": 1.9166666666666667
+  },
+  {
+   "depth_um": 30.0,
+   "B_axon_pT": 4.663905390934081,
+   "eta_pT_per_rtHz": 0.3,
+   "snr": 1.0,
+   "averaging_time_s": 0.004137548003005399,
+   "trials": 5.0,
+   "minutes_at_rate": 0.008333333333333333
+  },
+  {
+   "depth_um": 30.0,
+   "B_axon_pT": 4.663905390934081,
+   "eta_pT_per_rtHz": 0.3,
+   "snr": 5.0,
+   "averaging_time_s": 0.10343870007513496,
+   "trials": 104.0,
+   "minutes_at_rate": 0.17333333333333334
+  },
+  {
+   "depth_um": 100.0,
+   "B_axon_pT": 0.5629515229212976,
+   "eta_pT_per_rtHz": 15.0,
+   "snr": 1.0,
+   "averaging_time_s": 709.9708559072111,
+   "trials": 709971.0,
+   "minutes_at_rate": 1183.285
+  },
+  {
+   "depth_um": 100.0,
+   "B_axon_pT": 0.5629515229212976,
+   "eta_pT_per_rtHz": 15.0,
+   "snr": 5.0,
+   "averaging_time_s": 17749.271397680277,
+   "trials": 17749272.0,
+   "minutes_at_rate": 29582.12
+  },
+  {
+   "depth_um": 100.0,
+   "B_axon_pT": 0.5629515229212976,
+   "eta_pT_per_rtHz": 1.0,
+   "snr": 1.0,
+   "averaging_time_s": 3.155426026254272,
+   "trials": 3156.0,
+   "minutes_at_rate": 5.260000000000001
+  },
+  {
+   "depth_um": 100.0,
+   "B_axon_pT": 0.5629515229212976,
+   "eta_pT_per_rtHz": 1.0,
+   "snr": 5.0,
+   "averaging_time_s": 78.88565065635677,
+   "trials": 78886.0,
+   "minutes_at_rate": 131.47666666666666
+  },
+  {
+   "depth_um": 100.0,
+   "B_axon_pT": 0.5629515229212976,
+   "eta_pT_per_rtHz": 0.3,
+   "snr": 1.0,
+   "averaging_time_s": 0.2839883423628844,
+   "trials": 284.0,
+   "minutes_at_rate": 0.47333333333333333
+  },
+  {
+   "depth_um": 100.0,
+   "B_axon_pT": 0.5629515229212976,
+   "eta_pT_per_rtHz": 0.3,
+   "snr": 5.0,
+   "averaging_time_s": 7.09970855907211,
+   "trials": 7100.0,
+   "minutes_at_rate": 11.833333333333334
+  }
+ ]
+}
