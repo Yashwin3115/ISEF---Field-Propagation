@@ -5,6 +5,11 @@ BEFORE any pulse trace is opened (its own tag: phantom-interface-prediction-v1).
     python runs/interface_predict.py data/phantom/impedance.csv notes/phantom_setup.json \\
         results/phantom_predictions/phantom-prediction-v1 --sigma 1.52 \\
         --label phantom-interface-prediction-v1 [--layout E1_distance] [--position 5]
+    python runs/interface_predict.py --waveforms data/phantom/eis_cell.csv \
+        [--waveforms-lifted data/phantom/eis_lifted.csv] notes/phantom_setup.json \
+        results/phantom_predictions/phantom-prediction-v1 --sigma 1.52 --label phantom-interface-prediction-v1
+                                                 (Dec 5, P2: the sweep straight from the AD3's
+                                                 WaveForms Impedance Analyzer export, src/eis.py)
     python runs/interface_predict.py --demo      made-up sweep, testing only
 
 Order of work on the day (so the prediction stays blind):
@@ -60,7 +65,11 @@ label = opt("--label", "interface_quick" if DEMO else "phantom-interface-predict
 sigma = opt("--sigma", None, float)
 layout = opt("--layout", None)
 position = opt("--position", 5, int)
+wf_cell = opt("--waveforms", None)
+wf_lifted = opt("--waveforms-lifted", None)
 args = sys.argv[1:]
+if wf_cell:
+    args = [None] + args                           # no scope-sweep CSV: the export replaces it
 if not DEMO and len(args) < 3:
     sys.exit(__doc__)
 OUT = ROOT / "results" / "interface_predictions" / label
@@ -81,6 +90,21 @@ if DEMO:
     pred = json.loads(pq.read_text()) if pq.exists() else None
     sigma = sigma or setup["part6"]["sigma_nominal_S_per_m"]
     print("DEMO: made-up impedance sweep (R_s 650 ohm, Q 1.5e-7, alpha 0.82, stray 80 pF). Not a prediction.")
+elif wf_cell:
+    from eis import load_waveforms_impedance
+    setup = load_setup(args[1])
+    pred = json.loads((Path(args[2]) / "predictions.json").read_text())
+    if sigma is None:
+        sys.exit("--sigma is required: the saline conductivity measured in this session (S/m)")
+    W = load_waveforms_impedance(wf_cell); f, Z = W["f_Hz"], W["Z"]
+    Zw = None
+    if wf_lifted:
+        L = load_waveforms_impedance(wf_lifted)
+        Zw = np.interp(np.log(f), np.log(L["f_Hz"]), L["Z"].real) + 1j * np.interp(np.log(f), np.log(L["f_Hz"]),
+                                                                                L["Z"].imag)
+    else:
+        print("WARNING: no lifted sweep -- the stray capacitance is taken as 0 and its effect is not in the band.")
+    print(f"WaveForms export: {len(f)} frequencies {f[0]:.3g}-{f[-1]:.3g} Hz ({wf_cell})")
 else:
     rows = read_csv(args[0]); setup = load_setup(args[1])
     pred = json.loads((Path(args[2]) / "predictions.json").read_text())

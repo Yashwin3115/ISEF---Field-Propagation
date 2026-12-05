@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (52 tests)
+    python run_tests.py              # ~10 min, all should PASS (53 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -143,6 +143,7 @@ Keep his raw files OUT of the public repo (data/array/ is git-ignored).
 | 9 AF map, variants (a) (b), AF-threshold / full-threshold, +-20% shaded | `python runs/af_map.py` | results/runs/af_map/ |
 | 10 P4 peak AF vs height: point, uniform disk, Newman disk, solved pad | `python runs/af_peak_height.py` | results/runs/af_peak_height/ |
 | 11 P3 h sweep 1/2/3.5/5 mm, collapse, layer series; phantom E4 top mesh 20/40 mm | `python runs/space_constant.py` (~40 min) | results/runs/space_constant/ |
+| 12 P2 EIS: WaveForms impedance export -> R_s + [R_ct || CPE] with SDs; predicted R_s | `python runs/eis_fit.py FILE.csv` | results/eis/<label>/ |
 
 ## Never
 - overwrite a committed prediction (the scripts refuse; use a new --label)

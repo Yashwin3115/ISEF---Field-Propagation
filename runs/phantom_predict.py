@@ -191,6 +191,12 @@ for name in names:
     experiments[name or "baseline"] = {
         "description": desc, "setup_part6": s6, "rows": rows, "difference_A_minus_B": difference,
         "R_disk_to_return_x_sigma_by_grid": [r["R_disk_to_return_x_sigma"] for r in runs6],
+        # P2 (Dec 5): the predicted solution resistance R_s seen by an EIS sweep of the
+        # stimulating electrode, at each solution's NOMINAL conductivity (the comparison
+        # rescales to the conductivity measured on the day: R_s = R x sigma / sigma_day)
+        "R_s_predicted_ohm_by_solution": {
+            k: float(runs6[-1]["R_disk_to_return_x_sigma"] / v["nominal_sigma_S_per_m"])
+            for k, v in setup["saline_concentrations"]["solutions"].items()},
         "nodes_by_grid": [r["nodes"] for r in runs6],
         "current_check": fine["current_check"], "return_check": fine["return_check"],
         "symmetry_half_tank": bool(fine["symmetry_half"])}

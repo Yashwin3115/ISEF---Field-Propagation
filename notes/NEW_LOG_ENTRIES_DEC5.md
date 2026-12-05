@@ -114,3 +114,14 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   tests/test_space_constant_phantom.py PASS; tests/test_instrument_chain.py
   updated (6 non-experiment blanks; planned inputs confirmed in the filled case);
   tests/test_phantom_layouts.py: the far probe node at mid-depth in the shallow fills.
+
+2026-12-05 — Item 12 (P2), EIS.
+  src/eis.py: load_waveforms_impedance (columns found by name),
+  fit_eis (R_s + [R_ct || CPE], SDs from the log-parameter covariance),
+  predicted_R_s and compare_R_s. runs/phantom_predict.py writes
+  R_s_predicted_ohm_by_solution per experiment (R x sigma from the solved
+  tank / each solution's nominal sigma; the comparison rescales to the
+  conductivity measured on the day). Step 27 addendum:
+  runs/interface_predict.py --waveforms FILE [--waveforms-lifted FILE] feeds
+  the fit into the interface pulse prediction. tests/test_eis.py PASS
+  (synthetic export, recovered parameters inside their SDs).
