@@ -64,6 +64,7 @@ QUICK = [
     ("Space constant (quick)",       ["tests/test_space_constant.py"]),
     ("Aim 3 activation criterion",   ["tests/test_aim3_criteria.py"]),
     ("Stimulator sweep (quick)",     ["runs/stimulator_sweep.py", "--quick"]),
+    ("Strength-duration (item 7)",    ["tests/test_strength_duration.py"]),
 ]
 SLOW = [
     ("Step 7 point source (x1)",     ["tests/step7_point_source_cube.py"]),

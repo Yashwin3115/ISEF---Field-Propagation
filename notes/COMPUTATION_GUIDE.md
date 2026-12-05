@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (49 tests)
+    python run_tests.py              # ~10 min, all should PASS (50 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -134,6 +134,11 @@ run before the tag.
 Convert his file to `data/array/areas.csv` (col,row,area_Vs,clipped), then
 `python runs/array_compare.py results/runs/prediction-v2 data/array/areas.csv`.
 Keep his raw files OUT of the public repo (data/array/ is git-ignored).
+
+## 6. Dec 5 computation items (7-18): what to run
+| Item | Command | Output |
+|---|---|---|
+| 7 strength-duration (PW 20-1000 us), Weiss/Lapicque vs Ranck 1975 | `python runs/strength_duration.py` (~30 min) | results/runs/strength_duration/, figures/runs/strength_duration/ |
 
 ## Never
 - overwrite a committed prediction (the scripts refuse; use a new --label)

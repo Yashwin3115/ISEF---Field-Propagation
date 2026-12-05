@@ -61,3 +61,16 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   only (maxone.NEW_RUN_CHIP); PROVISIONAL and results/predictions/ are
   unchanged against the provisional-prediction-v1 tag (checked by the test).
   tests/test_chip_specs.py PASS (coarse dual-mode solve included).
+
+2026-12-05 — Item 7, strength-duration (runs/strength_duration.py).
+  Monophasic cathodic ideal current pulses, 10 widths 20-1000 us (log
+  spaced), axon over the pad and at 10 and 20 um lateral offset, the
+  aim3-criteria-v1 criterion. Full run (30 min): over the pad Weiss rheobase
+  1.117 uA, chronaxie 90.7 us (R2 0.991; Lapicque 108.7 us); 10 um 2.374 uA,
+  114.6 us; 20 um 5.121 uA, 176.6 us. Published comparison: Ranck 1975
+  (Brain Res 98:417-440): myelinated CNS axons, chronaxie 50-100 us; no
+  values for unmyelinated fibres. The over-the-pad chronaxie is inside the
+  myelinated range; the model axon is unmyelinated, so this is a
+  plausibility check, not a validation. Ran before the aim3-criteria-v1
+  tag exists; the criteria file is unchanged since 20dd93a.
+  tests/test_strength_duration.py PASS.

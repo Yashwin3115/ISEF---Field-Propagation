@@ -1,0 +1,141 @@
+{
+  "axon": {
+    "model": "Mainen-Sejnowski 37 C",
+    "gna_pS_um2": 8000.0,
+    "diameter_um": 1.0,
+    "length_mm": 2.0,
+    "height_um": 1.0,
+    "offsets_um": [
+      0.0,
+      10.0,
+      20.0
+    ],
+    "compartments": 1000,
+    "dt_ms": 0.001
+  },
+  "stimulus": "monophasic cathodic rectangular current, ideal current source, onset 0.1 ms",
+  "field": "solved provisional MaxOne field (top-plate return)",
+  "criterion": "aim3-criteria-v1 primary",
+  "bisection_halvings": 14,
+  "rows": [
+    {
+      "pw_us": 20.0,
+      "threshold_uA": [
+        5.603515625,
+        14.484375,
+        46.09765624999999
+      ]
+    },
+    {
+      "pw_us": 30.889042098927582,
+      "threshold_uA": [
+        4.29150390625,
+        10.852539062500002,
+        33.203125
+      ]
+    },
+    {
+      "pw_us": 47.70664608946602,
+      "threshold_uA": [
+        3.3666992187499996,
+        8.3232421875,
+        24.427734374999996
+      ]
+    },
+    {
+      "pw_us": 73.68062997280774,
+      "threshold_uA": [
+        2.6948242187500004,
+        6.517578125000001,
+        18.365234374999996
+      ]
+    },
+    {
+      "pw_us": 113.79620405527817,
+      "threshold_uA": [
+        2.1940917968749996,
+        5.196289062499999,
+        14.0810546875
+      ]
+    },
+    {
+      "pw_us": 175.75278688808206,
+      "threshold_uA": [
+        1.820556640625,
+        4.2265625,
+        11.032226562500002
+      ]
+    },
+    {
+      "pw_us": 271.4417616594907,
+      "threshold_uA": [
+        1.5506591796874998,
+        3.5329589843750004,
+        8.898437499999998
+      ]
+    },
+    {
+      "pw_us": 419.2288001653537,
+      "threshold_uA": [
+        1.3564453125,
+        3.035888671875,
+        7.38916015625
+      ]
+    },
+    {
+      "pw_us": 647.4788028695253,
+      "threshold_uA": [
+        1.219482421875,
+        2.684814453125,
+        6.329589843750001
+      ]
+    },
+    {
+      "pw_us": 1000.0,
+      "threshold_uA": [
+        1.1209716796874996,
+        2.431640625,
+        5.5703125
+      ]
+    }
+  ],
+  "fits": {
+    "0.0": {
+      "weiss_rheobase_uA": 1.117395512295386,
+      "weiss_chronaxie_us": 90.72117323399569,
+      "weiss_R2_relative": 0.9908674113168247,
+      "lapicque_rheobase_uA": 1.1209716796874996,
+      "lapicque_chronaxie_us": 108.72142325314223,
+      "charge_at_20us_nC": 0.11207031249999999,
+      "within_myelinated_CNS_range_50_100us": true
+    },
+    "10.0": {
+      "weiss_rheobase_uA": 2.3736226447622832,
+      "weiss_chronaxie_us": 114.62797007451272,
+      "weiss_R2_relative": 0.9936022747141271,
+      "lapicque_rheobase_uA": 2.431640625,
+      "lapicque_chronaxie_us": 130.8150279745606,
+      "charge_at_20us_nC": 0.2896875,
+      "within_myelinated_CNS_range_50_100us": false
+    },
+    "20.0": {
+      "weiss_rheobase_uA": 5.121190735132521,
+      "weiss_chronaxie_us": 176.62289156648382,
+      "weiss_R2_relative": 0.9971711857429779,
+      "lapicque_rheobase_uA": 5.5703125,
+      "lapicque_chronaxie_us": 172.71810981366085,
+      "charge_at_20us_nC": 0.9219531249999997,
+      "within_myelinated_CNS_range_50_100us": false
+    }
+  },
+  "published": {
+    "source": "Ranck JB Jr. (1975) Brain Res 98:417-440, doi 10.1016/0006-8993(75)90364-9",
+    "myelinated_CNS_chronaxie_us": [
+      50,
+      100
+    ],
+    "unmyelinated": "no current-duration data for central fine or unmyelinated fibres (Ranck 1975)",
+    "cell_bodies_dendrites": "ms range (intracellular data; not directly comparable)"
+  },
+  "runtime_s": 1824.4893429279327
+}
