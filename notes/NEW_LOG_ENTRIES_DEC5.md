@@ -82,3 +82,19 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   BDF = Radau 128.171 mV; 1e-5 -> 1e-7 change +0.000% (bisection
   resolution 0.4% quick, 0.05% full). The full run is under caffeinate;
   its results are committed separately. Registered under --all (slow).
+
+2026-12-05 — Items 9-10 (one commit: they share the AF tools and test).
+  Item 9, runs/af_map.py: heights 1, 2, 5, 10, 15 um x offsets 0, 5, 10,
+  20 um x PW 50-400 us; variant (a) one K/D rule calibrated at one point,
+  variant (b) per-PW calibration; ratio AF-threshold / full threshold with
+  +-20% shaded (af_ratio.png). Quick: (a) 2/11 points within +-20%, ratio
+  0.98-2.28: the AF rule is not a substitute for the full model.
+  Item 10, runs/af_peak_height.py: peak d2Ve/dx2 vs height for a point
+  source, a uniform-current disk and a Newman (equipotential) disk of the
+  pad's area (radius 5.78 um), and the solved MaxOne pad; H includes 1 um
+  exactly. At 1 um: point/Newman 52.1, point/uniform 114.7, point/solved
+  40.8, i.e. the peak AF ratio is ~10x the 4.1x dose error, so the AF
+  OVERSTATES it; membrane charging (the pulse is short against the
+  membrane time constant, and the axon integrates the drive over ~lambda)
+  is what brings the threshold ratio down to 4.1x.
+  tests/test_af_rules.py PASS.

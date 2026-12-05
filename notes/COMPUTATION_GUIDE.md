@@ -11,7 +11,7 @@ notes/ASSUMPTIONS.md.
                                      # commit 8c06ce7 (PyPI has no Mac build; on Linux/Windows
                                      # `pip install salpa` is the same code). Python >= 3.12.
                                      # Without it the SALPA arm is skipped with a message.
-    python run_tests.py              # ~10 min, all should PASS (50 tests)
+    python run_tests.py              # ~10 min, all should PASS (51 tests)
     python run_tests.py --all        # + slow checks (~35 min more)
 
 ## 1. Aim 1 (Parts 1-2): the solver and the array
@@ -140,6 +140,8 @@ Keep his raw files OUT of the public repo (data/array/ is git-ignored).
 |---|---|---|
 | 7 strength-duration (PW 20-1000 us), Weiss/Lapicque vs Ranck 1975 | `python runs/strength_duration.py` (~30 min) | results/runs/strength_duration/, figures/runs/strength_duration/ |
 | 8 numerics: dt/4, dx/4 order + GCI, BDF and Radau, rtol/atol 1e-5..1e-9 | `python runs/aim3_numerics.py` (hours with Radau; `--no-radau` skips it) | results/runs/aim3_numerics/ |
+| 9 AF map, variants (a) (b), AF-threshold / full-threshold, +-20% shaded | `python runs/af_map.py` | results/runs/af_map/ |
+| 10 P4 peak AF vs height: point, uniform disk, Newman disk, solved pad | `python runs/af_peak_height.py` | results/runs/af_peak_height/ |
 
 ## Never
 - overwrite a committed prediction (the scripts refuse; use a new --label)

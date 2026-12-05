@@ -65,6 +65,7 @@ QUICK = [
     ("Aim 3 activation criterion",   ["tests/test_aim3_criteria.py"]),
     ("Stimulator sweep (quick)",     ["runs/stimulator_sweep.py", "--quick"]),
     ("Strength-duration (item 7)",    ["tests/test_strength_duration.py"]),
+    ("AF map + P4 peak AF (items 9-10)", ["tests/test_af_rules.py"]),
 ]
 SLOW = [
     ("Step 7 point source (x1)",     ["tests/step7_point_source_cube.py"]),
