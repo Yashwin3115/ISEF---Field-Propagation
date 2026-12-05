@@ -141,3 +141,13 @@ Copy each entry after checking the numbers on the Mac, then delete this file.
   chain from the measured node voltages. Template ladder 1k/100/10/1/1 Ohm
   behind 47 kOhm from the 5 V generator (notes/calibration_network_template.json);
   blank measurements -> REFUSED. tests/test_calibration.py PASS.
+
+2026-12-05 — Item 15, probes and the inverse test.
+  src/probes.py: second-difference (three-tip) probe, bent-probe vectors,
+  noise floor, passive RC chain (dt = min(1 us, C R_a / 50); checked against
+  the exact eigen-solution, first-order convergence). REQUIRED blanks
+  (three_tip_spacing_mm; RC tap pitch, R_axial, R_membrane, C_membrane)
+  -> a committed run is refused. Quick: 10/15 positions above the 7.43 uV
+  floor; the edge scan peaks at 4.0 mm. 6F, runs/inverse_test.py: chi2
+  classifier; 27 trials, pass at >= 14 correct (binomial p = 0.0359;
+  simulated chance 0.0351). tests/test_probes.py, tests/test_inverse_test.py PASS.
