@@ -171,17 +171,26 @@ def extra_slide():
     fig = plt.figure(figsize=(W, H), dpi=DPI, facecolor="white")
     fig.canvas.draw()
     frame(fig, "Extra Slide: More results", "Scienteer Project #  ______")
-    figs = ["B1_voltage_vs_distance.png", "C2_mena_predicted_vs_measured.png",
-            "C3_magnetic_vs_electric_artifact.png", "C4_nv_feasibility.png"]
-    m, gap, top, bottom = 0.015, 0.015, 0.855, 0.075
-    cw = (1 - 2 * m - gap) / 2
+    cells = [("B1_voltage_vs_distance.png", None), ("C2_mena_predicted_vs_measured.png", None),
+             ("S1_github_tags.png", "Pre-registered: each prediction was tagged on GitHub BEFORE we compared it "
+              "with data (provisional-prediction-v1 Nov 10; aim3-criteria-v1 Dec 2; mena-prediction-v1 and "
+              "v1.1 Dec 5)."),
+             ("C3_magnetic_vs_electric_artifact.png", None), ("C4_nv_feasibility.png", None),
+             ("S2_code_nv_uses.png", "Our code (Python): the NV-sensor math in src/nv_uses.py, one module of "
+              "the solver we wrote and tested.")]
+    m, gap, top, bottom = 0.012, 0.010, 0.857, 0.075
+    cw = (1 - 2 * m - 2 * gap) / 3
     ch = (top - bottom - gap) / 2
-    for k, f in enumerate(figs):
-        r, c = divmod(k, 2)
+    for k, (f, cap) in enumerate(cells):
+        r, c = divmod(k, 3)
         x = m + c * (cw + gap)
         y = top - (r + 1) * ch - r * gap
         fig.add_artist(Rectangle((x, y), cw, ch, color=BOX, transform=fig.transFigure))
-        place_img(fig, x + 0.006, y + 0.008, cw - 0.012, ch - 0.016, f)
+        if cap:
+            fit_text(fig, x + 0.008, y + 0.085, cw - 0.016, 0.075, [cap], start=13)
+            place_img(fig, x + 0.008, y + 0.095, cw - 0.016, ch - 0.105, f)
+        else:
+            place_img(fig, x + 0.005, y + 0.006, cw - 0.01, ch - 0.012, f)
     fig.add_artist(Rectangle((m, 0.012), 1 - 2 * m, 0.05, color=BOX, transform=fig.transFigure))
     fig.text(0.5, 0.037, "Sources: all simulations are ours. Recordings: Mena et al., gomena/spike_separation_artifacts "
              "(MIT licence). Magnetic benchmark: Barry et al. 2016, PNAS.\nAI assistance (Claude) was used for "

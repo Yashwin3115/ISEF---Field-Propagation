@@ -26,6 +26,12 @@ h2{font-size:21px;margin:0 0 4px}
 code{font-size:14px;color:var(--blue);overflow-wrap:anywhere}
 .print{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
 .print img{display:block;width:100%;height:auto}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+.box h3{margin:0 0 4px;font-size:17px}.do{margin:0 0 8px;color:var(--mute);font-size:14px}
+pre{white-space:pre-wrap;font:15px/1.5 Inter,system-ui,sans-serif;background:light-dark(#f4f6f9,#1e2126);padding:10px 12px;border-radius:6px;margin:0 0 8px}
+button{font:600 14px Inter,system-ui,sans-serif;border:1px solid var(--blue);color:var(--blue);background:none;border-radius:6px;padding:6px 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.thumb{display:block;max-width:320px;width:100%;height:auto;border:1px solid var(--line);background:#fff}
 </style>
 </head>
 <body>
@@ -33,13 +39,43 @@ code{font-size:14px;color:var(--blue);overflow-wrap:anywhere}
   <h1>Digital board: slides and figures</h1>
   <p class="lead">The two full slides first (laid out like your template), then every figure on its own. 300 dpi PNGs made only from committed result files (no solver reruns). All results are simulated. Files are in <code>figures/board/</code>; right-click or long-press an image to save it.</p>
   <nav class="scroll" aria-label="Figures">
-    <a href="#main">Main slide</a><a href="#extra">Extra slide</a><a href="#t1">T1 Table</a><a href="#d1">D1 Schematic</a><a href="#c1">C1 F1</a><a href="#c2">C2 Mena</a><a href="#c3">C3 Magnetic</a><a href="#c4">C4 NV</a><a href="#b1">B1 Voltage vs distance</a><a href="#b2">B2 2h/π collapse</a><a href="#b3">B3 4.1× dose</a><a href="#b4">B4 Shortcut</a><a href="#b5">B5 Verification</a><a href="#b6">B6 Strength–duration</a><a href="#b7">B7 Model mesh</a>
+    <a href="#copy">Copy-paste text</a><a href="#main">Main slide</a><a href="#extra">Extra slide</a><a href="#t1">T1 Table</a><a href="#d1">D1 Schematic</a><a href="#c1">C1 F1</a><a href="#c2">C2 Mena</a><a href="#c3">C3 Magnetic</a><a href="#c4">C4 NV</a><a href="#b1">B1 Voltage vs distance</a><a href="#b2">B2 2h/π collapse</a><a href="#b3">B3 4.1× dose</a><a href="#b4">B4 Shortcut</a><a href="#b5">B5 Verification</a><a href="#b6">B6 Strength–duration</a><a href="#b7">B7 Model mesh</a>
   </nav>
+  <section id="copy"><h2>Copy and paste, box by box</h2><p class="msg">Go down your template in this order. For text boxes: delete the placeholder, click Copy, paste. For picture boxes: delete the sample, insert the named picture (right-click the image further down this page to save it).</p><section class="box"><h3>Title bar (black)</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t0">Analytically Verified Finite-Volume Modeling of Stimulation Fields and Axonal Activation in High-Density Microelectrode Arrays, with Implications for Quantum Sensing</pre><button data-t="t0">Copy</button></section><section class="box"><h3>Column 1 → Problem / Question</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t1">When a chip electrode stimulates neurons, a huge stimulus artifact hides the neurons&#x27; responses. Textbooks predict it with a point-source formula, φ = I/(2πσr).
+How accurate is that formula on a 26,400-electrode chip? Can a full 3D model do better at predicting the artifact, which axons fire, and the magnetic field a quantum sensor would see?</pre><button data-t="t1">Copy</button></section><section class="box"><h3>Column 1 → Hypothesis</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t2">• H1: Our 3D model beats the point source, most over the pad and far away; with a top-plate return the voltage decays with length 2h/π.
+• H2: Subtracting the physics-predicted artifact recovers spikes sooner, with fewer calibration pulses.
+• H3: Both models pick the same axons, but the point source gets the firing dose wrong.
+• H4: The magnetic artifact is relatively smaller than the electric one (favouring quantum NV sensors).</pre><button data-t="t2">Copy</button></section><section class="box"><h3>Column 1 → Materials &amp; Methods</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t3">• Python 3D finite-volume solver (multigrid, up to 5.6 million cells)
+• MaxOne chip: 26,400 electrodes, 17.5 µm pitch, real pad size, 3 return paths
+• Hodgkin–Huxley-type mammalian axon at 37 °C (Mainen–Sejnowski)
+• Checked against exact solutions; 67 automated tests
+• Predictions git-tagged before any data was seen
+• Tested on published recordings (Mena et al.)
+• Biot–Savart magnetic model for NV-diamond sensors</pre><button data-t="t3">Copy</button></section><section class="box"><h3>Column 1 → Background Research</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t4">• HD-MEAs stimulate and record on one chip (Ballini 2014; Ronchi 2019).
+• The artifact is usually blanked or learned from many pulses (SALPA, Wagenaar 2002).
+• The activating function (Rattay 1986) is the standard shortcut for predicting firing.
+• NV-diamond sensors can measure neural magnetic fields (Barry et al. 2016, PNAS).</pre><button data-t="t4">Copy</button></section><section class="box"><h3>Column 2 → Data</h3><p class="do">Delete what's there, Insert → Image → <code>T1_results_summary_table.png</code></p><img src="T1_results_summary_table.png" alt="T1_results_summary_table.png" class="thumb"></section><section class="box"><h3>Column 2 → Photos</h3><p class="do">Delete what's there, Insert → Image → <code>D1_array_and_artifact_schematic.png</code></p><img src="D1_array_and_artifact_schematic.png" alt="D1_array_and_artifact_schematic.png" class="thumb"></section><section class="box"><h3>Column 2 → Observations</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t7">• The point source is within ~1% of our model near the pad, then off by up to 33% far away.
+• Over the pad, the point source says an axon fires at about ¼ of the real dose (~4.1×).
+• Every fluid height collapses onto one curve (spread 0.28%).
+• The stimulus magnetic field (93 nT) is ~4,500× an axon&#x27;s field (21 pT).
+• On real recordings, the artifact fell off much faster than predicted.</pre><button data-t="t7">Copy</button></section><section class="box"><h3>Column 3 → Photos</h3><p class="do">Delete what's there, Insert → Image → <code>B7_model_geometry_mesh.png</code></p><img src="B7_model_geometry_mesh.png" alt="B7_model_geometry_mesh.png" class="thumb"></section><section class="box"><h3>Column 3 → Charts</h3><p class="do">Delete what's there, Insert → Image → <code>C1_aim2_artifact_removal_F1.png (delete the empty blue table first)</code></p><img src="C1_aim2_artifact_removal_F1.png" alt="C1_aim2_artifact_removal_F1.png" class="thumb"></section><section class="box"><h3>Column 3 → Graphs</h3><p class="do">Delete what's there, Insert → Image → <code>B3_threshold_4x.png (delete the sample bar chart first)</code></p><img src="B3_threshold_4x.png" alt="B3_threshold_4x.png" class="thumb"></section><section class="box"><h3>Column 4 → Data Analysis / Statistics</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t11">• Solver vs exact solutions: errors 0.2–0.9%; grid uncertainty 1.3–1.8%
+• Point-source error: &lt;1% at 1–5 pitches, 33% at 100 pitches
+• Dose ratio over the pad converged: 3.71 → 4.11 → 4.09
+• Spike detection F1 at SNR 25: physics 0.90 vs SALPA 0.33
+• Activating-function shortcut: only 8 of 79 within ±20%
+• Real data (pre-registered): failed on magnitude (3.9% in band) but rank order partly right (correlation up to 0.88)</pre><button data-t="t11">Copy</button></section><section class="box"><h3>Column 4 → Conclusion</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t12">• The point-source formula works near the electrode but fails far away and over the pad.
+• H1–H3 are supported in simulation. H4 is not: magnetic fields don&#x27;t cancel (Ampère&#x27;s law).
+• Our pre-registered test on real recordings failed: real artifacts fall off faster than conduction alone predicts, and we report that honestly.</pre><button data-t="t12">Copy</button></section><section class="box"><h3>Column 4 → Applications</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t13">• Better stimulation settings for retinal implants and closed-loop brain stimulators
+• Fewer calibration pulses needed to remove artifacts
+• Avoiding dose mistakes when choosing stimulation strength
+• Design rules for future quantum (NV) neural sensors</pre><button data-t="t13">Copy</button></section><section class="box"><h3>Column 4 → Future Research</h3><p class="do">Delete the placeholder text, paste this:</p><pre id="t14">• Saline tank (phantom) experiments to test the model directly
+• Find why real artifacts fall off faster (referencing, amplifier recovery)
+• NV sensing: the direction trick cuts the artifact ratio from ~1,100 to ~3.4, but needs ~215,000 stimuli with today&#x27;s sensors</pre><button data-t="t14">Copy</button></section><section class="box"><h3>Extra slide</h3><p class="do">Title: Extra Slide: More results. Insert 6 pictures in 2 rows of 3: B1_voltage_vs_distance.png, C2_mena_predicted_vs_measured.png, S1_github_tags.png (row 1); C3_magnetic_vs_electric_artifact.png, C4_nv_feasibility.png, S2_code_nv_uses.png (row 2). Or just paste BOARD_extra_slide.png as one full-slide picture.</p></section><section class="box"><h3>Extra slide → Caption under the GitHub tags screenshot</h3><pre id="c0">Pre-registered: each prediction was tagged on GitHub BEFORE we compared it with data (provisional-prediction-v1 Nov 10; aim3-criteria-v1 Dec 2; mena-prediction-v1 and v1.1 Dec 5).</pre><button data-t="c0">Copy</button></section><section class="box"><h3>Extra slide → Caption under the code screenshot</h3><pre id="c1">Our code (Python): the NV-sensor math in src/nv_uses.py, one module of the solver we wrote and tested.</pre><button data-t="c1">Copy</button></section><section class="box"><h3>Extra slide → Sources line (bottom of extra slide)</h3><pre id="c2">Sources: all simulations are ours. Recordings: Mena et al., gomena/spike_separation_artifacts (MIT licence). Magnetic benchmark: Barry et al. 2016, PNAS. AI assistance (Claude) was used for coding under our direction.</pre><button data-t="c2">Copy</button></section></section>
   <section id="main"><h2>Main slide (4 columns)</h2>
     <p class="msg"><code>BOARD_main.png</code>: all text and figures in place. Fill in the Scienteer project number.</p>
     <div class="print"><img src="BOARD_main.png" alt="Full main board slide with four columns of text and figures"></div></section>
   <section id="extra"><h2>Extra slide</h2>
-    <p class="msg"><code>BOARD_extra_slide.png</code>: B1, C2, C3, C4 in a 2×2 grid with the sources line.</p>
+    <p class="msg"><code>BOARD_extra_slide.png</code>: B1, C2, GitHub tags; C3, C4, code, with captions and the sources line.</p>
     <div class="print"><img src="BOARD_extra_slide.png" alt="Extra slide with four result figures and a sources line"></div></section>
   <section id="t1"><h2>T1. Results at a glance</h2>
     <p class="msg"><code>T1_results_summary_table.png</code>: each hypothesis, the key number and the verdict.</p>
@@ -81,5 +117,11 @@ code{font-size:14px;color:var(--blue);overflow-wrap:anywhere}
     <p class="msg"><code>B7_model_geometry_mesh.png</code>: the solver's real grid, cross-section of the whole well and a zoom on the stimulating pad.</p>
     <div class="print"><img src="B7_model_geometry_mesh.png" alt="Cross-section of the meshed well with top plate return, and a zoom of the grid over the pads"></div></section>
 </div>
+<script>
+document.querySelectorAll('button[data-t]').forEach(b=>b.addEventListener('click',async()=>{
+ const t=document.getElementById(b.dataset.t).innerText;
+ try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.t));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Cmd+C';}
+ setTimeout(()=>b.textContent='Copy',2000);}));
+</script>
 </body>
 </html>
