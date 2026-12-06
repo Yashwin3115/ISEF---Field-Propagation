@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board figures B1–B7</title>
+<style>
+/* VOICE: plain, factual figure contact sheet for a science-fair board
+   IDEA: a proof sheet: each print with its caption and file name
+   PICTURE: the seven figures themselves
+   COLOUR and TYPE: white ground, ink, board blue #2a6fdb accent; Inter
+   LAYOUT: one column, jump links, filename + one-line message under each */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171a);--ink:light-dark(#14171c,#e9ebee);--mute:light-dark(#555,#a3aab4);--line:light-dark(#e3e6ea,#2b2f35);--blue:#2a6fdb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--mute);max-width:70ch;margin:0}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--blue);outline:none}
+section{border-top:1px solid var(--line);padding:28px 0}
+h2{font-size:21px;margin:0 0 4px}
+.msg{margin:0 0 12px;color:var(--mute)}
+code{font-size:14px;color:var(--blue);overflow-wrap:anywhere}
+.print{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.print img{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Board figures B1–B7</h1>
+  <p class="lead">300 dpi PNGs made only from committed result files (no solver reruns). All results are simulated. Files are in <code>figures/board/</code>; right-click or long-press an image to save it.</p>
+  <nav class="scroll" aria-label="Figures">
+    <a href="#b1">B1 Voltage vs distance</a><a href="#b2">B2 2h/π collapse</a><a href="#b3">B3 4.1× dose</a><a href="#b4">B4 Shortcut</a><a href="#b5">B5 Verification</a><a href="#b6">B6 Strength–duration</a><a href="#b7">B7 Model mesh</a>
+  </nav>
+  <section id="b1"><h2>B1. Point source works near the pad, fails far away</h2>
+    <p class="msg"><code>B1_voltage_vs_distance.png</code>: our model vs I/(2πσr); within ~1% at 1–5 pitches, 33% off at 100 pitches (top plate); 1/e at 2.75 and 10% at 9.8 pitches.</p>
+    <div class="print"><img src="B1_voltage_vs_distance.png" alt="Voltage per microamp versus distance for the model and the point source, with percent error panel"></div></section>
+  <section id="b2"><h2>B2. Every fluid height collapses onto one curve</h2>
+    <p class="msg"><code>B2_two_h_over_pi_collapse.png</code>: four fluid heights raw, then divided by h, on the exact layer series with the 2h/π slope.</p>
+    <div class="print"><img src="B2_two_h_over_pi_collapse.png" alt="Voltage versus distance for four fluid heights, and collapsed versus r over h"></div></section>
+  <section id="b3"><h2>B3. Point source gets the firing dose wrong by ~4.1× over the pad</h2>
+    <p class="msg"><code>B3_threshold_4x.png</code>: threshold vs axon offset (full vs point) and the over-pad ratio converging 3.71 → 4.11 → 4.09.</p>
+    <div class="print"><img src="B3_threshold_4x.png" alt="Firing threshold versus offset for both models, and dose ratio versus compartment size"></div></section>
+  <section id="b4"><h2>B4. Activating-function shortcut: only 8 of 79 within ±20%</h2>
+    <p class="msg"><code>B4_shortcut_failure.png</code>: shortcut prediction vs full cable model with the ±20% band.</p>
+    <div class="print"><img src="B4_shortcut_failure.png" alt="Scatter of shortcut versus full threshold with a plus or minus 20 percent band"></div></section>
+  <section id="b5"><h2>B5. The solver reproduces exact answers</h2>
+    <p class="msg"><code>B5_solver_verification.png</code>: solver vs exact (point source, layer series) and first-order grid convergence of the pad problem.</p>
+    <div class="print"><img src="B5_solver_verification.png" alt="Solver versus exact solutions and grid convergence plot"></div></section>
+  <section id="b6"><h2>B6. Strength–duration curve over the pad</h2>
+    <p class="msg"><code>B6_strength_duration.png</code>: threshold current vs pulse width, Weiss fits; rheobase 1.12 µA, chronaxie 90.7 µs (plausibility only).</p>
+    <div class="print"><img src="B6_strength_duration.png" alt="Threshold current versus pulse width for three offsets with Weiss fits"></div></section>
+  <section id="b7"><h2>B7. The model: a MaxOne well, meshed</h2>
+    <p class="msg"><code>B7_model_geometry_mesh.png</code>: the solver's real grid, cross-section of the whole well and a zoom on the stimulating pad.</p>
+    <div class="print"><img src="B7_model_geometry_mesh.png" alt="Cross-section of the meshed well with top plate return, and a zoom of the grid over the pads"></div></section>
+</div>
+</body>
+</html>
