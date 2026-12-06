@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Board figures B1–B7</title>
+<title>Digital board: slides and figures</title>
 <style>
 /* VOICE: plain, factual figure contact sheet for a science-fair board
    IDEA: a proof sheet: each print with its caption and file name
@@ -30,11 +30,35 @@ code{font-size:14px;color:var(--blue);overflow-wrap:anywhere}
 </head>
 <body>
 <div class="band">
-  <h1>Board figures B1–B7</h1>
-  <p class="lead">300 dpi PNGs made only from committed result files (no solver reruns). All results are simulated. Files are in <code>figures/board/</code>; right-click or long-press an image to save it.</p>
+  <h1>Digital board: slides and figures</h1>
+  <p class="lead">The two full slides first (laid out like your template), then every figure on its own. 300 dpi PNGs made only from committed result files (no solver reruns). All results are simulated. Files are in <code>figures/board/</code>; right-click or long-press an image to save it.</p>
   <nav class="scroll" aria-label="Figures">
-    <a href="#b1">B1 Voltage vs distance</a><a href="#b2">B2 2h/π collapse</a><a href="#b3">B3 4.1× dose</a><a href="#b4">B4 Shortcut</a><a href="#b5">B5 Verification</a><a href="#b6">B6 Strength–duration</a><a href="#b7">B7 Model mesh</a>
+    <a href="#main">Main slide</a><a href="#extra">Extra slide</a><a href="#t1">T1 Table</a><a href="#d1">D1 Schematic</a><a href="#c1">C1 F1</a><a href="#c2">C2 Mena</a><a href="#c3">C3 Magnetic</a><a href="#c4">C4 NV</a><a href="#b1">B1 Voltage vs distance</a><a href="#b2">B2 2h/π collapse</a><a href="#b3">B3 4.1× dose</a><a href="#b4">B4 Shortcut</a><a href="#b5">B5 Verification</a><a href="#b6">B6 Strength–duration</a><a href="#b7">B7 Model mesh</a>
   </nav>
+  <section id="main"><h2>Main slide (4 columns)</h2>
+    <p class="msg"><code>BOARD_main.png</code>: all text and figures in place. Fill in the Scienteer project number.</p>
+    <div class="print"><img src="BOARD_main.png" alt="Full main board slide with four columns of text and figures"></div></section>
+  <section id="extra"><h2>Extra slide</h2>
+    <p class="msg"><code>BOARD_extra_slide.png</code>: B1, C2, C3, C4 in a 2×2 grid with the sources line.</p>
+    <div class="print"><img src="BOARD_extra_slide.png" alt="Extra slide with four result figures and a sources line"></div></section>
+  <section id="t1"><h2>T1. Results at a glance</h2>
+    <p class="msg"><code>T1_results_summary_table.png</code>: each hypothesis, the key number and the verdict.</p>
+    <div class="print"><img src="T1_results_summary_table.png" alt="Table of hypotheses, results and verdicts"></div></section>
+  <section id="d1"><h2>D1. The problem: the stimulus artifact</h2>
+    <p class="msg"><code>D1_array_and_artifact_schematic.png</code>: schematic of the chip, pulse spreading and return plate (not to scale).</p>
+    <div class="print"><img src="D1_array_and_artifact_schematic.png" alt="Schematic of the electrode array with current spreading from a stimulating pad"></div></section>
+  <section id="c1"><h2>C1. Physics template removes the artifact best</h2>
+    <p class="msg"><code>C1_aim2_artifact_removal_F1.png</code>: spike-detection F1 vs SNR; at SNR 25 physics 0.90, SALPA 0.33 (simulated).</p>
+    <div class="print"><img src="C1_aim2_artifact_removal_F1.png" alt="F1 score versus signal to noise ratio for six artifact removal methods"></div></section>
+  <section id="c2"><h2>C2. Blind test on real recordings</h2>
+    <p class="msg"><code>C2_mena_predicted_vs_measured.png</code>: pre-registered prediction vs Mena et al. data; FAIL, falloff much steeper.</p>
+    <div class="print"><img src="C2_mena_predicted_vs_measured.png" alt="Measured artifact ratio versus distance compared with the predicted band"></div></section>
+  <section id="c3"><h2>C3. Magnetic artifact is not smaller</h2>
+    <p class="msg"><code>C3_magnetic_vs_electric_artifact.png</code>: artifact ÷ signal, electric 1,084× vs magnetic 4,521× (2,454× horizontal feed).</p>
+    <div class="print"><img src="C3_magnetic_vs_electric_artifact.png" alt="Bar chart of electric versus magnetic artifact ratios"></div></section>
+  <section id="c4"><h2>C4. NV sensing: cleaner but too noisy today</h2>
+    <p class="msg"><code>C4_nv_feasibility.png</code>: NV direction cuts the ratio to ≈3.4, but needs ~215,000 stimuli at 15 pT/√Hz.</p>
+    <div class="print"><img src="C4_nv_feasibility.png" alt="Two bar charts of artifact ratio and stimuli needed for electrode and NV sensors"></div></section>
   <section id="b1"><h2>B1. Point source works near the pad, fails far away</h2>
     <p class="msg"><code>B1_voltage_vs_distance.png</code>: our model vs I/(2πσr); within ~1% at 1–5 pitches, 33% off at 100 pitches (top plate); 1/e at 2.75 and 10% at 9.8 pitches.</p>
     <div class="print"><img src="B1_voltage_vs_distance.png" alt="Voltage per microamp versus distance for the model and the point source, with percent error panel"></div></section>
