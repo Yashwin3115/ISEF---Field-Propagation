@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiteboard derivations</title>
+<style>
+/* VOICE: calm study sheet, like a teacher's worked-example handout
+   IDEA: a whiteboard: one derivation per board, picture first
+   PICTURE: the seven worked diagrams themselves
+   COLOUR and TYPE: white board, ink, one red accent for the boxed answers; Inter
+   LAYOUT: one column of boards, a row of jump links, 30-second line under each */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171a);--ink:light-dark(#14171c,#e9ebee);--mute:light-dark(#5b636e,#a3aab4);--line:light-dark(#e3e6ea,#2b2f35);--red:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--mute);max-width:68ch;margin:0}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--red);outline:none}
+section{border-top:1px solid var(--line);padding:28px 0}
+h2{font-size:22px;margin:0 0 6px}
+.quick{margin:0 0 14px;color:var(--mute)}
+.quick b{color:var(--red);font-weight:600}
+.board{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;overflow-x:auto}
+.board img{display:block;width:100%;min-width:640px;height:auto}
+.tip{font-size:14px;color:var(--mute);margin:10px 0 0}
+html{scroll-padding-top:16px}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Seven whiteboard derivations, drawn out</h1>
+  <p class="lead">Each board has the picture to draw, the steps, the boxed answer and what our model found. Practise until you can redraw each one in under 2 minutes without notes. On a phone, scroll each board sideways.</p>
+  <nav class="scroll" aria-label="Derivations">
+    <a href="#d1">1 Point source</a><a href="#d2">2 Disk pad</a><a href="#d3">3 Activating function</a><a href="#d4">4 2h/π</a><a href="#d5">5 Ampère</a><a href="#d6">6 NV null</a><a href="#d7">7 Averaging</a>
+  </nav>
+
+  <section id="d1"><h2>1. Point source on the chip</h2>
+    <p class="quick">30-second version: current fills a half-sphere → J = I/2πr² → E = J/σ → integrate → <b>φ = I/(2πσr)</b></p>
+    <div class="board"><img src="1_point_source.png" alt="Point source derivation: half-sphere current spreading, steps to phi = I over 2 pi sigma r, and our point-source error vs distance for three return paths"></div>
+    <p class="tip">Where it breaks: near the pad (the pad has a size) and far away (the current must return somewhere).</p></section>
+
+  <section id="d2"><h2>2. The real pad is a disk</h2>
+    <p class="quick">30-second version: add up rings of current → <b>φ = (I/πσa²)(√(a²+z²) − z)</b>, finite on the pad, point source again far away</p>
+    <div class="board"><img src="2_disk.png" alt="Disk electrode derivation: rings of radius s, the disk formula, and plots showing the point source is 3.4 times too big at 1 micrometre"></div></section>
+
+  <section id="d3"><h2>3. Activating function</h2>
+    <p class="quick">30-second version: the axon feels the curvature of φ → differentiate twice → <b>−I/(2πσh³)</b> under the pad</p>
+    <div class="board"><img src="3_activating_function.png" alt="Activating function derivation: axon at height h, second derivative of the point-source potential, depolarizing centre and hyperpolarizing sides"></div></section>
+
+  <section id="d4"><h2>4. Decay length 2h/π</h2>
+    <p class="quick">30-second version: insulating floor + grounded top → cos(kz) with cos(kh) = 0 → slowest k = π/2h → <b>λ = 2h/π</b></p>
+    <div class="board"><img src="4_two_h_over_pi.png" alt="Fluid layer with insulating floor and grounded top, cosine modes, and the collapse of all heights onto one curve"></div></section>
+
+  <section id="d5"><h2>5. Magnetic field below the chip</h2>
+    <p class="quick">30-second version: Ampère loop below the chip, only the wire crosses it → <b>B = μ₀I/(2πρ)</b> → no cancellation → H4 not supported</p>
+    <div class="board"><img src="5_ampere.png" alt="Feed wire through the chip with an Ampère loop below it, giving B = mu0 I over 2 pi rho; magnetic ratio 4521 vs electric 1084"></div>
+    <p class="tip">Be honest: the "return position doesn't matter" part is shown numerically (&lt;0.5%), not proved on the board.</p></section>
+
+  <section id="d6"><h2>6. NV direction null</h2>
+    <p class="quick">30-second version: sensor reads B along its axis → point it perpendicular to the stimulus → leak = |B|sinδ → calibrated <b>ratio ≈ 3.4</b> vs ≈1100 electric</p>
+    <div class="board"><img src="6_nv_null.png" alt="NV sensor axis perpendicular to the stimulus field, angle sweep, and ratio comparison at 20 micrometres"></div></section>
+
+  <section id="d7"><h2>7. Averaging</h2>
+    <p class="quick">30-second version: noise falls as 1/√N → <b>N = (5/SNR₁)²</b> → NV needs ~2×10⁵ trials today</p>
+    <div class="board"><img src="7_averaging.png" alt="Noisy single trial vs average of 400 trials, and trials needed for SNR 5 at three sensor sensitivities"></div></section>
+</div>
+</body>
+</html>
