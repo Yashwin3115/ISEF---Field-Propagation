@@ -44,10 +44,13 @@ Replace the placeholder text with:
 Replace the placeholder text with:
 
 ```
-• HD-MEAs stimulate and record on one chip (Ballini 2014; Ronchi 2019).
-• The artifact is usually blanked or learned from many pulses (SALPA, Wagenaar 2002).
-• The activating function (Rattay 1986) is the standard shortcut for predicting firing.
-• NV-diamond sensors can measure neural magnetic fields (Barry et al. 2016, PNAS).
+High-density microelectrode arrays (HD-MEAs) put thousands of tiny electrodes on one chip, so scientists can both stimulate neurons and record their responses. This is the basis of retinal implants, brain–computer interfaces and closed-loop brain stimulators.
+
+The problem is the stimulus artifact: each pulse creates a voltage on nearby electrodes that is far larger than a neuron's signal, hiding the response in the first few milliseconds. Today labs either throw that time away (blanking) or learn the artifact from many repeated pulses.
+
+To predict the voltage, most studies use a textbook point-source formula, and they predict which neurons fire with a shortcut called the activating function. Both ignore the real electrode size, the chip surface and where the current returns, so their accuracy on modern chips is unknown.
+
+Quantum sensors (NV centres in diamond) can now measure the tiny magnetic fields of firing neurons. That raises a new question: does a stimulus disturb a magnetic sensor less than it disturbs an electrode?
 ```
 
 ## Column 2 → Data
