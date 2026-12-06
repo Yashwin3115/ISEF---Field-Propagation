@@ -1,0 +1,15 @@
+{
+  "purpose": "visualization only (board figure), not a prediction",
+  "threshold_V": 0.1259765625,
+  "threshold_point_source_V": 0.03369140625,
+  "ratio": 3.739130434782609,
+  "factor": 1.2,
+  "amplitude_V": 0.15117187499999998,
+  "fired_at_500um": true,
+  "peak_current_uA": 10.851892518363261,
+  "R_sol_ohm": 26907.417191550154,
+  "unknowns": 3716610,
+  "n_comp": 1000,
+  "dt_ms": 0.001,
+  "runtime_s": 96
+}
