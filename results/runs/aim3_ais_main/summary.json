@@ -1,0 +1,181 @@
+{
+  "settings": {
+    "s_pad_um": 26.0,
+    "offsets_um": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      30.0
+    ],
+    "AIS_um": [
+      5.0,
+      45.0
+    ],
+    "compartments": [
+      500,
+      1000,
+      2000
+    ],
+    "dt_ms": [
+      0.001,
+      0.0005,
+      0.00025
+    ],
+    "bisection_iterations": 16,
+    "criterion": "aim3-criteria-v1 primary",
+    "quick": false
+  },
+  "headline": {
+    "AIS | full": {
+      "threshold_mV": [
+        104.736328125,
+        110.321044921875,
+        291.229248046875,
+        623.016357421875,
+        1088.3331298828125,
+        2458.55712890625
+      ],
+      "block_at_1p5x": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "AIS | point": {
+      "threshold_mV": [
+        25.2685546875,
+        131.4697265625,
+        352.203369140625,
+        689.7125244140625,
+        1159.332275390625,
+        2534.2254638671875
+      ],
+      "block_at_1p5x": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "plain | full": {
+      "threshold_mV": [
+        130.1422119140625,
+        137.1917724609375,
+        359.80224609375,
+        764.556884765625,
+        1331.72607421875,
+        NaN
+      ],
+      "block_at_1p5x": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "plain | point": {
+      "threshold_mV": [
+        32.6385498046875,
+        164.794921875,
+        434.417724609375,
+        845.6268310546875,
+        1418.2891845703125,
+        NaN
+      ],
+      "block_at_1p5x": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  "refinement_over_pad": {
+    "AIS | dx | full": {
+      "values_mV": [
+        104.736328125,
+        104.6905517578125,
+        104.6905517578125
+      ],
+      "observed_order": null,
+      "gci_rel": 0.00043725404459991256,
+      "monotone": false
+    },
+    "AIS | dx | point": {
+      "values_mV": [
+        25.2685546875,
+        21.1944580078125,
+        21.0113525390625
+      ],
+      "observed_order": 4.475733430966398,
+      "gci_rel": 0.0005126233499935922,
+      "monotone": true
+    },
+    "AIS | dx | ratio full/point": [
+      4.144927536231884,
+      4.939524838012959,
+      4.982570806100218
+    ],
+    "AIS | dt | full": {
+      "values_mV": [
+        104.736328125,
+        104.1412353515625,
+        103.7750244140625
+      ],
+      "observed_order": 0.7004397181410922,
+      "gci_rel": 0.0070577856197618,
+      "monotone": true
+    },
+    "AIS | dt | point": {
+      "values_mV": [
+        25.2685546875,
+        25.1312255859375,
+        25.0396728515625
+      ],
+      "observed_order": 0.5849625007211562,
+      "gci_rel": 0.009140767824497258,
+      "monotone": true
+    },
+    "AIS | dt | ratio full/point": [
+      4.144927536231884,
+      4.143897996357013,
+      4.144424131627057
+    ],
+    "plain | dx | full": {
+      "values_mV": [
+        130.1422119140625,
+        130.0048828125,
+        129.9591064453125
+      ],
+      "observed_order": 1.5849625007211563,
+      "gci_rel": 0.000220147939415287,
+      "monotone": true
+    },
+    "plain | dx | point": {
+      "values_mV": [
+        32.6385498046875,
+        28.6102294921875,
+        28.7017822265625
+      ],
+      "observed_order": null,
+      "gci_rel": 0.14035087719298245,
+      "monotone": false
+    },
+    "plain | dx | ratio full/point": [
+      3.9873772791023843,
+      4.544,
+      4.5279106858054226
+    ]
+  }
+}

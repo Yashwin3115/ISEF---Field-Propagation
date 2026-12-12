@@ -138,3 +138,51 @@ def threshold_search(axon, Phi, iu, dt_ms, cv, crit, phase_s=PHASE_S):
                          fire_until_ms=until)["fired"]
         block = ok & ~fired
     return th, block
+
+
+# ---------------------------------------------------------------- AIS axon (Dec 12, 2026)
+# Main Aim 3 axon from Dec 12 on (runs/aim3_ais_main.py). The functions above
+# are unchanged, so every earlier result (uniform 2 mm axon, the 4.1x) still
+# reproduces exactly.
+#   soma end (sealed) -> 0-5 um hillock (Na 8000) -> 5-45 um axon initial
+#   segment (Na 30000) -> axon (Na 8000), 1 mm, 1 um diameter, 37 C.
+# AIS position/length: Grubb & Burrone 2010 (Nature 465:1070); density ratio:
+# Mainen et al. 1995 (Neuron 15:1427), Mainen & Sejnowski 1996 (ModelDB 2488).
+AIS_LENGTH = 1 * mm
+AIS_START_UM, AIS_END_UM = 5.0, 45.0
+GNA_AIS = 30000.0
+
+
+def make_ais_axon(n_comp, dt_ms, ais_um=(AIS_START_UM, AIS_END_UM), length=AIS_LENGTH,
+                  gna_axon=GNA, gna_ais=GNA_AIS, settle_ms=20.0):
+    """Soma-ended axon with an AIS, settled to rest. Returns (axon, residual drift mV/ms)."""
+    from neuron import SegmentedMembrane, settle
+    dx = length / n_comp
+    s = (np.arange(n_comp) + 0.5) * dx
+    g = np.full(n_comp, gna_axon)
+    if ais_um is not None:
+        g[(s >= ais_um[0] * um) & (s < ais_um[1] * um)] = gna_ais
+    ax = Axon(n=n_comp, dx_cm=dx * 100, d_cm=D_AXON_CM, Ra_ohm_cm=RA, dt_ms=dt_ms,
+              membrane=SegmentedMembrane(g))
+    return ax, settle(ax, settle_ms)
+
+
+def ais_profiles(F, n_comp, s_pad_um, offsets_um, length=AIS_LENGTH, z0=Z0):
+    """Field along soma-ended axons (V per A) lying along +x, with the pad centre
+    s_pad_um from the soma end and offsets_um sideways: (solved, point), each (n, n_axons)."""
+    full, point = [], []
+    for y0 in offsets_um:
+        start = np.array([F["sx"] - s_pad_um * um, F["sy"] + y0 * um, z0])
+        pts, _ = straight_axon_points(start, np.array([1.0, 0.0]), length, n_comp, start=True)
+        full.append(F["field"](pts))
+        rr = np.sqrt((pts[:, 0] - F["sx"]) ** 2 + (pts[:, 1] - F["sy"]) ** 2 + pts[:, 2] ** 2)
+        point.append(1 / (2 * np.pi * F["sigma"] * rr))
+    return np.column_stack(full), np.column_stack(point)
+
+
+def ais_check_site(n_comp, s_pad_um, cv, length=AIS_LENGTH):
+    """v1 primary criterion for a soma-ended axon: check_distance_um down the
+    axon from the compartment nearest the pad."""
+    dx = length / n_comp
+    near = int(np.clip(np.floor(s_pad_um * um / dx), 0, n_comp - 1))
+    return [near + int(round(cv["check_distance_um"] * um / dx))]

@@ -39,3 +39,22 @@ MaxOne settings still provisional. Nothing here is measured.
 > (Bakkum et al. 2019, Adv Biosyst, doi 10.1002/adbi.201800308). That would let us measure the
 > electrode-to-AIS distance for each neuron and test our predicted thresholds against your stimulation data.
 > If any of those cultures were stained for ankyrin-G after recording, those images would help too.
+
+## Dec 11 evening: AIS axon is now the MAIN Aim 3 model (Yashwin's decision)
+Script `runs/aim3_ais_main.py`, helpers `make_ais_axon`, `ais_profiles`, `ais_check_site` added to
+`src/aim3_setup.py` (existing functions untouched, so the old 126 mV / 4.1x runs still reproduce).
+Pad under the middle of the AIS (26 um from the soma end, between compartments as in the 4.1x run).
+Output `results/runs/aim3_ais_main/summary.json`. No blocks at 1.5x threshold.
+
+Headline thresholds, solved field (mV), sideways 0 / 5 / 10 / 15 / 20 / 30 um:
+- AIS axon:   105 / 110 / 291 / 623 / 1088 / 2459
+- plain axon (same geometry, no AIS): 130 / 137 / 360 / 765 / 1332 / >3000
+
+Disk vs point ratio over the pad (compartments 2 -> 1 -> 0.5 um, converged):
+- AIS axon: 4.14 -> 4.94 -> 4.98, so about **5.0x** (dt refinement leaves it at 4.14 at 2 um: dt does not matter)
+- plain axon, same soma-ended geometry: 3.99 -> 4.54 -> 4.53 (about 4.5x)
+- old headline (plain 2 mm axon centred on the pad): 4.1x
+Converged over-pad threshold, AIS axon: 104.7 mV (dx GCI 0.04%); point formula: 21.0 mV.
+Why the ratio grows: the AIS lowers the point-source threshold more (28.7 -> 21.0 mV, -27%) than the
+solved-field one (130 -> 105 mV, -19%), because the point formula piles its field into the 1-2 um right
+above the pad, where the extra sodium channels are.
