@@ -1,5 +1,7 @@
 # NV feasibility: definitions, equations, assumptions (SIMULATED)
 
+> **Dec 26, 2026 correction:** some numbers below are out of date (axon field about 15 pT at 10 um, not 21 to 22; the 215,000 stimuli and the 3.4x vs 1,121x comparison do not hold). The original numbers are kept here as a record. Corrected numbers: `notes/QUANTUM_RECHECK.md`.
+
 Code: `src/nv_feasibility.py`, `runs/nv_feasibility.py` → `results/runs/nv_feasibility/nv_feasibility.json`.
 Earlier NV runs (`runs/nv_uses.py`, `nv_camera.py`, `nv_reference.py`, `nv_averaging.py`) use the same physics; where numbers differ, this note says why.
 

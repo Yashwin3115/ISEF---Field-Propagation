@@ -215,9 +215,13 @@ an angle to it, and the NV sensor axis n̂.
 
 **The catch:** see derivation 7.
 
+> **Dec 26, 2026 correction:** 3.4 is after calibration and ~1100 is raw, so they are not like for like; 3.4 becomes about 5 with the corrected axon field. The original numbers are kept here as a record. Corrected numbers: `notes/QUANTUM_RECHECK.md`.
+
 ---
 
 ## 7. Averaging: how many trials do you need?
+
+> **Dec 26, 2026 correction:** the 2x10^5 trials assumed a sensor nobody can build. The method below is still right. The original numbers are kept here as a record. Corrected numbers: `notes/QUANTUM_RECHECK.md`.
 
 **Steps:**
 1. Repeat a trial N times and average. The signal stays the same and the

@@ -1,5 +1,7 @@
 # Aim 4 (computational extension): when can NV-diamond magnetometry compete with electrodes? (draft for Yashwin)
 
+> **Dec 26, 2026 correction:** some numbers below are out of date (axon field about 15 pT at 10 um, not 21 to 22; the 215,000 stimuli and the 3.4x vs 1,121x comparison do not hold). The original numbers are kept here as a record. Corrected numbers: `notes/QUANTUM_RECHECK.md`.
+
 Paste or adapt. Aims 1-3, the activating-function work and the strength-duration analysis are unchanged. All results here are SIMULATED (definitions and equations: notes/NV_METHODS.md).
 
 **Aim 4.** Evaluate, with the same validated field model, whether NV-diamond vector magnetometry can distinguish a neuron's action potential from the stimulation artifact, and identify the conditions under which it can or cannot compete with electrical recording.

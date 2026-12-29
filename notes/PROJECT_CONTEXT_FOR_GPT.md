@@ -316,6 +316,8 @@ inconclusive / FAIL by the pre-registered rule.
 
 **Item 16, assumed vertical feed wire:**
 
+> **Dec 26, 2026 correction:** some numbers below are out of date (axon field about 15 pT at 10 um, not 21 to 22; the 215,000 stimuli and the 3.4x vs 1,121x comparison do not hold). This covers all the magnetic / NV numbers from here on. The original numbers are kept here as a record. Corrected numbers: `notes/QUANTUM_RECHECK.md`.
+
 | Signal | Value |
 |---|---|
 | Stimulus at threshold 126 mV | 9.33 µA |

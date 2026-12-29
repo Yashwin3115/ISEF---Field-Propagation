@@ -119,6 +119,8 @@ Replace the placeholder text with:
 • NV sensing: the direction trick cuts the artifact ratio from ~1,100 to ~3.4, but needs ~215,000 stimuli with today's sensors
 ```
 
+> **Dec 26, 2026 correction:** do not paste the NV line above; the ~1,100 to ~3.4 comparison and ~215,000 stimuli do not hold. The original numbers are kept here as a record. Corrected numbers: `notes/QUANTUM_RECHECK.md`.
+
 ## Extra slide
 Title: Extra Slide: More results. Insert 6 pictures in 2 rows of 3: B1_voltage_vs_distance.png, C2_mena_predicted_vs_measured.png, S1_github_tags.png (row 1); C3_magnetic_vs_electric_artifact.png, C4_nv_feasibility.png, S2_code_nv_uses.png (row 2). Or just paste BOARD_extra_slide.png as one full-slide picture.
 
