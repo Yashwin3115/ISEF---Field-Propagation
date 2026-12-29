@@ -1,0 +1,240 @@
+[
+ {
+  "name": "axon initial segment",
+  "pad_um": [
+   -34.980916676902645,
+   -46.406952155622044
+  ],
+  "threshold_mV": 85.99035839647436,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "axon initial segment"
+  ],
+  "check_path_um": 525.7358873382145,
+  "check_short": false,
+  "nodes": 3160,
+  "origin": {
+   "part": "axon initial segment",
+   "xy_um": [
+    -35.4940897792899,
+    -46.90696869270213
+   ],
+   "t_ms": 0.376,
+   "path_um": 26.0,
+   "distance_from_pad_um": 0.7164936638710226
+  },
+  "first_ms_by_part": {
+   "soma": 0.768,
+   "axon initial segment": 0.376,
+   "dendrite": 0.442,
+   "axon": 0.39
+  },
+  "soma_peak_mV": -15.118758201599121
+ },
+ {
+  "name": "soma",
+  "pad_um": [
+   0.0,
+   0.0
+  ],
+  "threshold_mV": 1970.8552733725426,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "soma"
+  ],
+  "check_path_um": 496.0885997130923,
+  "check_short": false,
+  "nodes": 3083,
+  "origin": {
+   "part": "axon initial segment",
+   "xy_um": [
+    -34.37829903320922,
+    -43.349761654058064
+   ],
+   "t_ms": 0.17,
+   "path_um": 22.0,
+   "distance_from_pad_um": 55.32693087349412
+  },
+  "first_ms_by_part": {
+   "soma": Infinity,
+   "axon initial segment": 0.17,
+   "dendrite": 0.218,
+   "axon": 0.184
+  },
+  "soma_peak_mV": -56.340335845947266
+ },
+ {
+  "name": "dendrite, 30 um from soma",
+  "pad_um": [
+   -3.4278325092776822,
+   33.742512360834766
+  ],
+  "threshold_mV": NaN,
+  "fires_at_1p5x": false,
+  "parts_within_5um": [
+   "dendrite"
+  ],
+  "check_path_um": 496.0885997130923,
+  "check_short": false,
+  "nodes": 2935
+ },
+ {
+  "name": "dendrite, 60 um from soma",
+  "pad_um": [
+   -20.74155454310063,
+   61.58178068858569
+  ],
+  "threshold_mV": NaN,
+  "fires_at_1p5x": false,
+  "parts_within_5um": [
+   "dendrite"
+  ],
+  "check_path_um": 496.0885997130923,
+  "check_short": false,
+  "nodes": 2786
+ },
+ {
+  "name": "dendrite, 100 um from soma",
+  "pad_um": [
+   -24.17754521780616,
+   101.64245478219384
+  ],
+  "threshold_mV": NaN,
+  "fires_at_1p5x": false,
+  "parts_within_5um": [
+   "dendrite"
+  ],
+  "check_path_um": 505.97102892146637,
+  "check_short": false,
+  "nodes": 2563
+ },
+ {
+  "name": "axon, 100 um along",
+  "pad_um": [
+   -62.054551775503136,
+   -109.90515713378056
+  ],
+  "threshold_mV": 119.73228214952849,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "dendrite",
+   "axon"
+  ],
+  "check_path_um": 594.9128917968329,
+  "check_short": false,
+  "nodes": 3250,
+  "origin": {
+   "part": "axon",
+   "xy_um": [
+    -62.054551775503136,
+    -109.90515713378056
+   ],
+   "t_ms": 0.384,
+   "path_um": 99.81538347679829,
+   "distance_from_pad_um": 0.0
+  },
+  "first_ms_by_part": {
+   "soma": 0.864,
+   "axon initial segment": 0.438,
+   "dendrite": 0.534,
+   "axon": 0.384
+  },
+  "soma_peak_mV": -15.203536033630371
+ },
+ {
+  "name": "axon, 200 um along",
+  "pad_um": [
+   -98.81494799822204,
+   -190.3242199733306
+  ],
+  "threshold_mV": 124.39391200924939,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "axon"
+  ],
+  "check_path_um": 700.8611462311444,
+  "check_short": false,
+  "nodes": 3298,
+  "origin": {
+   "part": "axon",
+   "xy_um": [
+    -98.81494799822204,
+    -190.3242199733306
+   ],
+   "t_ms": 0.37,
+   "path_um": 199.930043183652,
+   "distance_from_pad_um": 0.0
+  },
+  "first_ms_by_part": {
+   "soma": 1.082,
+   "axon initial segment": 0.626,
+   "dendrite": 0.728,
+   "axon": 0.37
+  },
+  "soma_peak_mV": -17.06362533569336
+ },
+ {
+  "name": "axon, 300 um along",
+  "pad_um": [
+   -177.37534098066152,
+   -199.48
+  ],
+  "threshold_mV": 130.89295732404594,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "axon"
+  ],
+  "check_path_um": 801.5164055093642,
+  "check_short": false,
+  "nodes": 3204,
+  "origin": {
+   "part": "axon",
+   "xy_um": [
+    -177.37534098066152,
+    -199.48
+   ],
+   "t_ms": 0.374,
+   "path_um": 299.13158171846925,
+   "distance_from_pad_um": 0.0
+  },
+  "first_ms_by_part": {
+   "soma": 1.296,
+   "axon initial segment": 0.8300000000000001,
+   "dendrite": 0.932,
+   "axon": 0.374
+  },
+  "soma_peak_mV": -17.56334114074707
+ },
+ {
+  "name": "axon, 400 um along",
+  "pad_um": [
+   -259.0479420538708,
+   -170.52886180920444
+  ],
+  "threshold_mV": 134.26872256767732,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "axon"
+  ],
+  "check_path_um": 901.4682536581579,
+  "check_short": false,
+  "nodes": 2684,
+  "origin": {
+   "part": "axon",
+   "xy_um": [
+    -258.78704291966983,
+    -170.75765236011006
+   ],
+   "t_ms": 0.37,
+   "path_um": 399.1207596299891,
+   "distance_from_pad_um": 0.3470064472175186
+  },
+  "first_ms_by_part": {
+   "soma": 1.46,
+   "axon initial segment": 0.994,
+   "dendrite": 1.096,
+   "axon": 0.37
+  },
+  "soma_peak_mV": -17.561260223388672
+ }
+]

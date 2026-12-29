@@ -1,0 +1,30 @@
+[
+ {
+  "name": "axon initial segment",
+  "neuron_mV": 85.85361726228578,
+  "segments": 3191,
+  "s": 17.72041630744934,
+  "ours_mV": 85.99035839647436
+ },
+ {
+  "name": "soma",
+  "neuron_mV": 1837.5689629400956,
+  "segments": 3359,
+  "s": 24.82232427597046,
+  "ours_mV": 1970.8552733725426
+ },
+ {
+  "name": "dendrite, 60 um from soma",
+  "neuron_mV": null,
+  "segments": 2859,
+  "s": 15.8947172164917,
+  "ours_mV": NaN
+ },
+ {
+  "name": "axon, 200 um along",
+  "neuron_mV": 122.6249028707894,
+  "segments": 3472,
+  "s": 19.957611083984375,
+  "ours_mV": 124.39391200924939
+ }
+]

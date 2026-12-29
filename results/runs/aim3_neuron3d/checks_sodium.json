@@ -1,0 +1,130 @@
+[
+ {
+  "name": "soma+dendrite sodium 400.0, Kv 200 | soma",
+  "pad_um": [
+   0.0,
+   0.0
+  ],
+  "threshold_mV": 2021.6841710313206,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "soma"
+  ],
+  "check_path_um": 496.0885997130923,
+  "check_short": false,
+  "nodes": 3083,
+  "origin": {
+   "part": "axon initial segment",
+   "xy_um": [
+    -33.31155703649675,
+    -41.830818763991346
+   ],
+   "t_ms": 0.166,
+   "path_um": 20.0,
+   "distance_from_pad_um": 53.474079988922355
+  },
+  "first_ms_by_part": {
+   "soma": 0.4,
+   "axon initial segment": 0.166,
+   "dendrite": 0.21,
+   "axon": 0.182
+  },
+  "soma_peak_mV": 29.9704532623291
+ },
+ {
+  "name": "soma+dendrite sodium 400.0, Kv 200 | dendrite, 60 um from soma",
+  "pad_um": [
+   -20.74155454310063,
+   61.58178068858569
+  ],
+  "threshold_mV": 315.09186268079696,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "dendrite"
+  ],
+  "check_path_um": 496.0885997130923,
+  "check_short": false,
+  "nodes": 2786,
+  "origin": {
+   "part": "dendrite",
+   "xy_um": [
+    -21.483270608316268,
+    60.35672939168373
+   ],
+   "t_ms": 0.37,
+   "path_um": 115.70954637809938,
+   "distance_from_pad_um": 1.4320940616594082
+  },
+  "first_ms_by_part": {
+   "soma": 1.328,
+   "axon initial segment": 1.374,
+   "dendrite": 0.37,
+   "axon": 1.3760000000000001
+  },
+  "soma_peak_mV": 45.442569732666016
+ },
+ {
+  "name": "soma+dendrite sodium 600.0, Kv 200 | soma",
+  "pad_um": [
+   0.0,
+   0.0
+  ],
+  "threshold_mV": 348.87632240907186,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "soma"
+  ],
+  "check_path_um": 496.0885997130923,
+  "check_short": false,
+  "nodes": 3083,
+  "origin": {
+   "part": "soma",
+   "xy_um": [
+    0.0,
+    0.0
+   ],
+   "t_ms": 0.53,
+   "path_um": 0.0,
+   "distance_from_pad_um": 0.0
+  },
+  "first_ms_by_part": {
+   "soma": 0.53,
+   "axon initial segment": 0.5640000000000001,
+   "dendrite": 0.532,
+   "axon": 0.5680000000000001
+  },
+  "soma_peak_mV": 47.39833068847656
+ },
+ {
+  "name": "soma+dendrite sodium 600.0, Kv 200 | dendrite, 60 um from soma",
+  "pad_um": [
+   -20.74155454310063,
+   61.58178068858569
+  ],
+  "threshold_mV": 199.24287555634805,
+  "fires_at_1p5x": true,
+  "parts_within_5um": [
+   "dendrite"
+  ],
+  "check_path_um": 496.0885997130923,
+  "check_short": false,
+  "nodes": 2786,
+  "origin": {
+   "part": "dendrite",
+   "xy_um": [
+    -21.483270608316268,
+    60.35672939168373
+   ],
+   "t_ms": 0.402,
+   "path_um": 115.70954637809938,
+   "distance_from_pad_um": 1.4320940616594082
+  },
+  "first_ms_by_part": {
+   "soma": 1.332,
+   "axon initial segment": 1.3880000000000001,
+   "dendrite": 0.402,
+   "axon": 1.3880000000000001
+  },
+  "soma_peak_mV": 49.307926177978516
+ }
+]
