@@ -1,0 +1,71 @@
+{
+  "label": "SIMULATED; committed results only; analysis added Dec 2026 on judge request",
+  "point_source": {
+    "n_points": 7,
+    "R2_linear": 0.9998197349693857,
+    "R2_log": 0.9998669524199276,
+    "max_rel_error": 0.008964926303805298
+  },
+  "layer_top_plate": {
+    "n_points": 220,
+    "R2_linear": 0.9999757475006458,
+    "R2_log": 0.9999987400123537,
+    "max_rel_error": 0.005779514500921068
+  },
+  "two_h_over_pi": {
+    "fluid_height_mm": 1.0,
+    "window_r_over_h": [
+      1.2,
+      3.6
+    ],
+    "n_points": 137,
+    "R2_exponential_fit": 0.9994506152150167,
+    "fitted_length_over_2h_pi": 1.172591739091202,
+    "exact_series_same_window_over_2h_pi": 1.1713089755765729,
+    "note": "the pure 2h/pi law is the far limit; in this finite window the exact series itself gives a length ~1.17 x 2h/pi, and the solver matches the exact series to 0.1%"
+  },
+  "aim3_by_offset": [
+    {
+      "offset_um": 0.0,
+      "threshold_solved_mV": 104.736328125,
+      "threshold_point_mV": 25.2685546875,
+      "ratio_solved_over_point": 4.144927536231884
+    },
+    {
+      "offset_um": 5.0,
+      "threshold_solved_mV": 110.321044921875,
+      "threshold_point_mV": 131.4697265625,
+      "ratio_solved_over_point": 0.8391364902506964
+    },
+    {
+      "offset_um": 10.0,
+      "threshold_solved_mV": 291.229248046875,
+      "threshold_point_mV": 352.203369140625,
+      "ratio_solved_over_point": 0.8268780868208994
+    },
+    {
+      "offset_um": 15.0,
+      "threshold_solved_mV": 623.016357421875,
+      "threshold_point_mV": 689.7125244140625,
+      "ratio_solved_over_point": 0.9032985995885047
+    },
+    {
+      "offset_um": 20.0,
+      "threshold_solved_mV": 1088.3331298828125,
+      "threshold_point_mV": 1159.332275390625,
+      "ratio_solved_over_point": 0.9387585880123194
+    },
+    {
+      "offset_um": 30.0,
+      "threshold_solved_mV": 2458.55712890625,
+      "threshold_point_mV": 2534.2254638671875,
+      "ratio_solved_over_point": 0.9701414353064431
+    }
+  ],
+  "aim3_over_pad_refined_ratio": [
+    4.144927536231884,
+    4.939524838012959,
+    4.982570806100218
+  ],
+  "aim3_note": "The ~5x gap is directly over the pad (offset 0), where the point formula blows up; 5-30 um to the side the shortcut is within ~5-20% and slightly ABOVE the solved threshold. Six offsets are too few for a meaningful test, so they are reported as a table."
+}
