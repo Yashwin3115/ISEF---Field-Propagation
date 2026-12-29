@@ -1,0 +1,50 @@
+{
+  "status": "theory vs simulation; not a measurement, not a blind prediction",
+  "settings": {
+    "pitch_um": 17.5,
+    "sigma_S_per_m": 1.5
+  },
+  "solver_vs_formula": [
+    {
+      "h_mm": 1.0,
+      "formula_ohm": 50653.742269366405,
+      "solver_ohm": 50554.46645735019,
+      "solver_over_formula_minus_1": -0.0019598909689295674,
+      "share_from_theory_beyond_profile": 0.0003322574349459512
+    },
+    {
+      "h_mm": 2.0,
+      "formula_ohm": 59022.13538944197,
+      "solver_ohm": 58914.79814272319,
+      "solver_over_formula_minus_1": -0.0018185930754714974,
+      "share_from_theory_beyond_profile": 0.007813768310094053
+    },
+    {
+      "h_mm": 3.5,
+      "formula_ohm": 65792.32761855019,
+      "solver_ohm": 65689.68809621921,
+      "solver_over_formula_minus_1": -0.0015600530646379118,
+      "share_from_theory_beyond_profile": 0.03156164348325678
+    },
+    {
+      "h_mm": 5.0,
+      "formula_ohm": 70111.0965370124,
+      "solver_ohm": 70111.18297082372,
+      "solver_over_formula_minus_1": 1.2328121450355667e-06,
+      "share_from_theory_beyond_profile": 0.05643975187910339
+    }
+  ],
+  "h_3.5_mm": {
+    "decay_length_um": 2228.1692032865344,
+    "one_neighbour_ohm": 6042.03262222686,
+    "same_sign_row_ohm": 65792.32761855019,
+    "alternating_row_ohm": -8384.152805800768,
+    "share_of_endless_row_by_neighbours_each_side": {
+      "16": 0.6128810245701545,
+      "50": 0.7974145237021252,
+      "110": 0.9044233643790403,
+      "220": 0.9684875943553841,
+      "1000": 0.9999621469158118
+    }
+  }
+}

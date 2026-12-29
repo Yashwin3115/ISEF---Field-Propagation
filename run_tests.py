@@ -82,6 +82,7 @@ QUICK = [
     ("NV artifact reference (NV 2)",  ["tests/test_nv_reference.py"]),
     ("NV averaging (NV 5)",           ["tests/test_nv_averaging.py"]),
     ("NV feasibility (Aim 4 ext.)",   ["tests/test_nv_feasibility.py"]),
+    ("Row formula + image flip",      ["tests/test_layer_theory.py"]),
 ]
 SLOW = [
     ("Step 7 point source (x1)",     ["tests/step7_point_source_cube.py"]),
