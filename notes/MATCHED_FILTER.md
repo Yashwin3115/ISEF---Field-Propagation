@@ -10,6 +10,9 @@ Status: EXPLORATORY. Done after the Dec 5 results; changes no earlier number, ve
 4. Our addition: when every repeat has a spike, there is no spike-free average. Scale up the spike-free artifact from a lower current (fields are proportional to current).
 
 ## Real recordings (Mena et al. 2017, public; cell 18, 51 repeats at each of 29 currents)
+
+> **Dec 30, 2026 correction:** this cell can be read just as well with no artifact removal at all, so this section shows the spike detector works on real spikes, not that artifact removal works. Details: `notes/SPIKE_RECOVERY_BENCH.md`.
+
 - Fraction of repeats with a spike equals the authors' own algorithm at all 29 currents. This compares two algorithms on the same data; there is no independent record of the true spikes.
 - Independent check: electrode 403 was never used to decide. The recovered spike there matches the cell's known shape, r = 0.96 to 0.99 at the 5 currents where some repeats fire and some do not (shuffled labels: p < 0.001 each), and 0.97 to 0.99 at the 6 highest currents (step 4). Its size is 0.69 to 0.91 of the known shape.
 - The recipe alone (steps 1-3) reports 0% at the 6 highest currents, where 90 to 100% of repeats fire. Step 4 fixes that.

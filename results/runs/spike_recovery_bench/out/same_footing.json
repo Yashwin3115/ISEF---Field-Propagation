@@ -1,0 +1,22 @@
+{
+ "retina level 17": [
+  0.46,
+  0.85,
+  2.22
+ ],
+ "retina level 21": [
+  0.37,
+  0.62,
+  1.3
+ ],
+ "retina, same artifact and electrodes as brain test": [
+  0.5,
+  1.04,
+  2.41
+ ],
+ "brain": [
+  0.18,
+  0.3,
+  0.45
+ ]
+}

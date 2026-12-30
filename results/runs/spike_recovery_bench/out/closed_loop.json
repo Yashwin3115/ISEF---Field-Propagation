@@ -1,0 +1,368 @@
+{
+ "cell18 0.2": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   -0.05,
+   0.0
+  ],
+  "report_time_ms": [
+   0.45,
+   0.5
+  ]
+ },
+ "cell18 0.3": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   -0.05,
+   0.0
+  ],
+  "report_time_ms": [
+   0.45,
+   0.5
+  ]
+ },
+ "cell18 0.4": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   -0.05,
+   0.0
+  ],
+  "report_time_ms": [
+   0.45,
+   0.5
+  ]
+ },
+ "cell18 0.5": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   -0.05,
+   0.0
+  ],
+  "report_time_ms": [
+   0.45,
+   0.5
+  ]
+ },
+ "cell18 0.6": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.0,
+   0.05
+  ],
+  "report_time_ms": [
+   0.5,
+   0.55
+  ]
+ },
+ "cell18 0.7": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.2,
+   0.25
+  ],
+  "report_time_ms": [
+   0.7,
+   0.75
+  ]
+ },
+ "cell18 0.8": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.3,
+   0.35
+  ],
+  "report_time_ms": [
+   0.8,
+   0.85
+  ]
+ },
+ "cell18 0.9": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.4,
+   0.45
+  ],
+  "report_time_ms": [
+   0.9,
+   0.95
+  ]
+ },
+ "cell18 0.95": {
+  "F1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.45,
+   0.5
+  ],
+  "report_time_ms": [
+   0.95,
+   1.0
+  ]
+ },
+ "onstim to1.01 0.2": {
+  "F1": 0.9979,
+  "precision": 0.9958,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   -0.02,
+   0.05
+  ],
+  "report_time_ms": [
+   0.8,
+   1.0
+  ]
+ },
+ "onstim to1.01 0.3": {
+  "F1": 0.9984,
+  "precision": 0.9967,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.0,
+   0.06
+  ],
+  "report_time_ms": [
+   0.8,
+   1.05
+  ]
+ },
+ "onstim to1.01 0.4": {
+  "F1": 0.9988,
+  "precision": 0.9977,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.01,
+   0.08
+  ],
+  "report_time_ms": [
+   0.85,
+   1.05
+  ]
+ },
+ "onstim to1.01 0.5": {
+  "F1": 0.9993,
+  "precision": 0.9986,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.04,
+   0.1
+  ],
+  "report_time_ms": [
+   0.85,
+   1.05
+  ]
+ },
+ "onstim to1.01 0.6": {
+  "F1": 0.9995,
+  "precision": 0.9991,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.06,
+   0.24
+  ],
+  "report_time_ms": [
+   0.9,
+   1.2
+  ]
+ },
+ "onstim to1.01 0.7": {
+  "F1": 0.9995,
+  "precision": 0.9991,
+  "recall": 1.0,
+  "delay_after_trough_ms": [
+   0.22,
+   0.32
+  ],
+  "report_time_ms": [
+   1.0,
+   1.25
+  ]
+ },
+ "onstim to1.01 0.8": {
+  "F1": 0.9993,
+  "precision": 0.9991,
+  "recall": 0.9995,
+  "delay_after_trough_ms": [
+   0.32,
+   0.4
+  ],
+  "report_time_ms": [
+   1.15,
+   1.35
+  ]
+ },
+ "onstim to1.01 0.9": {
+  "F1": 0.9995,
+  "precision": 0.9995,
+  "recall": 0.9995,
+  "delay_after_trough_ms": [
+   0.42,
+   0.5
+  ],
+  "report_time_ms": [
+   1.25,
+   1.45
+  ]
+ },
+ "onstim to1.01 0.95": {
+  "F1": 0.9995,
+  "precision": 0.9995,
+  "recall": 0.9995,
+  "delay_after_trough_ms": [
+   0.52,
+   0.59
+  ],
+  "report_time_ms": [
+   1.35,
+   1.55
+  ]
+ },
+ "onstim to1.51 0.2": {
+  "F1": 0.8415,
+  "precision": 0.8477,
+  "recall": 0.8355,
+  "delay_after_trough_ms": [
+   -0.03,
+   0.05
+  ],
+  "report_time_ms": [
+   0.65,
+   1.0
+  ]
+ },
+ "onstim to1.51 0.3": {
+  "F1": 0.8181,
+  "precision": 0.8249,
+  "recall": 0.8115,
+  "delay_after_trough_ms": [
+   -0.01,
+   0.07
+  ],
+  "report_time_ms": [
+   0.7,
+   1.04
+  ]
+ },
+ "onstim to1.51 0.4": {
+  "F1": 0.806,
+  "precision": 0.8129,
+  "recall": 0.7992,
+  "delay_after_trough_ms": [
+   -0.0,
+   0.08
+  ],
+  "report_time_ms": [
+   0.75,
+   1.05
+  ]
+ },
+ "onstim to1.51 0.5": {
+  "F1": 0.7715,
+  "precision": 0.7786,
+  "recall": 0.7645,
+  "delay_after_trough_ms": [
+   0.02,
+   0.11
+  ],
+  "report_time_ms": [
+   0.75,
+   1.05
+  ]
+ },
+ "onstim to1.51 0.6": {
+  "F1": 0.7816,
+  "precision": 0.7899,
+  "recall": 0.7736,
+  "delay_after_trough_ms": [
+   0.05,
+   0.24
+  ],
+  "report_time_ms": [
+   0.8,
+   1.15
+  ]
+ },
+ "onstim to1.51 0.7": {
+  "F1": 0.7828,
+  "precision": 0.7916,
+  "recall": 0.7743,
+  "delay_after_trough_ms": [
+   0.18,
+   0.32
+  ],
+  "report_time_ms": [
+   0.9,
+   1.25
+  ]
+ },
+ "onstim to1.51 0.8": {
+  "F1": 0.8227,
+  "precision": 0.8321,
+  "recall": 0.8134,
+  "delay_after_trough_ms": [
+   0.3,
+   0.39
+  ],
+  "report_time_ms": [
+   1.0,
+   1.35
+  ]
+ },
+ "onstim to1.51 0.9": {
+  "F1": 0.8425,
+  "precision": 0.8532,
+  "recall": 0.8321,
+  "delay_after_trough_ms": [
+   0.4,
+   0.49
+  ],
+  "report_time_ms": [
+   1.1,
+   1.45
+  ]
+ },
+ "onstim to1.51 0.95": {
+  "F1": 0.8748,
+  "precision": 0.8861,
+  "recall": 0.8638,
+  "delay_after_trough_ms": [
+   0.49,
+   0.58
+  ],
+  "report_time_ms": [
+   1.15,
+   1.55
+  ]
+ },
+ "us_one_cell": [
+  9.6,
+  36.7,
+  62.1
+ ],
+ "us_24_cells": [
+  127.4,
+  198.8,
+  258.1
+ ],
+ "us_one_new_sample_one_cell_incl_python_call": [
+  0.7,
+  0.8,
+  16.5
+ ]
+}

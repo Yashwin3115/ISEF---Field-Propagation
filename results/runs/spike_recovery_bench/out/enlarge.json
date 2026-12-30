@@ -1,0 +1,65 @@
+[
+ {
+  "gain": 1,
+  "median_ratio": 0.9,
+  "scaled": 1.0,
+  "unscaled": 0.999,
+  "better": 4,
+  "worse": 1,
+  "p": 0.22491588401596185
+ },
+ {
+  "gain": 2,
+  "median_ratio": 1.9,
+  "scaled": 0.996,
+  "unscaled": 0.983,
+  "better": 8,
+  "worse": 4,
+  "p": 0.1823383541807685
+ },
+ {
+  "gain": 3,
+  "median_ratio": 2.8,
+  "scaled": 0.977,
+  "unscaled": 0.946,
+  "better": 12,
+  "worse": 9,
+  "p": 0.06295144588265443
+ },
+ {
+  "gain": 5,
+  "median_ratio": 4.7,
+  "scaled": 0.913,
+  "unscaled": 0.842,
+  "better": 18,
+  "worse": 6,
+  "p": 0.0025163888931274414
+ },
+ {
+  "gain": 10,
+  "median_ratio": 9.3,
+  "scaled": 0.792,
+  "unscaled": 0.652,
+  "better": 21,
+  "worse": 3,
+  "p": 2.014636993408203e-05
+ },
+ {
+  "gain": 20,
+  "median_ratio": 18.6,
+  "scaled": 0.675,
+  "unscaled": 0.511,
+  "better": 24,
+  "worse": 0,
+  "p": 1.1920928955078125e-07
+ },
+ {
+  "gain": 50,
+  "median_ratio": 46.6,
+  "scaled": 0.595,
+  "unscaled": 0.434,
+  "better": 23,
+  "worse": 1,
+  "p": 2.384185791015625e-07
+ }
+]

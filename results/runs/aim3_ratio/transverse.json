@@ -1,0 +1,373 @@
+[
+ {
+  "tag": "main",
+  "mode": "cable",
+  "mV": {
+   "metal": 99.65,
+   "uniform": 79.01,
+   "point": 21.01,
+   "coating": 86.12,
+   "point, coating current": 22.2
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "uniform": 0.0,
+   "point": 0.0,
+   "coating": 0.0,
+   "point, coating current": 0.0
+  },
+  "metal": 4.7430079034034245,
+  "uniform": 3.760588084552305,
+  "coating": 3.878702253303272
+ },
+ {
+  "tag": "main",
+  "mode": "uniform",
+  "mV": {
+   "metal": 93.44,
+   "uniform": 72.65,
+   "point": 14.11,
+   "coating": 79.3,
+   "point, coating current": 14.83
+  },
+  "side_mV": {
+   "metal": 20.2,
+   "uniform": 27.2,
+   "point": 104.0,
+   "coating": 18.0,
+   "point, coating current": 102.7
+  },
+  "metal": 6.619941543888402,
+  "uniform": 5.1469416231722445,
+  "coating": 5.3471690972134995
+ },
+ {
+  "tag": "main",
+  "mode": "full",
+  "mV": {
+   "metal": 92.37,
+   "uniform": 71.74,
+   "point": 12.35,
+   "coating": 78.3,
+   "point, coating current": 12.9
+  },
+  "side_mV": {
+   "metal": 20.1,
+   "uniform": 27.6,
+   "point": 152.5,
+   "coating": 18.0,
+   "point, coating current": 149.7
+  },
+  "metal": 7.479347317375272,
+  "uniform": 5.808576193555441,
+  "coating": 6.070639421671023
+ },
+ {
+  "tag": "angles",
+  "mode": "full",
+  "K": 8,
+  "mV": {
+   "metal": 92.37,
+   "point": 12.35
+  },
+  "side_mV": {
+   "metal": 20.1,
+   "point": 146.0
+  },
+  "metal": 7.479347317375272
+ },
+ {
+  "tag": "angles",
+  "mode": "full",
+  "K": 32,
+  "mV": {
+   "metal": 92.37,
+   "point": 12.35
+  },
+  "side_mV": {
+   "metal": 20.1,
+   "point": 152.8
+  },
+  "metal": 7.479347317375272
+ },
+ {
+  "tag": "dt",
+  "mode": "full",
+  "dt": 0.0005,
+  "mV": {
+   "metal": 91.66,
+   "point": 11.9
+  },
+  "side_mV": {
+   "metal": 20.3,
+   "point": 149.6
+  },
+  "metal": 7.701321290089534
+ },
+ {
+  "tag": "dt",
+  "mode": "cable",
+  "dt": 0.0005,
+  "mV": {
+   "metal": 99.12,
+   "point": 20.75
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 4.776932392770983
+ },
+ {
+  "tag": "height",
+  "mode": "cable",
+  "z": 2.0,
+  "mV": {
+   "metal": 119.24,
+   "point": 42.71
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 2.7918125133091993
+ },
+ {
+  "tag": "height",
+  "mode": "full",
+  "z": 2.0,
+  "mV": {
+   "metal": 110.84,
+   "point": 32.31
+  },
+  "side_mV": {
+   "metal": 22.2,
+   "point": 74.0
+  },
+  "metal": 3.4311655405405403
+ },
+ {
+  "tag": "height",
+  "mode": "cable",
+  "z": 5.0,
+  "mV": {
+   "metal": 200.88,
+   "point": 128.34
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 1.565203287197232
+ },
+ {
+  "tag": "height",
+  "mode": "full",
+  "z": 5.0,
+  "mV": {
+   "metal": 187.0,
+   "point": 113.15
+  },
+  "side_mV": {
+   "metal": 24.0,
+   "point": 36.8
+  },
+  "metal": 1.6526442307692308
+ },
+ {
+  "tag": "side",
+  "mode": "cable",
+  "y": 2.0,
+  "mV": {
+   "metal": 100.01,
+   "point": 48.29
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 2.0708274482109226
+ },
+ {
+  "tag": "side",
+  "mode": "full",
+  "y": 2.0,
+  "mV": {
+   "metal": 92.19,
+   "point": 37.54
+  },
+  "side_mV": {
+   "metal": 20.9,
+   "point": 66.8
+  },
+  "metal": 2.455600472383721
+ },
+ {
+  "tag": "side",
+  "mode": "cable",
+  "y": 5.0,
+  "mV": {
+   "metal": 106.4,
+   "point": 131.67
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 0.8080944350758853
+ },
+ {
+  "tag": "side",
+  "mode": "full",
+  "y": 5.0,
+  "mV": {
+   "metal": 93.44,
+   "point": 116.35
+  },
+  "side_mV": {
+   "metal": 29.0,
+   "point": 35.4
+  },
+  "metal": 0.8030534351145038
+ },
+ {
+  "tag": "side",
+  "mode": "cable",
+  "y": 10.0,
+  "mV": {
+   "metal": 293.28,
+   "point": 352.37
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 0.8323076923076922
+ },
+ {
+  "tag": "side",
+  "mode": "full",
+  "y": 10.0,
+  "mV": {
+   "metal": 267.58,
+   "point": 326.89
+  },
+  "side_mV": {
+   "metal": 27.9,
+   "point": 25.3
+  },
+  "metal": 0.8185737976782752
+ },
+ {
+  "tag": "diameter",
+  "mode": "cable",
+  "d": 0.2,
+  "mV": {
+   "metal": 119.46,
+   "point": 12.64
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 9.453802738549575
+ },
+ {
+  "tag": "diameter",
+  "mode": "full",
+  "d": 0.2,
+  "mV": {
+   "metal": 118.79,
+   "point": 11.33
+  },
+  "side_mV": {
+   "metal": 5.3,
+   "point": 48.6
+  },
+  "metal": 10.485218380035375
+ },
+ {
+  "tag": "diameter",
+  "mode": "cable",
+  "d": 0.5,
+  "mV": {
+   "metal": 103.92,
+   "point": 15.77
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 6.591439923176468
+ },
+ {
+  "tag": "diameter",
+  "mode": "full",
+  "d": 0.5,
+  "mV": {
+   "metal": 101.25,
+   "point": 11.69
+  },
+  "side_mV": {
+   "metal": 11.2,
+   "point": 97.7
+  },
+  "metal": 8.65993258614719
+ },
+ {
+  "tag": "diameter",
+  "mode": "cable",
+  "d": 1.5,
+  "mV": {
+   "metal": 100.01,
+   "point": 26.26
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 3.807933617990913
+ },
+ {
+  "tag": "diameter",
+  "mode": "full",
+  "d": 1.5,
+  "mV": {
+   "metal": 87.54,
+   "point": 13.14
+  },
+  "side_mV": {
+   "metal": 28.2,
+   "point": 194.2
+  },
+  "metal": 6.663604570170713
+ },
+ {
+  "tag": "plain",
+  "mode": "cable",
+  "plain": true,
+  "mV": {
+   "metal": 123.68,
+   "point": 28.68
+  },
+  "side_mV": {
+   "metal": 0.0,
+   "point": 0.0
+  },
+  "metal": 4.311660667518517
+ },
+ {
+  "tag": "plain",
+  "mode": "full",
+  "plain": true,
+  "mV": {
+   "metal": 116.13,
+   "point": 22.46
+  },
+  "side_mV": {
+   "metal": 25.3,
+   "point": 277.4
+  },
+  "metal": 5.169689754150795
+ }
+]

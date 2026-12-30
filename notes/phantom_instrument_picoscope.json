@@ -1,0 +1,39 @@
+{
+  "_comment": "Instrument block for the phantom setup file. Replaces the AD3 block (Dec 30, 2026). Values from the Pico 2000 Series data sheet; measured values go in the 'measured' fields at session 1.",
+  "scope": {
+    "model": "PicoScope 2204A",
+    "adc_bits": 8,
+    "channel_A": {"signal": "INA128 preamp output", "coupling": "AC", "range_v": 0.05, "note": "2204A has no analog offset; AC coupling removes the electrode DC offset x101. Go to 0.1 or 0.2 V near the disk if it clips."},
+    "channel_B": {"signal": "electrode side of the series resistor (direct, no preamp)", "coupling": "DC", "range_v": 2.0},
+    "input_impedance_ohm": 1.0e6,
+    "dc_accuracy": "3% of full scale + 200 uV (removed by the resistor-network calibration)",
+    "noise_vrms_50mV_range": 150e-6,
+    "lsb_input_referred_v": 3.87e-6,
+    "block_buffer_samples_shared": 8000,
+    "capture": {"sample_interval_s": 1e-6, "samples_per_channel": 4000, "pretrigger_s": 0.5e-3, "trigger": "channel B rising edge", "traces_per_point": 100},
+    "ac_coupling_corner_hz": {"datasheet": null, "measured": null, "note": "not in the data sheet; check with the resistor network (pulse droop)"}
+  },
+  "generator": {
+    "model": "PicoScope 2204A built-in AWG",
+    "range_v": 2.0,
+    "output_impedance_ohm": 600,
+    "dc_accuracy_fraction_fs": 0.01,
+    "bandwidth_hz": 100000,
+    "waveform": "biphasic, 200 us per phase, cathodic first, arbitrary-waveform mode",
+    "open_circuit_voltage_v": {"measured": null, "method": "electrode disconnected, read channel B, convert with picoscope_io.generator_voltage_from_open_circuit"}
+  },
+  "series_resistor": {
+    "normal_ohm": 47000, "normal_current_a": 4.2e-5,
+    "high_step_ohm": 18000, "high_step_current_a": 1.07e-4,
+    "note": "current is computed from channel B: I = (V_gen - V_B)/(R_series + 600), not assumed"
+  },
+  "preamp": {"chip": "INA128", "rg_ohm": 499, "gain_nominal": 101.2, "gain_measured": null, "supply": "two 9 V batteries, floating", "coupling": "DC"},
+  "impedance_method": {
+    "replaces": "AD3 impedance analyzer",
+    "circuit": "generator -> electrode -> 1 kOhm 0.1% reference resistor -> ground; channel A at generator side of the electrode, channel B between electrode and resistor",
+    "frequencies_hz": [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000],
+    "amplitude_v": 0.05,
+    "analysis": "picoscope_io.impedance_sweep (sine least-squares fit on both channels)"
+  },
+  "power": "USB from a laptop on battery; no wall power near the saline"
+}

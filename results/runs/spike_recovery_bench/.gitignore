@@ -1,0 +1,5 @@
+*.npy
+!out/*.npy
+*.mat
+inj/
+*.log

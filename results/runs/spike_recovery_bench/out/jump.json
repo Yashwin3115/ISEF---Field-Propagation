@@ -1,0 +1,229 @@
+{
+ "near, same hardware range": [
+  {
+   "jump": "1.0-1.25x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 1,
+   "shapes_worse": 0,
+   "p": 0.31731050786291415
+  },
+  {
+   "jump": "1.25-1.5x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 0,
+   "shapes_worse": 1,
+   "p": 0.31731050786291415
+  },
+  {
+   "jump": "1.5-2x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 1,
+   "shapes_worse": 1,
+   "p": 0.6547208460185769
+  },
+  {
+   "jump": "2-2.5x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 2,
+   "shapes_worse": 2,
+   "p": 0.7150006546880893
+  },
+  {
+   "jump": "2.5-3.5x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 4,
+   "shapes_worse": 2,
+   "p": 0.6001794871405538
+  },
+  {
+   "jump": "3.5-6x",
+   "scaled": 1.0,
+   "unscaled": 0.999,
+   "shapes_better": 2,
+   "shapes_worse": 1,
+   "p": 0.28504940740261275
+  }
+ ],
+ "near, across the 1.1 uA range change": [
+  {
+   "jump": "1.0-1.25x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 0,
+   "shapes_worse": 0,
+   "p": 1.0
+  },
+  {
+   "jump": "1.25-1.5x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 1,
+   "shapes_worse": 1,
+   "p": 0.6547208460185769
+  },
+  {
+   "jump": "1.5-2x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 2,
+   "shapes_worse": 1,
+   "p": 0.28504940740261275
+  },
+  {
+   "jump": "2-2.5x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 1,
+   "shapes_worse": 2,
+   "p": 0.5929800980174267
+  },
+  {
+   "jump": "2.5-3.5x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 4,
+   "shapes_worse": 2,
+   "p": 0.463071015014588
+  },
+  {
+   "jump": "3.5-6x",
+   "scaled": 0.999,
+   "unscaled": 1.0,
+   "shapes_better": 3,
+   "shapes_worse": 5,
+   "p": 0.20757844233562428
+  }
+ ],
+ "onstim, same hardware range": [
+  {
+   "jump": "1.0-1.25x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 0,
+   "shapes_worse": 2,
+   "p": 0.17971249487899976
+  },
+  {
+   "jump": "1.25-1.5x",
+   "scaled": 0.997,
+   "unscaled": 1.0,
+   "shapes_better": 0,
+   "shapes_worse": 7,
+   "p": 0.017960477526078766
+  },
+  {
+   "jump": "1.5-2x",
+   "scaled": 1.0,
+   "unscaled": 1.0,
+   "shapes_better": 1,
+   "shapes_worse": 0,
+   "p": 0.31731050786291415
+  },
+  {
+   "jump": "2-2.5x",
+   "scaled": 1.0,
+   "unscaled": 0.999,
+   "shapes_better": 2,
+   "shapes_worse": 1,
+   "p": 0.5929800980174267
+  },
+  {
+   "jump": "2.5-3.5x",
+   "scaled": 1.0,
+   "unscaled": 0.993,
+   "shapes_better": 2,
+   "shapes_worse": 1,
+   "p": 0.28504940740261275
+  },
+  {
+   "jump": "3.5-6x",
+   "scaled": 0.998,
+   "unscaled": 0.989,
+   "shapes_better": 3,
+   "shapes_worse": 1,
+   "p": 0.14412703481601533
+  }
+ ],
+ "onstim, across the 1.1 uA range change": [
+  {
+   "jump": "1.0-1.25x",
+   "scaled": 0.744,
+   "unscaled": 0.75,
+   "shapes_better": 1,
+   "shapes_worse": 3,
+   "p": 0.14412703481601533
+  },
+  {
+   "jump": "1.25-1.5x",
+   "scaled": 0.725,
+   "unscaled": 0.727,
+   "shapes_better": 5,
+   "shapes_worse": 3,
+   "p": 0.779434528427275
+  },
+  {
+   "jump": "1.5-2x",
+   "scaled": 0.722,
+   "unscaled": 0.721,
+   "shapes_better": 6,
+   "shapes_worse": 3,
+   "p": 0.7670968684102772
+  },
+  {
+   "jump": "2-2.5x",
+   "scaled": 0.706,
+   "unscaled": 0.707,
+   "shapes_better": 6,
+   "shapes_worse": 3,
+   "p": 0.9527650219907529
+  },
+  {
+   "jump": "2.5-3.5x",
+   "scaled": 0.697,
+   "unscaled": 0.707,
+   "shapes_better": 5,
+   "shapes_worse": 6,
+   "p": 0.7221076526150257
+  },
+  {
+   "jump": "3.5-6x",
+   "scaled": 0.703,
+   "unscaled": 0.715,
+   "shapes_better": 4,
+   "shapes_worse": 7,
+   "p": 0.47690655496758394
+  }
+ ],
+ "real cell 18, across the range change": [
+  {
+   "jump": "1.25-2x",
+   "scaled": 1.0,
+   "unscaled": 1.0
+  },
+  {
+   "jump": "2-3x",
+   "scaled": 1.0,
+   "unscaled": 1.0
+  },
+  {
+   "jump": "3-4x",
+   "scaled": 1.0,
+   "unscaled": 1.0
+  },
+  {
+   "jump": "4-6x",
+   "scaled": 1.0,
+   "unscaled": 1.0
+  },
+  {
+   "jump": "6-10.0x",
+   "scaled": 0.994,
+   "unscaled": 0.999
+  }
+ ]
+}
